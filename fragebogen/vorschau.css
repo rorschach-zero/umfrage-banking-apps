@@ -11,3 +11,4 @@
 .vorschau-liste dd { margin: 2px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
 .vorschau-liste dd.leer { color: var(--grey); font-style: italic; }
 @media (max-width: 520px) { .vorschau-band { font-size: 13px; padding: 8px 12px; } }
+.gewinn .vorschau-gewinn{margin-top:12px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);font-size:14px;display:inline-block}

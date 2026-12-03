@@ -4,10 +4,10 @@
 (function () {
   "use strict";
   const TX = {
-    de: { band: "Vorschau für die Lehrperson · Antworten werden nicht gespeichert", ende: "Vorschau: Es wurde nichts gesendet und nichts gespeichert.", titel: "Deine Antworten in dieser Vorschau", nur: "Sie bleiben nur in diesem Browserfenster und verlassen die Seite nicht.", neu: "Neu beginnen", leer: "keine Antwort", ausschluss: "Vorschau: An dieser Stelle endete die Umfrage für Personen ausserhalb der Zielgruppe. Es wurde nichts gesendet." },
-    fr: { band: "Aperçu pour l’enseignant·e · Les réponses ne sont pas enregistrées", ende: "Aperçu : rien n’a été envoyé ni enregistré.", titel: "Tes réponses dans cet aperçu", nur: "Elles restent uniquement dans cette fenêtre du navigateur et ne quittent pas la page.", neu: "Recommencer", leer: "pas de réponse", ausschluss: "Aperçu : ici, l’enquête se terminait pour les personnes hors du groupe cible. Rien n’a été envoyé." },
-    it: { band: "Anteprima per il/la docente · Le risposte non vengono salvate", ende: "Anteprima: non è stato inviato né salvato nulla.", titel: "Le tue risposte in questa anteprima", nur: "Restano solo in questa finestra del browser e non lasciano la pagina.", neu: "Ricomincia", leer: "nessuna risposta", ausschluss: "Anteprima: qui il sondaggio terminava per le persone al di fuori del gruppo target. Non è stato inviato nulla." },
-    en: { band: "Preview for the lecturer · Answers are not saved", ende: "Preview: nothing was sent and nothing was saved.", titel: "Your answers in this preview", nur: "They stay in this browser window only and never leave the page.", neu: "Start over", leer: "no answer", ausschluss: "Preview: this is where the survey ended for people outside the target group. Nothing was sent." }
+    de: { band: "Vorschau für die Lehrperson · Antworten werden nicht gespeichert", ende: "Vorschau: Es wurde nichts gesendet und nichts gespeichert.", titel: "Deine Antworten in dieser Vorschau", nur: "Sie bleiben nur in diesem Browserfenster und verlassen die Seite nicht.", neu: "Neu beginnen", leer: "keine Antwort", gewinn: "In der Vorschau gibt es keine Verlosung.", ausschluss: "Vorschau: An dieser Stelle endete die Umfrage für Personen ausserhalb der Zielgruppe. Es wurde nichts gesendet." },
+    fr: { band: "Aperçu pour l’enseignant·e · Les réponses ne sont pas enregistrées", ende: "Aperçu : rien n’a été envoyé ni enregistré.", titel: "Tes réponses dans cet aperçu", nur: "Elles restent uniquement dans cette fenêtre du navigateur et ne quittent pas la page.", neu: "Recommencer", leer: "pas de réponse", gewinn: "Pas de tirage au sort dans cet aperçu.", ausschluss: "Aperçu : ici, l’enquête se terminait pour les personnes hors du groupe cible. Rien n’a été envoyé." },
+    it: { band: "Anteprima per il/la docente · Le risposte non vengono salvate", ende: "Anteprima: non è stato inviato né salvato nulla.", titel: "Le tue risposte in questa anteprima", nur: "Restano solo in questa finestra del browser e non lasciano la pagina.", neu: "Ricomincia", leer: "nessuna risposta", gewinn: "In questa anteprima non c’è alcuna estrazione.", ausschluss: "Anteprima: qui il sondaggio terminava per le persone al di fuori del gruppo target. Non è stato inviato nulla." },
+    en: { band: "Preview for the lecturer · Answers are not saved", ende: "Preview: nothing was sent and nothing was saved.", titel: "Your answers in this preview", nur: "They stay in this browser window only and never leave the page.", neu: "Start over", leer: "no answer", gewinn: "There is no prize draw in this preview.", ausschluss: "Preview: this is where the survey ended for people outside the target group. Nothing was sent." }
   };
   const tx = k => (TX[SPRACHE] || TX.de)[k];
 
@@ -104,4 +104,14 @@
   // Neuladen nach dem Ende: das Original hat den Endschirm schon gezeichnet, bevor diese Schicht geladen war.
   if (A.abbruch) renderEnde(true);
   else if (A._gesendet) { renderEnde(false); zeigeGesendet(); }
+
+  // Vorschau: Hinweis in der Gewinnkarte des Startschirms, ohne das Original zu aendern.
+  function gewinnHinweis() {
+    document.querySelectorAll(".gewinn").forEach(g => {
+      let h = g.querySelector(".vorschau-gewinn");
+      if (!h) { h = document.createElement("p"); h.className = "vorschau-gewinn"; g.appendChild(h); }
+      if (h.textContent !== tx("gewinn")) h.textContent = tx("gewinn");
+    });
+  }
+  new MutationObserver(gewinnHinweis).observe(document.documentElement, { childList: true, subtree: true });
 })();
