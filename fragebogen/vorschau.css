@@ -1,0 +1,13 @@
+/* Nur fuer /fragebogen/: ruhiges Hinweisband und die Abschlusskarte der Vorschau. Alles andere ist der Stil des Originals. */
+.vorschau-band { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; background: var(--lilac-faint); border-bottom: 1px solid var(--lilac); color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.35; text-align: center; }
+.vorschau-punkt { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #6b5a8e; }
+.ende .vorschau-status, .vorschau-status { color: #3a4048; font-weight: 600; font-size: 0.9375rem; margin: 0 0 14px; }
+.ende .karte.vorschau-karte { background: var(--lilac-faint); border: 1px solid var(--lilac-light); }
+.vorschau-karte #vorschau-neu { margin: 2px 0 4px; }
+.vorschau-karte details { margin-top: 18px; }
+.vorschau-karte details summary { font-size: 1rem; color: var(--ink); font-weight: 700; }
+.vorschau-liste { margin: 12px 0 0; padding: 0; font-size: 15px; }
+.vorschau-liste dt { margin-top: 12px; color: var(--grey); font-weight: 600; }
+.vorschau-liste dd { margin: 2px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.vorschau-liste dd.leer { color: var(--grey); font-style: italic; }
+@media (max-width: 520px) { .vorschau-band { font-size: 13px; padding: 8px 12px; } }
