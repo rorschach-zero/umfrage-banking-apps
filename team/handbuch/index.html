@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Yuhs unbekannter Kundendienst</title>
+<meta name="description" content="Praxisarbeit 6a: was Neobank-Nutzende über den Kundendienst von Yuh wissen, erzählt in Punkten. Jede Zahl mit Herleitung.">
+<link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="skip" href="#doku">Zur Dokumentation springen</a>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <p class="hero-kontext">Praxisarbeit 6a der Klasse 601, KV Business School Zürich, mit Yuh als Praxispartner</p>
+    <h1 class="hero-titel" data-k="kopf.titel"></h1>
+    <p class="hero-dek" data-k="kopf.dek"></p>
+    <p class="hero-hinweis">Scrolle weiter. Die Grafik rechts verändert sich mit jedem Absatz. <a href="#doku">Lieber gleich alle Zahlen mit Herleitung</a></p>
+  </div>
+  <figure class="hero-bild" aria-hidden="true"><svg class="hero-feld"></svg><figcaption class="hero-feld-text"></figcaption></figure>
+</header>
+
+<main class="scrolly" id="geschichte">
+  <div class="stage" aria-hidden="false">
+    <svg class="stage-svg" role="img" aria-labelledby="stage-desc">
+      <desc id="stage-desc">Punktgrafik. Jeder Punkt steht für eine befragte Person, jedes Kästchen für eine Bewertung.</desc>
+      <defs><clipPath id="halb" clipPathUnits="objectBoundingBox"><rect x="0" y="0" width="0.5" height="1"/></clipPath>
+        <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+        <marker id="pfeil-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
+        <marker id="pfeil-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <g class="chart"></g>
+      <g class="units"></g>
+      <g class="labels"></g>
+      <g class="hits"></g>
+    </svg>
+    <div class="tip" role="status" hidden></div>
+  </div>
+  <div class="steps"></div>
+  <nav class="rail" aria-label="Fortschritt"></nav>
+</main>
+
+<section class="faq" id="fragen">
+  <div class="doku-inner">
+    <h2 class="doku-titel">Fragen, die man uns stellen könnte</h2>
+    <p class="doku-lead">Für das Fachgespräch und für Rückfragen von Yuh. Jede Antwort steht so im Bericht oder im Materialband, die Chips führen zu den Bildern der Geschichte, die sie belegen.</p>
+    <div class="faq-liste"></div>
+  </div>
+</section>
+
+<section class="doku" id="doku">
+  <div class="doku-inner">
+    <h2 class="doku-titel">Wie wir das berechnet haben</h2>
+    <p class="doku-lead">Hier steht zu jedem Bild der Geschichte, welche Frage wir gestellt haben, wer gezählt wurde, wie gerechnet wurde, wo die Grenzen liegen und wo es im Bericht steht.</p>
+    <div class="doku-liste"></div>
+    <h3 class="doku-h3" id="katalog">Alle Abbildungen und Tabellen</h3>
+    <p class="doku-lead klein">Jede Abbildung und Tabelle aus Bericht und Materialband, in derselben Nummerierung. Die Werte sind aus denselben Funktionen nachgerechnet wie im Bericht. Wo eine Abbildung in der Geschichte vorkommt, führt ein Link dorthin.</p>
+    <div class="katalog"></div>
+    <h3 class="doku-h3" id="methode">Wie die Zahlen entstehen</h3>
+    <div class="methode"></div>
+    <h3 class="doku-h3" id="glossar">Begriffe</h3>
+    <dl class="glossar"></dl>
+    <h3 class="doku-h3" id="quellen">Quellen</h3>
+    <p class="doku-lead klein">Alle Quellen von Bericht und Materialband, im Wortlaut des Literaturverzeichnisses.</p>
+    <ol class="quellen"></ol>
+    <p class="stand"></p>
+  </div>
+</section>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawer-titel" tabindex="-1">
+  <button class="drawer-zu" type="button" aria-label="Herleitung schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="drawer-body"></div>
+</aside>
+<div class="scrim" hidden></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
