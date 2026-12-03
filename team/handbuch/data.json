@@ -3449,7 +3449,8 @@
     "gezaehlt_titel": "So haben wir gezählt",
     "gezaehlt": [
      "Hier zählen nur Leute, die schon Kontakt mit dem Kundendienst ihrer meistgenutzten App hatten und bei beiden Fragen ein gültiges Urteil abgaben.",
-     "Wichtig und erfüllt heisst je eine der beiden obersten Stufen. So vergleichen wir Wichtigkeit und Erfüllung bei denselben Personen."
+     "Als wichtig zählen wir, wer «eher wichtig» oder «sehr wichtig» angekreuzt hat. Als erfüllt zählen wir, wer die eigene App auf der Skala von 1 «sehr schlecht» bis 5 «sehr gut» mit 4 oder 5 beurteilt hat.",
+     "«Kann ich nicht sagen» und «kann ich nicht beurteilen» zählen nicht mit. So vergleichen wir Wichtigkeit und Erfüllung bei denselben Personen."
     ],
     "nicht": "Die meistgenutzte App ist meist die einer Hausbank. Über Yuh allein sagt dieses Bild nichts.",
     "regeln": [],
