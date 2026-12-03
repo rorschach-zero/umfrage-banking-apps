@@ -251,10 +251,11 @@ details.hl .hl-body { padding: 0 0 32px; }
 .f-ipa .w, .f-ng .w, .dotlegend .w { fill: var(--paper); stroke: var(--ink-2); stroke-width: 2.5; }
 .f-ipa .e, .f-ng .e, .dotlegend .e { fill: var(--unit); }
 .f-ipa .row.hi .bar, .f-ng .row.hi .bar { stroke: var(--orange); }
-.f-ipa .row.hi .e, .f-ng .row.hi .e { fill: var(--orange); }
+.f-ng .row.hi .e { fill: var(--orange); }
+.f-ipa .row.hi .e { fill: var(--ink); }
 .f-ipa .row.hi .w, .f-ng .row.hi .w { stroke: var(--ink); }
 .f-ipa .row.hi .name { fill: var(--ink); font-weight: 800; }
-.f-ipa .row circle, .f-ipa .row line { transition: cx 800ms var(--ease-move), x1 800ms var(--ease-move), x2 800ms var(--ease-move); }
+
 .f-ipa .median { stroke: var(--ink); stroke-dasharray: 5 6; stroke-width: 1.2; opacity: 0.6; }
 .f-ipa .axis { transition: opacity 400ms ease; }
 
@@ -482,7 +483,7 @@ body.hk-open .step .card { opacity: 0 !important; transition: opacity 200ms ease
 .hk-top { font: 700 13px var(--sans); letter-spacing: 0.02em; color: var(--text-grey); margin: 0 0 18px; }
 .hk .zahl { font-family: var(--serif); font-size: 21px; line-height: 1.35; color: var(--ink); margin: 0 0 14px; }
 .hk .orte { font-size: 14px; line-height: 1.7; }
-.hk .orte .ort { color: var(--ink-2); white-space: nowrap; }
+.hk .orte .ort { color: var(--ink-2); }
 .hk .orte a.ort { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .hk .orte .sep { color: var(--text-grey); }
 .doku-h3, .hl, .fragen details { scroll-margin-top: 48px; }
@@ -503,3 +504,13 @@ body.hk-open .step .card { opacity: 0 !important; transition: opacity 200ms ease
 .kcell-b.gegen circle { fill: var(--ink); }
 .kcell-b text { font: 800 10px var(--sans); fill: var(--ink); }
 .kcell-b.gegen text { fill: #fff; }
+
+.dotlegend .e { fill: var(--ink); }
+.f-ipa .fb-w { fill: var(--paper); stroke: var(--ink-2); stroke-width: 2; }
+.f-ipa .fb-e { fill: #5b616a; }
+.f-ipa .fb-gap { fill: var(--orange); }
+.f-ipa .fb-frage { fill: var(--text-grey); font-size: 13px; }
+.f-ipa .axisline { stroke: var(--line); stroke-width: 1; }
+.f-ipa .tick { stroke: var(--text-grey); stroke-width: 1; }
+.endkreis { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.endkreis.voll { fill: var(--ink); }

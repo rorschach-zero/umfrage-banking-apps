@@ -88,6 +88,7 @@
         if (l.tx != null) el('path', { class: 'sketch', d: l.anchor === 'middle' ? (l.ty > l.y ? sketchArrow(l.x, l.y + (l.lines.length - 1) * 20 + 8, l.tx, l.ty) : sketchArrow(l.x, l.y - 24, l.tx, l.ty)) : sketchArrow(l.anchor === 'end' ? l.x + 6 : l.x - 6, l.y - 6, l.tx, l.ty) }, grp);
         continue;
       }
+      if (l.kind === 'endkreis') { el('circle', { class: 'endkreis' + (l.voll ? ' voll' : ''), cx: l.x, cy: l.y, r: 11 }, grp); continue; }
       if (l.kind === 'line') { el('line', { class: 'ziel-linie', x1: l.x1, y1: l.y1, x2: l.x2, y2: l.y2 }, grp); continue; }
       if (l.kind === 'text') { const t = el('text', { x: l.x, y: l.y, class: l.cls, 'text-anchor': l.anchor }, grp); t.textContent = l.text; continue; }
       const m = /^([\d,]+)(?:\s(.*))?$/.exec(l.text);
@@ -328,54 +329,93 @@
   }
 
   // dumbbell: important (open) vs fulfilled (filled), rows sorted by importance
+  // importance against fulfilment. Focus screen (vz.only): two bars on a 0–100 % axis, the orange piece is the gap.
+  // Full chart: dumbbells on 40–100 %. Switching tweens bars into endpoints, the axis rescales, the other rows fade in.
   C.ipa = (vz) => {
     const { root, fresh } = chartRoot('ipa');
     const rows = D.ipa.zeilen.slice().sort((a, b) => V[b.w].p - V[a.w].p);
-    const labW = 200, x0 = geo.x0 + labW, x1 = geo.x1 - 60, sx = p => x0 + (p - 40) / 60 * (x1 - x0);
-    const only = vz.only, rh = Math.min(64, geo.h / 12);
-    const yOf = i => only ? geo.cy : geo.cy - (rows.length * rh) / 2 + i * rh + rh / 2;
+    const only = vz.only, labW = 200, x0 = geo.x0 + labW, x1 = geo.x1 - 230, rh = Math.min(64, geo.h / 12);
+    const yFull = i => geo.cy - (rows.length * rh) / 2 + i * rh + rh / 2;
+    const fi = rows.findIndex(r => r.nr === (only || 9)), F = rows[fi];
     if (fresh) {
       const ax = el('g', { class: 'axis' }, root);
-      el('line', { class: 'median', x1: sx(D.ipa.median), x2: sx(D.ipa.median), y1: geo.y0 + 20, y2: geo.y1 - 20 }, ax);
-      el('text', { class: 'lbl note', x: sx(D.ipa.median) + 8, y: geo.y0 + 34 }, ax).textContent = 'Median';
+      el('line', { class: 'axisline' }, ax);
+      [0, 1, 2].forEach(() => { el('line', { class: 'tick' }, ax); el('text', { class: 'lbl note', 'text-anchor': 'middle' }, ax); });
+      el('line', { class: 'median' }, ax); el('text', { class: 'lbl note mlab' }, ax).textContent = 'Median';
       rows.forEach(r => {
         const g = el('g', { class: 'row', 'data-nr': r.nr }, root);
         el('line', { class: 'bar' }, g); el('circle', { class: 'w', r: 9 }, g); el('circle', { class: 'e', r: 9 }, g);
         el('text', { class: 'lbl cat name', 'text-anchor': 'end' }, g);
       });
+      const fb = el('g', { class: 'fokus' }, root);
+      el('rect', { class: 'fb-w', height: 18, rx: 9 }, fb); el('rect', { class: 'fb-gap', height: 18 }, fb); el('rect', { class: 'fb-e', height: 18, rx: 9 }, fb);
+      el('text', { class: 'lbl cat fb-tw' }, fb); el('text', { class: 'lbl cat fb-te' }, fb);
+      el('text', { class: 'lbl note fb-frage', 'text-anchor': 'end' }, fb).textContent = '«Ich erfahre, wie es weitergeht»';
+      root.__t = only ? 0 : 1;
     }
-    root.querySelector('.axis').style.opacity = only ? 0 : 1;
+    const target = only ? 0 : 1;
+    const draw = t => {
+      // t = 0 focus layout, t = 1 full chart; phase a shrinks the bars, phase b moves the axis and rows
+      const a = Math.min(1, t / 0.35), b = Math.max(0, (t - 0.35) / 0.65), ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      const A = ease(a), Bq = ease(b), lo = 40 * Bq, sx = p => x0 + (p - lo) / (100 - lo) * (x1 - x0);
+      const ax = root.querySelector('.axis'), yAx = (geo.cy + 80) + (geo.y1 - 20 - geo.cy - 80) * Bq;
+      const [axl, ...rest] = ax.children; axl.setAttribute('x1', x0); axl.setAttribute('x2', x1); axl.setAttribute('y1', yAx); axl.setAttribute('y2', yAx);
+      const ticks = [lo === 0 ? 0 : Math.round(lo), 50 + 20 * Bq, 100].map(v => Math.round(v));
+      [0, 1, 2].forEach(k => { const tl = rest[k * 2], tt = rest[k * 2 + 1], v = [0, 50, 100][k] * (1 - Bq) + [40, 70, 100][k] * Bq; tl.setAttribute('x1', sx(v)); tl.setAttribute('x2', sx(v)); tl.setAttribute('y1', yAx - 5); tl.setAttribute('y2', yAx + 5); tt.setAttribute('x', sx(v)); tt.setAttribute('y', yAx + 22); tt.textContent = Math.round(v) + ' %'; });
+      void ticks;
+      const med = rest[6], mlab = rest[7], mh = geo.y0 + 20 + (yAx - geo.y0 - 20) * (1 - Bq);
+      med.setAttribute('x1', sx(D.ipa.median)); med.setAttribute('x2', sx(D.ipa.median)); med.setAttribute('y1', yAx); med.setAttribute('y2', mh); med.style.opacity = Bq;
+      mlab.setAttribute('x', sx(D.ipa.median) + 8); mlab.setAttribute('y', geo.y0 + 34); mlab.style.opacity = Bq;
+      const yF = geo.cy - 10, yRow = yF + (yFull(fi) - yF) * Bq;
+      rows.forEach((r, i) => {
+        const g = root.querySelector(`.row[data-nr="${r.nr}"]`), w = V[r.w].p, e = V[r.e].p, isF = i === fi;
+        const y = isF ? yRow : yFull(i);
+        const stag = Math.max(0, Math.min(1, (b - 0.3 - i * 0.04) / 0.4));
+        g.style.transition = 'none'; g.style.transform = `translate(0px, ${y}px)`;
+        g.style.opacity = isF ? 1 : stag;
+        g.classList.toggle('hi', t >= 0.99 ? D.ipa.quadrant.includes(r.nr) : isF);
+        const [line, cw, ce, tx] = g.children;
+        line.setAttribute('x1', sx(Math.min(w, e))); line.setAttribute('x2', sx(Math.max(w, e))); line.setAttribute('y1', 0); line.setAttribute('y2', 0);
+        cw.setAttribute('cx', sx(w)); ce.setAttribute('cx', sx(e)); cw.setAttribute('cy', 0); ce.setAttribute('cy', 0);
+        tx.setAttribute('x', x0 - 26); tx.setAttribute('y', 6); tx.textContent = r.label;
+        if (isF) [line, cw, ce].forEach(n => { n.style.opacity = t >= 0.35 ? 1 : 0; });
+      });
+      // focus bars: retract to their endpoints during phase a
+      const fb = root.querySelector('.fokus'), w = V[F.w].p, e = V[F.e].p;
+      const [rw, rg, re, tw, te, fq] = fb.children, yW = yF - 26, yE = yF + 26;
+      const bxW = sx(0) + (sx(w) - sx(0)) * A, bxE = sx(0) + (sx(e) - sx(0)) * A;
+      rw.setAttribute('x', bxW); rw.setAttribute('width', Math.max(0, sx(w) - bxW)); rw.setAttribute('y', yW - 9);
+      re.setAttribute('x', bxE); re.setAttribute('width', Math.max(0, sx(e) - bxE)); re.setAttribute('y', yE - 9);
+      rg.setAttribute('x', Math.max(bxW, sx(e))); rg.setAttribute('width', Math.max(0, sx(w) - Math.max(bxW, sx(e)))); rg.setAttribute('y', yW - 9);
+      tw.setAttribute('x', sx(w) + 22); tw.setAttribute('y', yW + 6); tw.textContent = `${w} % finden es wichtig`;
+      te.setAttribute('x', sx(e) + 22); te.setAttribute('y', yE + 6); te.textContent = `${e} % sehen es bei ihrer App erfüllt`;
+      fq.setAttribute('x', x0 - 26); fq.setAttribute('y', yF + 26);
+      fb.style.opacity = 1 - A;
+      root.querySelector('.fokus').__ends = { yW, yE, w, e, sx };
+    };
+    const from = root.__t, dur = reduce.matches ? 0 : 1500;
+    cancelAnimationFrame(root.__raf);
+    if (dur === 0 || from === target || fresh) { root.__t = target; draw(target); }
+    else {
+      const t0 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t0) / dur), t = from + (target - from) * k; root.__t = t; draw(t); if (k < 1) root.__raf = requestAnimationFrame(step); };
+      root.__raf = requestAnimationFrame(step);
+    }
     const L = [], hits = [];
-    rows.forEach((r, i) => {
-      const g = root.querySelector(`.row[data-nr="${r.nr}"]`);
-      const vis = !only || r.nr === only, hi = only ? true : D.ipa.quadrant.includes(r.nr);
-      const w = V[r.w].p, e = V[r.e].p, y = yOf(i);
-      g.style.opacity = vis ? 1 : 0;
-      g.style.transform = `translate(0px, ${y}px)`;
-      g.classList.toggle('hi', hi);
-      const [line, cw, ce, t] = g.children;
-      line.setAttribute('x1', sx(Math.min(w, e))); line.setAttribute('x2', sx(Math.max(w, e)));
-      cw.setAttribute('cx', sx(w)); ce.setAttribute('cx', sx(e)); cw.setAttribute('r', only ? 15 : 9); ce.setAttribute('r', only ? 15 : 9);
-      t.setAttribute('x', x0 - 26); t.setAttribute('y', 6); t.textContent = r.label;
-      if (vis) hits.push(hit(x0 - labW, y - rh / 2 + 4, x1 - x0 + labW, rh - 8, `<b>${esc(r.label)}</b><br>wichtig ${V[r.w].k} von ${V[r.w].n} (${w} %)<br>erfüllt ${V[r.e].k} von ${V[r.e].n} (${e} %)`));
-      if (only && r.nr === only) {
-        L.push({ kind: 'dotlegend', x: geo.x0, y: geo.y0 + 6 });
-        L.push(lbl(sx(w), y - 24, `wichtig ${w} %`, 'lbl cat', 'middle'), lbl(sx(e), y + 40, `erfüllt ${e} %`, 'lbl cat', 'middle'));
-        L.push(annot(sx((w + e) / 2), y - 70, ['die Lücke'], sx((w + e) / 2), y - 8, 'middle'));
-      }
-    });
-    if (!only) {
-      const top = rows.findIndex(r => D.ipa.quadrant.includes(r.nr));
-      L.push(lbl(sx(40), geo.y1 - 6, '40 %', 'lbl note', 'middle'), lbl(sx(100), geo.y1 - 6, '100 %', 'lbl note', 'middle'));
-      void top;
-      L.push({ kind: 'dotlegend', x: geo.x0, y: geo.y0 + 6 });
-    }
+    rows.forEach((r, i) => { const y = only ? geo.cy - 10 : yFull(i); if (!only || r.nr === only) hits.push(hit(x0 - labW, y - rh / 2 + 4, x1 - x0 + labW, rh - 8, `<b>${esc(r.label)}</b><br>wichtig ${V[r.w].k} von ${V[r.w].n} (${V[r.w].p} %)<br>erfüllt ${V[r.e].k} von ${V[r.e].n} (${V[r.e].p} %)`)); });
+    if (only) {
+      const { yW, sx } = root.querySelector('.fokus').__ends, w = V[F.w].p, e = V[F.e].p;
+      L.push(annot(sx((w + e) / 2), yW - 64, ['die Lücke'], sx((w + e) / 2), yW - 12, 'middle'));
+      // the full circle and empty circle at the bar ends
+      L.push({ kind: 'endkreis', x: sx(w), y: yW, voll: false }, { kind: 'endkreis', x: sx(e), y: yW + 52, voll: true });
+    } else L.push({ kind: 'dotlegend', x: geo.x0, y: geo.y0 + 6 });
     return { L, hits };
   };
 
   // contacts with Yuh and Zak: one tile per contact, channel icon drawn in SVG
   const ICONS = {
-    telefon: 'M-7,-9 q-3,0 -3,4 q1,10 10,14 q4,1 5,-2 l1,-3 q0,-1 -2,-2 l-3,-1 q-2,0 -3,2 q-4,-2 -6,-6 q2,-1 2,-3 l-1,-3 q-1,-2 -2,-2z',
+    // handset from Lucide «phone» (ISC licence, see fonts/LICENSE-lucide.txt), drawn on its 24 grid and centred here
+    telefon: 'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z',
     chat: 'M-10,-8 h20 a3,3 0 0 1 3,3 v9 a3,3 0 0 1 -3,3 h-12 l-6,5 v-5 h-2 a3,3 0 0 1 -3,-3 v-9 a3,3 0 0 1 3,-3z',
     formular: 'M-8,-11 h12 l5,5 v17 h-17z M-4,-3 h8 M-4,2 h8 M-4,7 h5',
   };
@@ -395,7 +435,7 @@
             const g = el('g', { class: 'tile', 'data-kanal': kanal, 'data-anb': anb, transform: `translate(${x},${y})` }, lane);
             el('rect', { width: tile, height: tile, rx: tile * 0.22 }, g);
             const ic = el('g', { transform: `translate(${tile / 2},${tile / 2 - 6}) scale(${tile / 42})` }, g);
-            el('path', { d: ICONS[kanal], class: 'icon' }, ic);
+            el('path', { d: ICONS[kanal], class: 'icon', transform: kanal === 'telefon' ? 'translate(-11,-11) scale(0.92)' : null }, ic);
             el('text', { class: 'lbl tile-t', x: tile / 2, y: tile - 12, 'text-anchor': 'middle' }, g).textContent = kanal === 'telefon' ? 'Telefon' : kanal === 'chat' ? 'Chat' : 'Formular';
           }
         });
@@ -435,23 +475,28 @@
   };
   C.strip = (vz) => {
     const { root } = chartRoot('strip-' + vz.ke);
-    const ke = D.ke.find(k => k.id === vz.ke);
-    const rows = ke.methoden, rh = Math.min(96, geo.h / 5.2), top = geo.cy - (rows.length * rh) / 2 + 20, x0 = geo.x0 + 10;
+    const ke = D.ke.find(k => k.id === vz.ke), rows = ke.methoden, x0 = geo.x0 + 10;
+    // wrap every row to the stage width; the row grows with its text
+    const maxc = Math.max(40, Math.floor((geo.w - 80) / 8.4));
+    const wrap = t => { const out = []; t.split(' ').forEach(w => { const l = out[out.length - 1]; if (l != null && (l + ' ' + w).length <= maxc) out[out.length - 1] = l + ' ' + w; else out.push(w); }); return out; };
+    const lines = rows.map((m, i) => { const st = STATE(ke.matrix[i]), txt = m.text || (st === 'empty' ? 'sagt nichts dazu' : ''); return txt.split(' | ').map((part, pi) => wrap(part).map(l => ({ l, quelle: pi > 0 }))).flat(); });
+    const hs = lines.map(ls => 40 + ls.length * 20), gap = 10, total = hs.reduce((a, b) => a + b + gap, 0);
+    let y = geo.cy - total / 2 + 20;
+    const ys = hs.map(h => { const v = y; y += h + gap; return v; });
     if (!root.childElementCount) {
-      el('text', { class: 'lbl big lesart', x: x0 - 10, y: top - rh / 2 - 10 }, root).textContent = { KE1: 'Der Vorteil, den kaum jemand mit Yuh verbindet', KE2: 'Fallbearbeitung und Kritik', KE3: 'Lösung, Tempo und Zufriedenheit', KE4: 'Selbsthilfe und Mensch', KE5: 'Kritik an erlebten Kontakten', KE6: 'Servicezeiten' }[ke.id] || ke.kurz;
+      el('text', { class: 'lbl big lesart', x: x0 - 10, y: ys[0] - 14 }, root).textContent = { KE1: 'Der Vorteil, den kaum jemand mit Yuh verbindet', KE2: 'Fallbearbeitung und Kritik', KE3: 'Lösung, Tempo und Zufriedenheit', KE4: 'Selbsthilfe und Mensch', KE5: 'Kritik an erlebten Kontakten', KE6: 'Servicezeiten' }[ke.id] || ke.kurz;
       rows.forEach((m, i) => {
-        const st = STATE(ke.matrix[i]), y = top + i * rh;
-        const g = el('g', { class: 'erow', 'data-state': st, transform: `translate(${x0},${y})` }, root);
-        el('rect', { class: 'erow-bg', x: -10, y: -rh / 2 + 6, width: geo.w - 10, height: rh - 12, rx: 12 }, g);
-        const mk = el('g', { class: 'meth mini', 'data-state': st, transform: 'translate(16,0)' }, g);
+        const st = STATE(ke.matrix[i]);
+        const g = el('g', { class: 'erow', 'data-state': st, transform: `translate(${x0},${ys[i]})` }, root);
+        el('rect', { class: 'erow-bg', x: -10, y: 0, width: geo.w - 10, height: hs[i], rx: 12 }, g);
+        const mk = el('g', { class: 'meth mini', 'data-state': st, transform: 'translate(16,26)' }, g);
         el('circle', { class: 'ring', r: 12 }, mk); const f = el('circle', { class: 'fill', r: 12 }, mk); if (st === 'half') f.setAttribute('clip-path', 'url(#halb)');
         el('line', { class: 'strike', x1: -9, y1: 9, x2: 9, y2: -9 }, mk);
-        el('text', { class: 'erow-m', x: 44, y: -14 }, g).textContent = methSatz(i, m.urteil || STATE_WORD[st]);
-        const txt = m.text || (st === 'empty' ? 'sagt nichts dazu' : '');
-        txt.split(' | ').forEach((ln, li) => { el('text', { class: 'erow-t' + (st === 'empty' || li ? ' leer' : ''), x: 44, y: 12 + li * 21 }, g).textContent = ln; });
+        el('text', { class: 'erow-m', x: 44, y: 24 }, g).textContent = methSatz(i, m.urteil || STATE_WORD[st]);
+        lines[i].forEach((ln, li) => { el('text', { class: 'erow-t' + (st === 'empty' || ln.quelle ? ' leer' : ''), x: 44, y: 48 + li * 20 }, g).textContent = ln.l; });
       });
     }
-    return { L: [], hits: rows.map((m, i) => hit(x0 - 10, top + i * rh - rh / 2 + 6, geo.w - 10, rh - 12, `<b>${METH[i]}</b><br>${esc(m.urteil)}${m.text ? '<br>' + esc(m.text) : ''}`)) };
+    return { L: [], hits: rows.map((m, i) => hit(x0 - 10, ys[i], geo.w - 10, hs[i], `<b>${METH[i]}</b><br>${esc(m.urteil)}${m.text ? '<br>' + esc(m.text.replace(' | ', '. ')) : ''}`)) };
   };
 
   // influence network after Thommen, coordinates from the report figure (mm)
@@ -916,14 +961,14 @@
     p += werteTabelle(d.werte);
     if (d.ke) { const ke = D.ke.find(k => k.id === d.ke); p += '<h5>Was jede Methode beiträgt</h5><table><tbody>' + ke.methoden.map((m, i) => `<tr><td>${esc(methSatz(i, m.urteil))}</td><td>${esc((m.text || '').replace(' | ', '. '))}</td></tr>`).join('') + '</tbody></table>'; }
     if (d.tab_b) p += '<h5>Ablauf und Eindruck je Anbieter</h5><table><thead><tr><th>Anbieter</th><th>Ablauf</th><th>Eindruck</th></tr></thead><tbody>' + D.tab_b.map(r => `<tr><td>${esc(r.anbieter)}</td><td>${esc(r.ablauf)}</td><td>${esc(r.eindruck)}</td></tr>`).join('') + '</tbody></table>';
-    if (d.netz) p += `<h5>Alle Beziehungen im Netz</h5><table><thead><tr><th>Von → nach</th><th>Zeichen</th><th>Beleg</th></tr></thead><tbody>` + D.netz.kanten.map(k => `<tr><td>${esc(lab(k.von))} → ${esc(lab(k.nach))}</td><td>${esc(k.zeichen)}</td><td>${esc(k.beleg)}${k.art && !k.beleg.includes(k.art) ? ' (' + esc(k.art) + ')' : ''}</td></tr>`).join('') + '</tbody></table>';
+    // the full edge table stays in the catalogue (Materialband, Tabelle Kanten des Wirkungsnetzes), each loop panel shows its own edges
     if (d.swot && step.id === 'w-swot') p += '<h5>Alle Einträge der SWOT</h5><table><thead><tr><th>Eintrag</th><th>Begründung</th><th class="num">Beleg</th><th class="num">Gewicht</th></tr></thead><tbody>' + D.swot.eintraege.map(e => `<tr><td>${esc(e.name)}</td><td>${esc(e.grund)}</td><td class="num">${e.beleg}</td><td class="num">${e.gewicht}</td></tr>`).join('') + '</tbody></table>';
-    if (d.ideen) p += '<h5>Die acht Ideen und ihre Punkte</h5><table><thead><tr><th>Idee</th>' + D.kriterien.map(k => `<th class="num">${esc(k)}</th>`).join('') + '<th class="num">Nutzwert</th></tr></thead><tbody>' + D.ideen.map(x => `<tr><td>${x.nr} ${esc(x.name)}</td>${x.werte.map(v => `<td class="num">${v}</td>`).join('')}<td class="num">${deNum(nutz(D.gewichte.basis, x.nr - 1).toFixed(2))}</td></tr>`).join('') + '</tbody></table><p class="frage-meta">Nutzwert mit unseren Gewichten.</p>';
+    if (d.ideen) p += `<h5>Die acht Ideen und ihre Punkte</h5><p class="frage-meta">Punkte von 1 bis 5 in dieser Reihenfolge: ${D.kriterien.map(esc).join(', ')}. Dahinter der Nutzwert mit unseren Gewichten.</p><table><tbody>` + D.ideen.map(x => `<tr><td>${x.nr} ${esc(x.name)}</td><td class="num">${x.werte.join(' · ')}</td><td class="num">${deNum(nutz(D.gewichte.basis, x.nr - 1).toFixed(2))}</td></tr>`).join('') + '</tbody></table>';
     if (d.ng) p += '<h5>Alle Kennzahlen</h5><p class="frage-meta">Die beiden rechten Spalten sind gewichtet, die Region einmal aus dem Wohnkanton und einmal aus der Umfragesprache abgeleitet.</p><table><thead><tr><th>Kennzahl</th><th class="num">ungewichtet</th><th class="num">Wohnkanton</th><th class="num">Umfragesprache</th></tr></thead><tbody>' + D.nachgewichtung.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${r.roh.k} von ${r.roh.n}<br>${Math.round(100 * r.roh.k / r.roh.n)} %</td><td class="num">${deNum(r.pw.toFixed(1))} %</td><td class="num">${deNum(r.ps.toFixed(1))} %</td></tr>`).join('') + '</tbody></table>';
     if (d.kappa) p += '<h5>Alle Merkmale</h5><table><thead><tr><th>Merkmal</th><th class="num">Bewertungen</th><th class="num">gleich entschieden</th><th class="num">Kappa</th><th class="num">PABAK</th></tr></thead><tbody>' + D.kappa.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${r.n}</td><td class="num">${r.po} %</td><td class="num">${esc(r.kappa)}</td><td class="num">${esc(r.pabak)}</td></tr>`).join('') + '</tbody></table>';
     if (d.tests) p += '<h5>Die drei Tests</h5><table><thead><tr><th>Test</th><th class="num">Fälle</th><th class="num">Effekt</th><th class="num">p</th><th class="num">p nach Holm</th></tr></thead><tbody>' + D.tests.map(t => `<tr><td>${esc(t.label)}</td><td class="num">${t.n.k}</td><td class="num">${esc(t.effekt_name)} ${t.effekt.d}</td><td class="num">${t.p_raw.d}</td><td class="num">${t.p_holm.d}</td></tr>`).join('') + '</tbody></table>';
     if (P.regeln && P.regeln.length) p += '<h5>Weitere Regeln für dieses Bild</h5>' + P.regeln.map(x => `<p>${esc(x)}</p>`).join('');
-    if (d.zitate.length) p += `<h5>Im Bericht steht</h5><blockquote>${esc(d.zitate[0])}</blockquote>`;
+    if (P.zitat) p += `<h5>Im Bericht steht</h5><blockquote>${esc(P.zitat)}</blockquote>`;
     p += '<p class="frage-meta">Alle Zahlen rechnet unser Auswertungsskript aus den bereinigten Daten. Wie wir dabei vorgehen und welche Regeln für alle Bilder gelten, steht bei den <a href="#methode">Methoden</a>.</p>';
     s += `<details class="pruef"><summary>Für Prüfende</summary>${p}</details>`;
     return `<div class="hk">${s}</div>`;
