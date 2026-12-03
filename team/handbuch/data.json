@@ -1437,9 +1437,7 @@
    "frage": "Warum drei Methoden und nicht nur eine Umfrage?",
    "kurz": "Jede Methode beantwortet eine andere Forschungsfrage. Die Online-Befragung misst Bekanntheit und Erwartungen (F1 und F2), die Service-Momentaufnahmen zeigen, wie Yuh und Zak im Kontakt antworten (F3), und die Bewertungen zeigen die öffentliche Kritik (F4), aus Sicht der Bewertenden, nicht der ganzen Kundschaft.",
    "antwort": [
-    "Die Online-Befragung (Methode A) ist quantitativ, weil die Faktoren vor der Erhebung feststehen und gefragt wird, wie viel.",
-    "Die Service-Momentaufnahmen (Methode B) sind eine qualitative Beobachtung mit verdeckten Kontakten, wie beim Mystery Calling (Telefon) und Mystery Mailing (Chat und Formular).",
-    "Die Bewertungsanalyse (Methode C) zeigt die Sicht derjenigen, die bewerten, nicht die der ganzen Kundschaft."
+    "Die Service-Momentaufnahmen (Methode B) sind eine qualitative Beobachtung mit verdeckten Kontakten, wie beim Mystery Calling (Telefon) und Mystery Mailing (Chat und Formular)."
    ],
    "belege": [
     "s-alle",
@@ -1450,9 +1448,7 @@
   {
    "frage": "Warum gerade eine Online-Befragung?",
    "kurz": "Von vier Befragungsformen haben wir die Online-Befragung gewählt, weil sie schnell ist, Eingaben prüft und Jüngere erreicht. Der Nachteil ist eine verzerrte Stichprobe, weil sich die Menschen selbst melden, dagegen helfen Pflichtfragen, Filter und Quotenziele.",
-   "antwort": [
-    "Von den vier Befragungsformen wählten wir die Online-Befragung, weil sie schnell ist, Eingaben auf Plausibilität prüft und jüngere Zielgruppen erreicht."
-   ],
+   "antwort": [],
    "belege": [
     "s-alle"
    ]
@@ -1461,9 +1457,7 @@
    "frage": "Ist die Stichprobe repräsentativ?",
    "kurz": "Nein. Ohne Adressliste aller Banking-App-Nutzenden war keine Zufallsstichprobe möglich, die Menschen haben sich selbst gemeldet. Wir haben mit Quotenzielen nach Alter und Neobank-Nutzung gesteuert, mindestens 15 je Zelle, und lesen die Anteile als Hinweise. Jüngere sind übervertreten, gewichtet ändern sich die Kernergebnisse um höchstens 5,2 Prozentpunkte.",
    "antwort": [
-    "Eine repräsentative Zufallsstichprobe war ohne Adressliste der Grundgesamtheit nicht möglich, denn bei der Zufallsauswahl muss die Grundgesamtheit vollständig, aktuell und nummerierbar vorliegen.",
-    "Wir ordnen die Selbstselektion der willkürlichen Auswahl zu, die der Unterricht für qualitative Erhebungen vorsieht; deshalb lesen wir die Anteile als Hinweise, nicht als repräsentativ.",
-    "Gegenüber der Bevölkerung von 16 bis 65 Jahren sind Jüngere übervertreten."
+    "Wir ordnen die Selbstselektion der willkürlichen Auswahl zu, die der Unterricht für qualitative Erhebungen vorsieht; deshalb lesen wir die Anteile als Hinweise, nicht als repräsentativ."
    ],
    "belege": [
     "s-alter",
@@ -1474,9 +1468,7 @@
    "frage": "Warum habt ihr nur 24 Yuh-Nutzende?",
    "kurz": "Yuh-Nutzende konnten wir nur über öffentliche Kanäle erreichen, trotz gezielter Suche kamen 24 statt 30 zusammen. Für Aussagen über Yuhs Kundschaft reicht das nicht, den Yuh-Teil der Erwartungsfrage beantworten wir deshalb nicht.",
    "antwort": [
-    "Unter den 192 auswertbaren Befragten nutzen 24 Personen Yuh.",
-    "Trotz gezielter Suche nach Yuh-Nutzenden kamen aber nur 24 statt 30 zusammen.",
-    "Eine kleine Zielgruppe suchen wir künftig von Anfang an über eigene Kanäle."
+    "Unter den 192 auswertbaren Befragten nutzen 24 Personen Yuh."
    ],
    "belege": [
     "s-yuh",
@@ -1485,11 +1477,9 @@
   },
   {
    "frage": "Warum gilt kein Test für die ganze Kundschaft?",
-   "kurz": "Weil sich die Befragten selbst gemeldet haben, gilt keine Zahl für alle Kundinnen und Kunden von Yuh. Zusätzlich haben wir drei Vergleiche getestet, Standort Schweiz und zusätzliches Telefon zwischen Neobank-Nutzenden und übrigen sowie den Zusammenhang von Telefon und Selbsthilfe. Ein p-Wert sagt, wie leicht ein Unterschied auch zufällig entstehen könnte, unter 0,05 gilt er als gesichert. Wer mehrere Tests macht, findet eher zufällig einen, deshalb macht die Holm-Korrektur die Schwelle strenger. Danach liegt keiner unter 0,05, die Tests sind nur explorativ, also Hinweise.",
+   "kurz": "Weil sich die Befragten selbst gemeldet haben, gilt keine Zahl für alle Kundinnen und Kunden von Yuh. Zusätzlich haben wir drei Vergleiche getestet, Standort Schweiz und zusätzliches Telefon zwischen Neobank-Nutzenden und übrigen sowie den Zusammenhang von Telefon und Selbsthilfe. Ein p-Wert sagt, wie leicht ein Unterschied auch zufällig entstehen könnte. Unter 0,05 gilt ein Unterschied nach der üblichen Regel als statistisch auffällig, für alle Kundinnen und Kunden gilt er wegen unserer Stichprobe trotzdem nicht. Wer mehrere Tests macht, findet eher zufällig einen, deshalb macht die Holm-Korrektur die Schwelle strenger. Danach liegt keiner unter 0,05, die Tests sind nur explorativ, also Hinweise.",
    "antwort": [
-    "Wegen der Selbstselektion machen wir keine Signifikanzaussage über die Kundschaft von Yuh.",
-    "Unterschiede zwischen Neobank-Nutzenden und übrigen Befragten haben wir zusätzlich statistisch geprüft.",
-    "Kein p-Wert liegt nach der Holm-Korrektur unter 0,05."
+    "Wegen der Selbstselektion machen wir keine Signifikanzaussage über die Kundschaft von Yuh."
    ],
    "belege": [
     "r-tests"
@@ -1497,12 +1487,9 @@
   },
   {
    "frage": "Wie zuverlässig ist die Codierung der Bewertungen?",
-   "kurz": "Je zwei Personen haben 138 Bewertungen unabhängig codiert und je Kategorie meist gleich entschieden. Kappa rechnet heraus, was zufällig gleich wäre, und fällt bei seltenen Kategorien tief aus, etwa bei der Wartezeit, obwohl dort meist gleich entschieden wurde. Deshalb berichten wir zusätzlich PABAK, das nur zählt, wie oft beide gleich entschieden haben. Ab 0,6 gilt die Übereinstimmung nach der vereinbarten Grenze als ausreichend. Wirklich tiefer ist die Übereinstimmung nur bei der Kategorie App, dort lesen wir die Codes als Tendenz. Die im Codebuch vorgesehene Nachcodierung haben wir nicht durchgeführt, stattdessen gelten Konsens und PABAK.",
+   "kurz": "Je zwei Personen haben 138 Bewertungen unabhängig codiert und je Kategorie meist gleich entschieden. Kappa rechnet heraus, was zufällig gleich wäre, und fällt bei seltenen Kategorien tief aus, etwa bei der Wartezeit, obwohl dort meist gleich entschieden wurde. Deshalb berichten wir zusätzlich PABAK. Es hängt nur vom Anteil gleicher Entscheide ab und zieht den Zufall pauschal ab, deshalb ist es kleiner als dieser Anteil. Ab 0,6 gilt die Übereinstimmung nach der vereinbarten Grenze als ausreichend. Wirklich tiefer ist die Übereinstimmung nur bei der Kategorie App, dort lesen wir die Codes als Tendenz. Die im Codebuch vorgesehene Nachcodierung haben wir nicht durchgeführt, stattdessen gelten Konsens und PABAK.",
    "antwort": [
-    "Bei 138 doppelt codierten Bewertungen stimmten die Codierenden je Kategorie in 72 bis 94 Prozent überein; weil Kappa bei seltenen Kategorien tief ausfällt, berichten wir zusätzlich PABAK.",
-    "Ausser bei der Kategorie App (0,43) liegen alle PABAK-Werte über 0,6.",
-    "Die im Codebuch vorgesehene Nachcodierung bei über 15 Prozent Restkategorie oder Kappa unter 0,6 haben wir nicht durchgeführt; stattdessen gelten Konsens und PABAK.",
-    "Am 27. November und am 2. Dezember entschieden wir die Abweichungen im Konsens."
+    "Ausser bei der Kategorie App (0,43) liegen alle PABAK-Werte über 0,6."
    ],
    "belege": [
     "r-kappa"
@@ -1512,8 +1499,6 @@
    "frage": "Warum Neon, Zak und Revolut als Mitbewerber?",
    "kurz": "Neon, Zak und Revolut sind die weiteren Neobanken, die wir in Befragung, Bewertungsanalyse und Konkurrenzanalyse vergleichen, Revolut ist der grösste Anbieter. Für die Momentaufnahmen haben wir Zak gewählt, weil Zak wie Yuh als Schweizer App-Bank auftritt und ein Telefon anbietet. Revolut-Bewertungen haben wir nur im kürzeren gemeinsamen Fenster ab Ende August gezogen.",
    "antwort": [
-    "Als Mitbewerber vergleichen wir Neon, Zak und Revolut in der Befragung, in der Bewertungsanalyse und in der Konkurrenzanalyse.",
-    "Für die Service-Momentaufnahmen haben wir neben Yuh Zak gewählt, weil Zak wie Yuh als Schweizer App-Bank auftritt und einen telefonischen Kundendienst hat.",
     "Zak beziehen wir ein, weil sein Kernangebot über die App läuft."
    ],
    "belege": [
@@ -1525,8 +1510,7 @@
    "frage": "Warum fehlt Trustpilot?",
    "kurz": "Trustpilot war geplant, der automatische Abruf wurde aber am 3. November abgewiesen. Wir haben es nicht nachgezogen, die Kritikthemen stammen deshalb nur aus App Store und Google Play.",
    "antwort": [
-    "Trustpilot war vorgesehen.",
-    "Der automatische Abruf wurde am 3. November abgewiesen, und wir haben Trustpilot nicht nachgezogen."
+    "Trustpilot war vorgesehen."
    ],
    "belege": [
     "c-einheit"
@@ -1536,9 +1520,7 @@
    "frage": "Warum ein Wirkungsnetz nach Thommen?",
    "kurz": "Nach Thommen hängt ein Problem meist von mehreren verknüpften Grössen ab. Das Wirkungsnetz zeigt, wie Fallbearbeitung, Rückmeldung, Wissen, Zufriedenheit und Kritik zusammenhängen. Es ist eine Lesart, manche Pfeile sind Annahmen.",
    "antwort": [
-    "Nach Thommen (2022, S. 47) hängt ein Problem meist von mehreren verknüpften Faktoren ab.",
-    "Das Wirkungsnetz verbindet die Befunde aus A, B und C mit gleichläufigen (+) und gegenläufigen (≠) Beziehungen; «verstärkend» und «ausgleichend» sind unsere Lesehilfe, die Belege stehen in Anhang A12 des Materialbands.",
-    "Lesart, keine geschätzte Kausalstruktur."
+    "Das Wirkungsnetz verbindet die Befunde aus A, B und C mit gleichläufigen (+) und gegenläufigen (≠) Beziehungen; «verstärkend» und «ausgleichend» sind unsere Lesehilfe, die Belege stehen in Anhang A12 des Materialbands."
    ],
    "belege": [
     "n-pfeil",
@@ -1549,10 +1531,7 @@
    "frage": "Stammt die Einteilung in aktive und passive Grössen von Thommen?",
    "kurz": "Nein, die Einflussmatrix ist unsere Ergänzung über den Unterricht hinaus. Wir zählen je Grösse die ein- und ausgehenden Beziehungen, jede zählt gleich. Aktiv ist, wer auf mindestens zwei andere wirkt und höchstens von einer beeinflusst wird, kritisch, wer auf beiden Seiten mindestens zwei hat, passiv als Anzeiger, wer mindestens zwei eingehende und höchstens eine ausgehende hat. Aktiv heisst aktiv im angenommenen Netz, nicht nachgewiesen wirksam.",
    "antwort": [
-    "Über den Unterricht hinaus: Die Einflussmatrix steht nicht im Lehrmittel.",
-    "Aktiv (orange): mindestens zwei ausgehende, höchstens eine eingehende Beziehung (K1, K6, K9, K13); die Kundenzahl steuert Yuh kaum direkt.",
-    "Kritisch: mindestens zwei auf beiden Achsen (K2, K4, K5, K7, K10).",
-    "Passiv als Anzeiger: mindestens zwei eingehende, höchstens eine ausgehende (K8, K11, K14, K15)."
+    "Aktiv (orange): mindestens zwei ausgehende, höchstens eine eingehende Beziehung (K1, K6, K9, K13); die Kundenzahl steuert Yuh kaum direkt."
    ],
    "belege": [
     "n-hebel"
@@ -1562,7 +1541,6 @@
    "frage": "Wie habt ihr die SWOT gewichtet?",
    "kurz": "Das Gewicht von 1 bis 10 sagt, wie wichtig ein Eintrag für die Ausgangslage ist, die Belegstärke von 1 bis 5, wie gut er belegt ist. Beides haben wir selbst nach festen Regeln vergeben. Die Summen der vier Felder hängen von der Zahl der Einträge ab, deshalb vergleichen wir sie nicht.",
    "antwort": [
-    "Die Gewichtung von 1 (unwichtig) bis 10 (sehr wichtig) bewertet die Relevanz für die Ausgangslage, die Belegstärke von 1 bis 5 zeigt, wie gut ein Eintrag belegt ist.",
     "Belegstärke ist unsere Ergänzung zur Vorlage, unsere Regel nach dem Grundsatz der Triangulation: 5 = unabhängige Belege aus verschiedenen Quellen oder Methoden bestätigen die Aussage direkt, 4 = unabhängige Belege bestätigen sie, mit Einschränkungen, 3 = eine nachvollziehbare Quelle oder eigene Erhebung belegt sie direkt, 2 = Belege stützen sie nur indirekt oder für einen anderen Kontext, 1 = Annahme ohne Beleg."
    ],
    "belege": [
@@ -1573,9 +1551,7 @@
    "frage": "Warum diese Gewichte in der Nutzwertanalyse?",
    "kurz": "Die Nutzwerte sind unser Urteil, keine Messung. Belegstärke wiegt am meisten, weil Yuh begründete Vorschläge verlangt. Vorne liegen der Stand des Anliegens und der Mensch, der die Selbsthilfe zeigt, auch mit gleichen Gewichten.",
    "antwort": [
-    "Belegstärke wiegt am meisten (30 Prozent), weil Yuh begründete Vorschläge verlangt, Kapazität am wenigsten (20), weil das Muss-Kriterium sie schon vorprüft.",
-    "Vorne liegen der Stand des Anliegens (4,05) und der Mensch, der die Selbsthilfe zeigt (4,00), auch bei gleichen Gewichten und mit 40 Prozent für die Kapazität.",
-    "Die Bewertung ist unser Urteil auf der Grundlage der Befunde, keine Messung."
+    "Belegstärke wiegt am meisten (30 Prozent), weil Yuh begründete Vorschläge verlangt, Kapazität am wenigsten (20), weil das Muss-Kriterium sie schon vorprüft."
    ],
    "belege": [
     "i-nutzwert",
@@ -1586,9 +1562,7 @@
    "frage": "Warum vertieft die 6b zuerst Begleitung und Selbsthilfe, obwohl Yuh die Vermarktung des Kundendiensts will?",
    "kurz": "Wird der Zugang zum Kundendienst bekannter, könnten mehr Anfragen kommen, das zeigt der Kreis «Sichtbarkeit erzeugt Last». Die beste Zugangsidee liegt mit 3,65 nur knapp hinter den beiden vorderen, deshalb gibt dieser Kreis den Ausschlag. Die Kommunikation folgt, sobald Servicewerte aus Kundensicht vorliegen.",
    "antwort": [
-    "Beim Erklären des Zugangs könnte zusätzliche Last entstehen (B2).",
-    "Nach der besten Idee läge der Zugang mit 3,65 nur knapp dahinter.",
-    "Den Ausschlag gibt deshalb der Kreislauf B2."
+    "Beim Erklären des Zugangs könnte zusätzliche Last entstehen (B2)."
    ],
    "belege": [
     "i-empfehlung",
@@ -1598,11 +1572,7 @@
   {
    "frage": "Wie habt ihr den Fragebogen getestet?",
    "kurz": "Am 29. Oktober haben wir den Fragebogen selbst auf dem Handy getestet und danach angepasst. Vor dem Feldstart liefen alle Antwortpfade in allen vier Sprachen automatisch durch. Eine muttersprachliche Fachprüfung und einen Verständnistest je Sprache gab es nicht.",
-   "antwort": [
-    "Darum lief am 29. Oktober 2026 ein Pretest auf dem Handy, durchgeführt von uns selbst (Kennungen PRE-).",
-    "Vor dem Feldstart wurden zudem alle neun Antwortpfade in jeder der vier Sprachen automatisiert durchlaufen (36 Durchläufe, 776 Bildschirme) und die Bildschirmaufnahmen auf Darstellung, Sprache und Fragenzählung geprüft; die Korrekturen flossen in Version 3.13 ein.",
-    "Eine muttersprachliche Fachprüfung und ein Verständnistest je Sprache fehlen."
-   ],
+   "antwort": [],
    "belege": [
     "s-alle"
    ]
@@ -1621,9 +1591,6 @@
    "frage": "Was würdet ihr anders machen?",
    "kurz": "Bei den Momentaufnahmen haben wir uns verplant und den Plan von 48 auf zwölf Kontakte reduziert. Weil die Kontakte uneinheitlich dokumentiert waren, beschreiben wir nur Eindrücke. Künftig testen wir den Ablauf vorher mit den Durchführenden und berechnen die Übereinstimmung der Codierenden vor der Hauptcodierung.",
    "antwort": [
-    "Am 13. November reduzierten wir den Plan von 48 auf zwölf Kontakte.",
-    "Seit dem 20. November beschreiben wir wegen uneinheitlich dokumentierter Kontakte nur qualitative Momentaufnahmen.",
-    "Künftig testen wir den Ablauf vor dem Feld mit den Personen, die ihn durchführen.",
     "Künftig codieren alle die Probe vollständig, berechnen die Übereinstimmung vor der Hauptcodierung und klären Grenzfälle gemeinsam."
    ],
    "belege": [
@@ -1635,9 +1602,7 @@
    "frage": "Worauf baut die Praxisarbeit 6b auf?",
    "kurz": "Zuerst auf der Begleitung offener Anliegen und auf der Selbsthilfe mit dem Menschen als sichtbarer Rückfallebene. Den Servicezugang verständlich zu machen, prüft die PA 6b parallel. Die Wahl trifft die PA 6b.",
    "antwort": [
-    "Wir empfehlen der PA 6b, zuerst die Begleitung offener Anliegen und die Selbsthilfe mit sichtbarer Rückfallebene zu vertiefen.",
-    "Den Zugang verständlich zu machen prüft die PA 6b parallel, die Kommunikation dazu folgt, sobald Servicewerte aus Kundensicht vorliegen, die Yuh heute nicht misst.",
-    "Die Wahl trifft die PA 6b."
+    "Den Zugang verständlich zu machen prüft die PA 6b parallel, die Kommunikation dazu folgt, sobald Servicewerte aus Kundensicht vorliegen, die Yuh heute nicht misst."
    ],
    "belege": [
     "i-empfehlung"
@@ -1645,12 +1610,8 @@
   },
   {
    "frage": "Wie sicher sind die Zahlen?",
-   "kurz": "Jede Zahl aus unserer Erhebung rechnet ein Skript aus den bereinigten Daten. Die registrierten Kennzahlen werden gegen die Auswertungsfunktionen geprüft. Texte und Beschriftungen prüfen wir zusätzlich gegen Bericht und Materialband. Doppelte Kennungen haben wir ausgeschlossen, mehrfache Teilnahmen derselben Person bleiben aber möglich. Planwerte wie die Mindestzahl von 30 Yuh-Nutzenden, Vergleichszahlen wie die des BFS und Angaben wie die Zahl der Momentaufnahmen stammen aus Planung, Quellen und Berichtstext. Die drei statistischen Tests waren vor der Auswertung festgelegt, die Nachgewichtung kam am 2. Dezember als Prüfung dazu, repräsentativ macht sie die Stichprobe nicht.",
-   "antwort": [
-    "Vier Zusatzverfahren prüfen bei F1 und F2 Unterschiede und Zusammenhänge.",
-    "Wir haben sie vor Einsicht in die Ergebnisse festgelegt, mit eigenen Python-Skripten gerechnet und mit SciPy (Version 1.13.1) nachgeprüft.",
-    "Die Nachgewichtung haben wir am 2. Dezember 2026 nachträglich ergänzt."
-   ],
+   "kurz": "Jede Zahl aus unserer Erhebung rechnet ein Skript aus den bereinigten Daten. Ein Test vergleicht die Kennzahlen dieser Seite mit dem Ergebnis des Skripts. Texte und Beschriftungen prüfen wir zusätzlich gegen Bericht und Materialband. Doppelte Kennungen haben wir ausgeschlossen, mehrfache Teilnahmen derselben Person bleiben aber möglich. Planwerte wie die Mindestzahl von 30 Yuh-Nutzenden, Vergleichszahlen wie die des BFS und Angaben wie die Zahl der Momentaufnahmen stammen aus Planung, Quellen und Berichtstext. Die drei statistischen Tests und die Nachgewichtung sind die vier Zusatzverfahren aus dem Bericht. Die Tests waren vor der Auswertung festgelegt, die Nachgewichtung kam am 2. Dezember als Prüfung dazu, repräsentativ macht sie die Stichprobe nicht.",
+   "antwort": [],
    "belege": [
     "r-tests",
     "r-gewicht"
@@ -1660,9 +1621,7 @@
    "frage": "Was sagt die Studie über die Servicequalität von Yuh selbst?",
    "kurz": "Wenig. Zur Erfüllung bei Yuh haben zu wenige Yuh-Nutzende geurteilt, die Momentaufnahmen sind Eindrücke ohne Rangfolge, und die Bewertungen zeigen nur, worüber sich Bewertende äussern. Bei Yuh im Google Play Store betrifft die Kritik in 21 von 50 kritischen Bewertungen den Kundendienst, einen Leistungsunterschied zu anderen leiten wir daraus nicht ab.",
    "antwort": [
-    "Den Yuh-Teil beantworten wir nicht, es liegen je Merkmal nur 5 bis 13 gültige Urteile vor.",
-    "Ob Yuh diese Erwartungen im Alltag erfüllt, bleibt offen.",
-    "Die Zellen unterscheiden sich auch im Anteil geschilderter Kontakte; einen Leistungsunterschied leiten wir daraus nicht ab."
+    "Ob Yuh diese Erwartungen im Alltag erfüllt, bleibt offen."
    ],
    "belege": [
     "e-hantel",
@@ -1674,13 +1633,62 @@
    "frage": "Begünstigt die Frage nach dem zusätzlichen Telefon ein Ja?",
    "kurz": "Möglich. Unsere Frage beschreibt eine App, die zusätzlich zu Chat und E-Mail ein Telefon bietet, und das Wort «zusätzlich» macht einen Nachteil schwer sagbar. Wir lesen das Ergebnis deshalb als Haltung im Gedankenspiel, nicht als Verhalten. Auch die Wissensfragen nennen die Tatsache schon.",
    "antwort": [
-    "Zwei Banking-Apps bieten denselben Kundendienst per Chat und E-Mail. Eine bietet zusätzlich Telefonkontakt. Ist das für dich ein Vorteil oder ein Nachteil?",
     "Wusstest du vor dieser Umfrage, dass der Kundendienst von Yuh telefonisch erreichbar ist?"
    ],
    "belege": [
     "k-vorteil",
     "f-tel"
    ]
+  }
+ ],
+ "gemeinsam": [
+  {
+   "titel": "Wie wir bereinigt haben",
+   "text": "Gespeichert waren 279 Antworten. Nicht mitgezählt haben wir unsere eigenen Test- und Pretestantworten, Antworten aus Fassungen vor dem Feldstart und alle, die in weniger als 150 Sekunden fertig waren. Auch Leute, die nur durchgeklickt haben, und doppelte Antworten haben wir aussortiert. Übrig bleiben 192 Antworten, mit denen wir rechnen. Als Durchklicken zählt, wenn jemand in mindestens zwei Fragenblöcken in allen zehn Zeilen denselben Wert gewählt hat. Die 150 Sekunden sind 42 Prozent des Medians der Pretest-Dauer. Jede Regel weisen wir mit der Zahl der betroffenen Antworten aus, und die Ergebnisse rechnen wir einmal mit und einmal ohne die Mindestdauer."
+  },
+  {
+   "titel": "Wie wir die Stichprobe gesteuert haben",
+   "text": "Wir haben mit Quotenzielen nach Alter und Neobank-Nutzung gesteuert. In jeder der sechs Zellen aus drei Altersgruppen und Neobank ja oder nein wollten wir mindestens 15 Antworten, dazu mindestens 30 Yuh-Nutzende. Die Zielwerte orientieren sich an einer Nutzungsquote von 43,8 Prozent. Zugesagt hatten wir 100 auswertbare Antworten, angestrebt 300. Die mindestens 15 je Zelle sind ein Planwert und keine Grenze für Prozente. Die Teilnehmenden haben sich selbst gemeldet. Das ist deshalb kein Quotaverfahren und keine repräsentative Stichprobe, und wir lesen die Anteile als Hinweise."
+  },
+  {
+   "titel": "Wann wir nur Anzahlen nennen",
+   "text": "Wir schreiben jede Zahl als «x von n», damit man sieht, auf welche Gruppe sie sich bezieht. Ist diese Gruppe kleiner als 20, nennen wir nur die Anzahl und keine Prozente. Massgebend ist die Grösse der Gruppe und nicht die gezählte Anzahl. In den Grafiken zu den Bewertungen sind solche Werte grau."
+  },
+  {
+   "titel": "Auf wen sich eine Zahl bezieht",
+   "text": "Jede Zahl hat ihre eigene Basis, denn manche Fragen haben nur bestimmte Leute gesehen. Die Fragen, ob man von Yuhs Telefon und vom Standort Schweiz weiss und ob sich Yuhs Kundendienst unterscheidet, bekamen nur die 54 Neobank-Nutzenden, die Yuh kennen. Bei Fragen zur Wichtigkeit und zum Vorteil zählt «kann ich nicht sagen» nicht zur Basis. Den Anteil von «kann ich nicht beurteilen» nennen wir vor jedem Mittelwert. Fragen im Gedankenspiel, etwa ob ein zusätzliches Telefon ein Vorteil ist, berichten wir als Haltung und nicht als Verhalten."
+  },
+  {
+   "titel": "Wie wir Bewertungen gezogen und codiert haben",
+   "text": "Je Anbieter und Store haben wir per Zufall bis zu 50 kritische und 25 positive Bewertungen gezogen, die am Stichtag 3. November 2026 vorlagen. Kritisch heisst ein oder zwei Sterne. Bei Yuh, Neon und Zak umfasst das Zeitfenster ein Jahr, vom 1. November 2025 bis 31. Oktober 2026. Revolut haben wir nur im gemeinsamen Fenster vom 29. August bis 31. Oktober 2026 gezogen. Jede Bewertung bekommt bis zu drei von zehn Themen, je mit der Richtung Kritik, Lob oder gemischt. Als Kritik am Kundendienst zählen Wartezeit, Erreichbarkeit und Antwortqualität. Bewertungen zitieren wir nicht, wir zählen nur Codes."
+  },
+  {
+   "titel": "Wie gut ein Eintrag belegt ist",
+   "text": "Die Belegstärke von 1 bis 5 ist unsere Ergänzung zur SWOT-Vorlage, festgelegt nach dem Grundsatz der Triangulation. Stufe 5 heisst, dass unabhängige Belege aus verschiedenen Quellen oder Methoden die Aussage direkt bestätigen. Stufe 4 heisst, dass unabhängige Belege sie bestätigen, aber mit Einschränkungen. Stufe 3 heisst, dass eine nachvollziehbare Quelle oder unsere eigene Erhebung sie direkt belegt. Stufe 2 heisst, dass Belege sie nur indirekt oder für einen anderen Zusammenhang stützen. Stufe 1 heisst, dass die Aussage eine Annahme ohne Beleg ist. Zwei Texte derselben Herkunft zählen als ein Beleg."
+  },
+  {
+   "titel": "Wie wir die drei Methoden nebeneinanderlegen",
+   "text": "Wir arbeiten mit drei Methoden, der Online-Befragung, den Service-Momentaufnahmen und der Bewertungsanalyse. Dazu kommen Sekundärquellen wie Unterlagen von Yuh, Studien und Seiten der Anbieter. Für jede vernetzte Erkenntnis zeigt eine Tabelle nach dem Joint Display von Fetters (2013), ob eine Methode sie stützt, ergänzt, nichts dazu sagt oder ihr teilweise widerspricht. Die drei Methoden beruhen auf verschiedenen Leuten und Fällen. Innerhalb einer Methode hängen die Zahlen zusammen, die Methoden verrechnen wir aber nicht miteinander. Wir legen sie nebeneinander und lesen sie gemeinsam."
+  },
+  {
+   "titel": "Das Wirkungsnetz nach Thommen",
+   "text": "Nach Thommen (2022, S. 47) hängt ein Problem meist von mehreren verknüpften Faktoren ab. Unser Wirkungsnetz verbindet die Befunde der drei Methoden in 18 Grössen und 29 Beziehungen. Das Netz ist unsere Lesart. Lesart heisst, dass wir zeigen, wie wir die Befunde zusammen verstehen. Es ist kein gerechnetes Modell von Ursache und Wirkung, und manche Beziehungen sind Annahmen. Welche Grössen aktiv sind, zählen wir in einer Einflussmatrix, die über den Unterricht hinausgeht. Die Belege zu jeder Beziehung stehen im Materialband in Anhang A12."
+  },
+  {
+   "titel": "Plus, Ungleich-Zeichen und Kreise",
+   "text": "Ein Plus heisst, dass sich beide Grössen in dieselbe Richtung bewegen. Ein Ungleich-Zeichen heisst, dass die zweite Grösse sinkt, wenn die erste steigt. Bei Thommen steht statt des Plus ein blosser Pfeil, das Plus haben wir zur Lesbarkeit ergänzt. Zählen wir in einem Kreis eine gerade Zahl von Ungleich-Zeichen, heben sich die Umkehrungen auf und der Kreis verstärkt sich. Bei einer ungeraden Zahl bleibt eine Umkehr übrig, und der Kreis gleicht sich aus. Die Begriffe verstärkend und ausgleichend und diese Zählregel sind unsere Lesehilfe zu den Kreisen bei Thommen. Eine durchgezogene Linie heisst, dass unsere eigenen Daten beide Grössen messen. Gestrichelt ist eine Beziehung, wenn sie sich auf eigene Daten zu einer anderen Grösse, eine Angabe von Yuh, Thommens Logik oder eine Definition stützt. Gepunktet ist eine Annahme. Orange sind die Grössen, die nach der Einflussmatrix aktiv sind."
+  },
+  {
+   "titel": "Zusatzverfahren und Holm-Korrektur",
+   "text": "Zusätzlich zu den Anteilen haben wir vier Zusatzverfahren gerechnet, drei Tests und die Nachgewichtung. Zweimal haben wir geprüft, ob Neobank-Nutzende den Standort Schweiz und ein zusätzliches Telefon anders bewerten als die übrigen Befragten. Einmal haben wir geprüft, ob die Wichtigkeit von Telefon und Selbsthilfe zusammenhängt. Die Tests haben wir vor dem Blick in die Ergebnisse festgelegt. Die p-Werte korrigieren wir nach Holm (1979) für drei Tests. Danach liegt kein p-Wert unter 0,05. Die Tests sind explorativ und erlauben keine Verallgemeinerung auf die Kundschaft."
+  },
+  {
+   "titel": "Kappa und PABAK",
+   "text": "Je zwei von uns haben 138 Bewertungen unabhängig codiert, ohne die Codes der anderen Person zu sehen. Je Kategorie berichten wir den Anteil gleicher Entscheide, Cohens Kappa und PABAK, mit 0,6 als Richtwert. Kappa fällt bei seltenen Kategorien tief aus, auch wenn die Codierenden meist gleich entscheiden. PABAK hängt nur vom Anteil gleicher Entscheide ab, deshalb berichten wir es zusätzlich. Abweichungen haben wir nach den Regeln des Codebuchs gemeinsam entschieden."
+  },
+  {
+   "titel": "Wie wir nachgewichtet haben",
+   "text": "Als Robustheitsprüfung gewichten wir die Antworten nach Alter und Sprachregion auf die ständige Wohnbevölkerung von 16 bis 65 Jahren. Die Sprachregion bestimmen wir einmal aus dem Wohnkanton und einmal aus der Umfragesprache. Die italienische Schweiz legen wir mit der französischen zusammen, weil sie zu wenige Fälle hat. Gewichte über 5 kappen wir. Nachgewichtet ändern sich die Kernergebnisse um höchstens 5,2 Prozentpunkte. Repräsentativ wird die Stichprobe dadurch nicht. Die Nachgewichtung haben wir am 2. Dezember 2026 nachträglich ergänzt."
   }
  ],
  "glossar": [
@@ -1795,8 +1803,18 @@
    },
    "nums": [],
    "titel": "Jeder Punkt ist ein Mensch, dessen Antworten wir auswerten konnten.",
-   "hinweis": "So liest du das. Ein Punkt steht für eine Person, gleich kommen alle anderen dazu.",
-   "mark": ""
+   "hinweis": "Ein Punkt steht für eine Person, gleich kommen alle anderen dazu.",
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "Was ein Punkt bedeutet",
+    "gezaehlt": [
+     "Jeder Punkt steht für eine Person, deren Antworten wir auswerten konnten.",
+     "Gleich kommen alle anderen Befragten dazu."
+    ],
+    "nicht": "Die Punkte zeigen nur, wie viele Antworten wir haben, und noch nicht, wie sie ausgefallen sind.",
+    "regeln": []
+   }
   },
   {
    "id": "s-alle",
@@ -1852,7 +1870,7 @@
       "code": "S2",
       "text": "Wie alt bist du?",
       "antworten": "geschlossen, eine Antwort: unter 16 · 16 bis 29 · 30 bis 49 · 50 bis 65 · über 65",
-      "wer": "unter 16 oder über 65: Ende"
+      "wer": "alle"
      },
      {
       "code": "T1",
@@ -1863,7 +1881,22 @@
     ],
     "zitate": []
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Von 279 gespeicherten Antworten konnten wir 192 auswerten.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Nicht mitgezählt haben wir unsere eigenen Test- und Pretestantworten, Antworten aus Fassungen vor dem Feldstart und alle, die in weniger als 150 Sekunden fertig waren.",
+     "Auch Leute, die nur durchgeklickt haben, und doppelte Antworten haben wir aussortiert."
+    ],
+    "nicht": "Die Leute haben sich selbst gemeldet. Die Anteile zeigen deshalb eine Richtung, gelten aber nicht für alle Banking-App-Nutzenden in der Schweiz.",
+    "regeln": [
+     "Als Durchklicken zählt, wenn jemand in mindestens zwei Fragenblöcken in allen zehn Zeilen denselben Wert von 1 bis 5 gewählt hat. Wer in einem Block nur «kann ich nicht beurteilen» wählte, zählt nicht als Durchklicken.",
+     "Diese Präzisierung haben wir am 1. Dezember 2026 festgelegt und am 2. Dezember umgesetzt. Sie behält vier Fälle in der Auswertung.",
+     "Am 3. November haben wir die Mehrfachauswahl bei der Frage nach den genutzten Apps deutlicher sichtbar gemacht. Fünf der 192 ausgewerteten Antworten stammen aus der früheren Darstellung und können die Neobank-Nutzung unterschätzen.",
+     "Mailadressen können wir den Antworten nicht zuordnen."
+    ]
+   }
   },
   {
    "id": "s-alter",
@@ -1961,12 +1994,22 @@
       "code": "S2",
       "text": "Wie alt bist du?",
       "antworten": "geschlossen, eine Antwort: unter 16 · 16 bis 29 · 30 bis 49 · 50 bis 65 · über 65",
-      "wer": "unter 16 oder über 65: Ende"
+      "wer": "alle"
      }
     ],
     "zitate": [
      "Gegenüber der Bevölkerung von 16 bis 65 Jahren sind Jüngere übervertreten."
     ]
+   },
+   "panel": {
+    "zahl": "94 der 192 Befragten und damit 49 Prozent sind zwischen 16 und 29 Jahre alt.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir teilen die Zahl jeder Altersgruppe durch alle 192 Befragten und runden kaufmännisch.",
+     "Zum Vergleich nehmen wir die ständige Wohnbevölkerung von 16 bis 65 Jahren am 31.12.2025 vom Bundesamt für Statistik. Dort sind 24 Prozent zwischen 16 und 29 Jahre alt."
+    ],
+    "nicht": "Wir vergleichen mit der Bevölkerung von 16 bis 65 Jahren, denn wie alt alle Banking-App-Nutzenden sind, kennen wir nur teilweise.",
+    "regeln": []
    }
   },
   {
@@ -1978,8 +2021,9 @@
      {
       "n": "n",
       "k": "region_de",
-      "label": "alle Befragten nach Wohnkanton",
-      "cols": 16
+      "label": "alle Befragten nach Sprachregion",
+      "cols": 16,
+      "rest": "region_lat"
      }
     ]
    },
@@ -2063,6 +2107,19 @@
     ],
     "zitate": [
      "Am stärksten vertreten ist der Kanton Zürich mit 60 von 192 (31 %); 133 von 189 (70 %) nutzen ihre Banking-App auf Deutsch."
+    ]
+   },
+   "panel": {
+    "zahl": "144 der 192 Befragten wohnen in der Deutschschweiz, also 75 Prozent gegenüber 70 Prozent in der Bevölkerung.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Die Sprachregion leiten wir aus dem Wohnkanton ab.",
+     "Freiburg und Wallis zählen wir zur französischen Schweiz, Bern und Graubünden zur Deutschschweiz.",
+     "Am stärksten vertreten ist der Kanton Zürich mit 60 Personen."
+    ],
+    "nicht": "Auch hier vergleichen wir mit der ganzen Bevölkerung von 16 bis 65 Jahren und nicht mit allen Banking-App-Nutzenden.",
+    "regeln": [
+     "Zusätzlich haben wir freiwillig gefragt, in welcher Sprache die Leute ihre Banking-App nutzen. 133 von 189 nutzen sie auf Deutsch."
     ]
    }
   },
@@ -2196,6 +2253,16 @@
     "zitate": [
      "Die meisten Antworten kamen über die Mails an Hochschulen und Berufsfachschulen (58 von 192) und an Organisationen (49 von 192)."
     ]
+   },
+   "panel": {
+    "zahl": "58 der 192 Antworten kamen über unsere Mails an Schulen, 49 über die Mails an Organisationen.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Jeder Weg hatte im Link eine eigene Kennung. So konnten wir fast jede auswertbare Antwort einem Weg zuordnen, nur 1 kam ohne Kennung.",
+     "Mit Schulen meinen wir Hoch- und Berufsfachschulen, denen wir eine Mail mit Aushang geschickt haben. Mit Organisationen meinen wir Organisationen und Unternehmen."
+    ],
+    "nicht": "Eine Mail erreicht unbekannt viele Personen. Eine Rücklaufquote können wir deshalb nicht berechnen.",
+    "regeln": []
    }
   },
   {
@@ -2274,6 +2341,16 @@
      }
     ],
     "zitate": []
+   },
+   "panel": {
+    "zahl": "82 der 192 Befragten nutzen mindestens eine der vier Neobanken Yuh, Neon, Zak oder Revolut.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir zählen alle, die bei der Frage nach ihren Banking-Apps mindestens eine dieser vier angekreuzt haben.",
+     "Von 16 bis 29 Jahren sind es 42 Personen, von 30 bis 49 Jahren 25 und von 50 bis 65 Jahren 15."
+    ],
+    "nicht": "Die 82 sind die Neobank-Nutzenden unter denen, die sich bei uns gemeldet haben, und keine Stichprobe aller Neobank-Kundinnen und -Kunden.",
+    "regeln": []
    }
   },
   {
@@ -2337,6 +2414,16 @@
     "zitate": [
      "Unter den 192 auswertbaren Befragten nutzen 24 Personen Yuh. Das Ziel von mindestens 30 ist damit nicht erreicht."
     ]
+   },
+   "panel": {
+    "zahl": "24 der 82 Neobank-Nutzenden nutzen Yuh, geplant waren mindestens 30.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir zählen alle, die Yuh bei der Frage nach ihren Banking-Apps angekreuzt haben.",
+     "Die Mindestzahl von 30 hatten wir bei der Planung der Erhebung festgelegt."
+    ],
+    "nicht": "Für Auswertungen nur unter Yuh-Nutzenden bleiben oft weniger als 20 Fälle, und dann nennen wir nur Anzahlen.",
+    "regeln": []
    }
   },
   {
@@ -2351,7 +2438,7 @@
     "neo"
    ],
    "titel": "Wir beginnen oben mit allen 82 Neobank-Nutzenden.",
-   "hinweis": "So liest du das. Jede Reihe zählt Menschen. Mit jedem Absatz kommt eine Reihe darunter dazu.",
+   "hinweis": "Jede Reihe zählt Menschen. Mit jedem Absatz kommt eine Reihe darunter dazu.",
    "mark": "82",
    "doc": {
     "werte": [
@@ -2386,6 +2473,16 @@
      }
     ],
     "zitate": []
+   },
+   "panel": {
+    "zahl": "Wir beginnen mit den 82 Neobank-Nutzenden unter allen 192 Befragten.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Jede Reihe darunter zählt Menschen und hat ihre eigene Basis.",
+     "Mit jedem Schritt kommt eine Reihe dazu."
+    ],
+    "nicht": "Die offene Frage am Anfang, in der die Leute ohne Vorgabe Apps nennen, gehört nicht zu den Stufen dieses Trichters.",
+    "regeln": []
    }
   },
   {
@@ -2419,7 +2516,7 @@
       "k": 21,
       "n": 82,
       "q": "kx('t0_yuh_neobank')",
-      "label": "nennen Yuh ungestützt (T0)",
+      "label": "nennen Yuh ungestützt",
       "orte": [
        "2.6 F1",
        "Materialband: A12 Text"
@@ -2443,12 +2540,22 @@
       "code": "T13A",
       "text": "War dir Yuh vor dieser Umfrage zumindest dem Namen nach bekannt?",
       "antworten": "geschlossen, eine Antwort: ja · nein",
-      "wer": "Yuh nicht in T1"
+      "wer": ""
      }
     ],
     "zitate": [
      "Yuh kennen 54 von 82 (66 %) Neobank-Nutzende. Davon wissen 7 von 54 vom Standort Schweiz (T14A) und 14 von 54 vom Telefon (T14B). Einen Unterschied können 42 von 54 (78 %) nicht beurteilen (T16B). Auch von den 24 Yuh-Nutzenden können 17 es nicht beurteilen."
     ]
+   },
+   "panel": {
+    "zahl": "54 der 82 Neobank-Nutzenden kennen Yuh zumindest dem Namen nach.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wer Yuh selbst nutzt, zählt hier als kennend. Alle anderen haben wir gefragt, ob ihnen Yuh vor der Umfrage zumindest dem Namen nach bekannt war.",
+     "In der offenen Frage am Anfang nennen 21 der 82 Yuh ohne Vorgabe von sich aus."
+    ],
+    "nicht": "Den Namen zu kennen heisst noch nicht, etwas über Yuhs Kundendienst zu wissen.",
+    "regeln": []
    }
   },
   {
@@ -2505,6 +2612,16 @@
     "zitate": [
      "Yuh kennen 54 von 82 (66 %) Neobank-Nutzende. Davon wissen 7 von 54 vom Standort Schweiz (T14A) und 14 von 54 vom Telefon (T14B). Einen Unterschied können 42 von 54 (78 %) nicht beurteilen (T16B). Auch von den 24 Yuh-Nutzenden können 17 es nicht beurteilen."
     ]
+   },
+   "panel": {
+    "zahl": "14 der 54 Leute, die Yuh kennen, wissen vom Telefon.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Diese Frage bekamen nur die 54 Leute, die Yuh kennen. Darum rechnen wir hier mit 54 und nicht mit allen 82 Neobank-Nutzenden.",
+     "«Nein» und «nicht sicher» zählen wir beide als nicht gewusst."
+    ],
+    "nicht": "Die Frage nennt die Tatsache selbst und kann deshalb ein zustimmendes «Ja» fördern, auch wenn «nicht sicher» zur Wahl stand.",
+    "regeln": []
    }
   },
   {
@@ -2560,6 +2677,16 @@
     "zitate": [
      "Yuh kennen 54 von 82 (66 %) Neobank-Nutzende. Davon wissen 7 von 54 vom Standort Schweiz (T14A) und 14 von 54 vom Telefon (T14B). Einen Unterschied können 42 von 54 (78 %) nicht beurteilen (T16B). Auch von den 24 Yuh-Nutzenden können 17 es nicht beurteilen."
     ]
+   },
+   "panel": {
+    "zahl": "Nur 7 der 54 Leute, die Yuh kennen, wissen, dass Mitarbeitende in der Schweiz den Kundendienst betreuen.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Auch diese Frage haben nur die 54 gesehen, die Yuh kennen. Wir zählen nur die Antwort «ja».",
+     "Jede Reihe ist eine eigene Zählung unter denselben Menschen. Wer vom Standort weiss, muss nicht auch vom Telefon wissen."
+    ],
+    "nicht": "Wie beim Telefon nennt die Frage die Tatsache schon und kann so ein «Ja» begünstigen.",
+    "regeln": []
    }
   },
   {
@@ -2621,6 +2748,16 @@
     "zitate": [
      "Yuh kennen 54 von 82 (66 %) Neobank-Nutzende. Davon wissen 7 von 54 vom Standort Schweiz (T14A) und 14 von 54 vom Telefon (T14B). Einen Unterschied können 42 von 54 (78 %) nicht beurteilen (T16B). Auch von den 24 Yuh-Nutzenden können 17 es nicht beurteilen."
     ]
+   },
+   "panel": {
+    "zahl": "42 der 54 Leute, die Yuh kennen, können nicht beurteilen, ob sich Yuhs Kundendienst von anderen unterscheidet.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Gefragt haben wir wieder nur die 54, die Yuh kennen, und gezählt haben wir die Antwort «kann ich nicht beurteilen».",
+     "Einen Unterschied zum Besseren sehen nur 3."
+    ],
+    "nicht": "Dass so viele es nicht beurteilen können, sagt nichts darüber, wie gut Yuhs Kundendienst wirklich ist.",
+    "regeln": []
    }
   },
   {
@@ -2686,6 +2823,16 @@
     "zitate": [
      "Yuh kennen 54 von 82 (66 %) Neobank-Nutzende. Davon wissen 7 von 54 vom Standort Schweiz (T14A) und 14 von 54 vom Telefon (T14B). Einen Unterschied können 42 von 54 (78 %) nicht beurteilen (T16B). Auch von den 24 Yuh-Nutzenden können 17 es nicht beurteilen."
     ]
+   },
+   "panel": {
+    "zahl": "Auch 17 der 24 Yuh-Nutzenden können nicht beurteilen, ob sich Yuhs Kundendienst von anderen unterscheidet.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Hier schauen wir nur auf die 24 Befragten, die Yuh selbst nutzen.",
+     "Wir zählen, wer «kann ich nicht beurteilen» gewählt hat."
+    ],
+    "nicht": "Auch die Yuh-Nutzenden haben sich selbst gemeldet. Für die ganze Kundschaft von Yuh machen wir deshalb keine statistisch gesicherte Aussage.",
+    "regeln": []
    }
   },
   {
@@ -2701,7 +2848,7 @@
     "kennt"
    ],
    "titel": "Yuh ist bekannt, sein Kundendienst nicht.",
-   "hinweis": "Orange sind alle, die Yuh kennen. Jede Reihe darunter ist eine eigene Frage an dieselben Menschen. Fahre über eine Reihe, dann erscheint ihre Zahl.",
+   "hinweis": "Orange ist die Reihe der 54, die Yuh kennen. Jede Reihe darunter ist eine eigene Frage an diese 54, nicht eine Stufe der vorherigen.",
    "mark": "54",
    "doc": {
     "werte": [
@@ -2796,7 +2943,7 @@
       "code": "T13A",
       "text": "War dir Yuh vor dieser Umfrage zumindest dem Namen nach bekannt?",
       "antworten": "geschlossen, eine Antwort: ja · nein",
-      "wer": "Yuh nicht in T1"
+      "wer": ""
      },
      {
       "code": "T14B",
@@ -2821,6 +2968,16 @@
      "Yuh ist bekannt, sein Kundendienst nicht",
      "Yuh kennen 54 von 82 (66 %) Neobank-Nutzende. Davon wissen 7 von 54 vom Standort Schweiz (T14A) und 14 von 54 vom Telefon (T14B). Einen Unterschied können 42 von 54 (78 %) nicht beurteilen (T16B). Auch von den 24 Yuh-Nutzenden können 17 es nicht beurteilen."
     ]
+   },
+   "panel": {
+    "zahl": "54 der 82 Neobank-Nutzenden kennen Yuh, aber nur 14 von ihnen wissen vom Telefon und 7 vom Standort Schweiz.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Die oberste Reihe zählt 82 von 192 Befragten, die zweite 54 von 82 Neobank-Nutzenden.",
+     "Alle Reihen darunter zählen innerhalb der 54, die Yuh kennen."
+    ],
+    "nicht": "Die Reihen sind nicht ineinander verschachtelt. Wer vom Telefon weiss, gehört nicht automatisch zu denen, die vom Standort wissen.",
+    "regeln": []
    }
   },
   {
@@ -2929,6 +3086,21 @@
      "Wer das Telefon nicht kennt, hält es trotzdem für einen Vorteil",
      "Auch wer Yuhs Telefon nicht kennt, sieht darin einen Vorteil (30 von 39)."
     ]
+   },
+   "panel": {
+    "zahl": "30 der 39 Leute, die Yuhs Telefon nicht kennen, halten ein zusätzliches Telefon trotzdem für einen Vorteil.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir haben ein Gedankenspiel gestellt. Zwei Apps bieten denselben Kundendienst per Chat und E-Mail, eine zusätzlich ein Telefon.",
+     "Zur Basis gehören alle, die Yuh kennen, vom Telefon nichts wussten oder nicht sicher waren und die Frage gültig beantwortet haben. Als Vorteil zählen «eher Vorteil» und «grosser Vorteil»."
+    ],
+    "nicht": "Das ist eine Haltung im Gedankenspiel und kein Verhalten. Was die Leute tatsächlich tun würden, zeigt die Zahl nicht.",
+    "regeln": [
+     "Von den Leuten, die Yuhs Telefon kennen, sehen 12 von 13 darin einen Vorteil. Weil diese Gruppe kleiner als 20 ist, nennen wir nur die Anzahl.",
+     "Zwei der 54 Leute, die Yuh kennen, haben die Frage nicht gültig beantwortet. Deshalb ergeben 39 und 13 zusammen nicht 54.",
+     "Über alle Neobank-Nutzenden sehen 64 von 80 ein zusätzliches Telefon als Vorteil und 51 von 82 den Standort Schweiz.",
+     "Ein reines «zusätzlich» lässt einen Nachteil kaum zu. Die Antwortskala selbst reicht aber von «grosser Nachteil» bis «grosser Vorteil»."
+    ]
    }
   },
   {
@@ -2993,6 +3165,20 @@
     "zitate": [
      "In positiven Yuh-Bewertungen werden Kontakt und Kundendienst selten erwähnt"
     ]
+   },
+   "panel": {
+    "zahl": "Nur 4 der 79 positiven Yuh-Bewertungen schildern einen Kontakt mit dem Kundendienst.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir haben öffentliche Bewertungen aus dem App Store und von Google Play per Zufall gezogen und nach einem Codebuch von Hand codiert.",
+     "Hier zählen alle positiven Yuh-Bewertungen aus beiden Stores und beiden Zeitfenstern, jede nur einmal."
+    ],
+    "nicht": "Wir messen, was in den gezogenen Bewertungen steht, und nicht, wie oft Leute nach einem guten Kontakt überhaupt eine Bewertung schreiben.",
+    "regeln": [
+     "Positive Bewertungen vergleichen wir nur mit anderen positiven Bewertungen.",
+     "Yuh selbst schätzt, dass 75 bis 80 Prozent der Anrufenden zufrieden sind. Das ist eine Angabe des Anbieters.",
+     "Insgesamt sind 617 Bewertungen auswertbar."
+    ]
    }
   },
   {
@@ -3050,7 +3236,19 @@
      "Den Mehrwert schätzen Neobank-Nutzende, das Merkmal verbinden sie aber nicht mit Yuh, auch die eigene Kundschaft nicht; die Lücke liegt beim Wissen, nicht bei der Marke."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "30 der 39 Leute, die Yuhs Telefon nicht kennen, sehen darin einen Vorteil, und nur 4 der 79 positiven Yuh-Bewertungen schildern einen Kontakt.",
+    "gezaehlt_titel": "Woher das kommt",
+    "gezaehlt": [
+     "Hier legen wir zwei Befunde nebeneinander, einen aus der Befragung und einen aus den Bewertungen.",
+     "Zusammen lesen wir sie so, dass die Lücke beim Wissen liegt und nicht bei der Marke."
+    ],
+    "nicht": "Befragung und Bewertungen stammen von verschiedenen Leuten. Wir legen sie nebeneinander, verrechnen sie aber nicht miteinander.",
+    "regeln": [
+     "Auch von den 14 Leuten, die vom Telefon wissen, können 9 keinen Unterschied beurteilen. Wissen, Vorteil im Gedankenspiel und erlebter Unterschied sind verschiedene Fragen."
+    ]
+   }
   },
   {
    "id": "k-methoden",
@@ -3061,8 +3259,8 @@
     "explain": true
    },
    "nums": [],
-   "titel": "Jede Erkenntnis prüfen wir mit vier Methoden.",
-   "hinweis": "So liest du das. Jede Zeile ist eine Methode mit dem, was sie beiträgt. Der Punkt ist voll, wenn sie die Erkenntnis stützt, halb, wenn sie ergänzt, leer, wenn sie nichts dazu sagt.",
+   "titel": "Jede Erkenntnis prüfen wir mit drei Methoden und weiteren Quellen.",
+   "hinweis": "Jede Zeile ist eine Methode mit dem, was sie beiträgt. Der Punkt ist voll, wenn sie die Erkenntnis stützt, halb, wenn sie ergänzt, leer, wenn sie nichts dazu sagt.",
    "doc": {
     "werte": [],
     "rechnung": "Die vier Kreise lesen die Zeile KE1 des Joint Display. Gezählt wird nichts, die Kreise zeigen das Urteil je Methode.",
@@ -3081,7 +3279,18 @@
      "Der Vorteil gefällt, wird aber nicht mit Yuh verbunden, und positive Yuh-Bewertungen erwähnen einen Kontakt kaum (A: Telefon als Vorteil ohne Wissen 30 von 39; C: 4 von 79)."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "Woher das kommt",
+    "gezaehlt": [
+     "Für jede Erkenntnis schauen wir, was die Befragung, die Momentaufnahmen und die Bewertungen dazu sagen. Dazu kommen Sekundärquellen wie Unterlagen von Yuh und Studien.",
+     "Ein voller Punkt heisst, dass eine Quelle die Erkenntnis stützt. Ein halber Punkt heisst, dass sie ergänzt, und ein leerer, dass sie nichts dazu sagt.",
+     "Bei dieser Erkenntnis stützt die Befragung sie, Momentaufnahmen, Bewertungen und Sekundärquellen ergänzen sie."
+    ],
+    "nicht": "Die Punkte sind unser Urteil je Quelle und keine gezählte Grösse.",
+    "regeln": []
+   }
   },
   {
    "id": "e-stand",
@@ -3140,6 +3349,18 @@
     "zitate": [
      "Am wichtigsten ist, zu erfahren, wie es mit dem Anliegen weitergeht. 157 von 181 (87 %) gültigen Urteilen nennen es eher oder sehr wichtig. Vergleichen wir Wichtigkeit und Erfüllung bei denselben Personen, die schon Kontakt mit dem Kundendienst ihrer Hauptapp hatten (T4A), liegen nur die Rückmeldung zum Stand und die rasche Antwort über dem Median wichtig und unter dem Median erfüllt. Die grössten Abstände haben Abend (19), Wochenende (18), Selbsthilfe (17) und Stand des Anliegens (17 Prozentpunkte). Abend und Wochenende können 42 und 52 von 149 dieser Personen nicht beurteilen. Den Yuh-Teil beantworten wir nicht, es liegen je Merkmal nur 5 bis 13 gültige Urteile vor."
     ]
+   },
+   "panel": {
+    "zahl": "Für 157 der 181 Befragten mit gültigem Urteil ist es eher oder sehr wichtig, zu erfahren, wie es mit ihrem Anliegen weitergeht.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir haben nach der Wichtigkeit von zehn Eigenschaften eines guten Kundendiensts gefragt, jede auf einer Skala von «unwichtig» bis «sehr wichtig».",
+     "Als wichtig zählen wir die beiden obersten Stufen. Wer «kann ich nicht sagen» wählte, zählt nicht zur Basis."
+    ],
+    "nicht": "Die Zahl sagt, was den Leuten wichtig ist, aber nicht, wie gut ihre App das heute erfüllt.",
+    "regeln": [
+     "Wir vergleichen die Eigenschaften über den Anteil der beiden obersten Stufen und bilden keine Mittelwerte, weil die Abstände zwischen den Stufen nicht gleich gross sein müssen."
+    ]
    }
   },
   {
@@ -3154,7 +3375,7 @@
     "ipa9_e"
    ],
    "titel": "Wichtig heisst nicht erfüllt.",
-   "hinweis": "So liest du das. Der leere Kreis zeigt, wie viele es wichtig finden, zu erfahren, wie es weitergeht, der volle, wie viele das bei ihrer App erfüllt sehen. Gefragt sind alle mit Kontakt zum Kundendienst ihrer Hauptapp, meist einer Hausbank.",
+   "hinweis": "Der leere Kreis zeigt, wie viele es wichtig finden, zu erfahren, wie es weitergeht, der volle, wie viele das bei ihrer App erfüllt sehen. Gefragt sind alle mit Kontakt zum Kundendienst ihrer Hauptapp, meist einer Hausbank.",
    "doc": {
     "werte": [
      {
@@ -3195,7 +3416,7 @@
      },
      {
       "code": "T4",
-      "text": "Wie beurteilst du \\[Hauptapp aus T2\\] bei den folgenden Punkten? (Auch ohne eigenen Kontakt: Wie schätzt du es ein? Wenn du es nicht weisst, wähle «kann ich nicht beurteilen».)",
+      "text": "Wie beurteilst du deine Haupt-App bei den folgenden Punkten? (Auch ohne eigenen Kontakt: Wie schätzt du es ein? Wenn du es nicht weisst, wähle «kann ich nicht beurteilen».)",
       "antworten": "Skalenfrage je Zeile, fünf Knöpfe 1 bis 5, beschriftet nur 1 «sehr schlecht» und 5 «sehr gut»; dazu «kann ich nicht beurteilen»; Zeilen: Ich erhalte rasch eine Antwort von einem Menschen; Mein Anliegen wird beim ersten Kontakt gelöst; Ich kann mich direkt mit einem Menschen austauschen; Erreichbar am Abend; Erreichbar am Wochenende; Erreichbar per Telefon; Die Mitarbeitenden sind in der Schweiz; Antwort in der Sprache, die ich bevorzuge; Ich erfahre, wie es mit meinem Anliegen weitergeht; Ich kann ein Problem selbst in der App lösen, ohne jemanden zu kontaktieren",
       "wer": "alle"
      }
@@ -3204,7 +3425,17 @@
      "Am wichtigsten ist, zu erfahren, wie es mit dem Anliegen weitergeht. 157 von 181 (87 %) gültigen Urteilen nennen es eher oder sehr wichtig. Vergleichen wir Wichtigkeit und Erfüllung bei denselben Personen, die schon Kontakt mit dem Kundendienst ihrer Hauptapp hatten (T4A), liegen nur die Rückmeldung zum Stand und die rasche Antwort über dem Median wichtig und unter dem Median erfüllt. Die grössten Abstände haben Abend (19), Wochenende (18), Selbsthilfe (17) und Stand des Anliegens (17 Prozentpunkte). Abend und Wochenende können 42 und 52 von 149 dieser Personen nicht beurteilen. Den Yuh-Teil beantworten wir nicht, es liegen je Merkmal nur 5 bis 13 gültige Urteile vor."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "114 der 132 Befragten mit Kontakt finden es wichtig, zu erfahren, wie es weitergeht, aber nur 92 sehen das bei ihrer App erfüllt.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Hier zählen nur Leute, die schon Kontakt mit dem Kundendienst ihrer meistgenutzten App hatten und bei beiden Fragen ein gültiges Urteil abgaben.",
+     "Wichtig und erfüllt heisst je eine der beiden obersten Stufen. So vergleichen wir Wichtigkeit und Erfüllung bei denselben Personen."
+    ],
+    "nicht": "Die meistgenutzte App ist meist die einer Hausbank. Über Yuh allein sagt dieses Bild nichts.",
+    "regeln": []
+   }
   },
   {
    "id": "e-hantel",
@@ -3213,7 +3444,7 @@
     "t": "ipa"
    },
    "nums": [],
-   "titel": "Nur zwei Dinge sind wichtiger als die meisten und zugleich weniger erfüllt als die meisten, eine rasche Antwort und der Stand des Anliegens.",
+   "titel": "Rasche Antwort und Stand des Anliegens sind wichtig, aber weniger erfüllt.",
    "hinweis": "Die gestrichelte Linie ist der Median. Auch diese beiden sehen die meisten als erfüllt, es geht um die Lage im Vergleich, nicht um ein schlechtes Urteil.",
    "doc": {
     "werte": [
@@ -3417,7 +3648,7 @@
      },
      {
       "code": "T4",
-      "text": "Wie beurteilst du \\[Hauptapp aus T2\\] bei den folgenden Punkten? (Auch ohne eigenen Kontakt: Wie schätzt du es ein? Wenn du es nicht weisst, wähle «kann ich nicht beurteilen».)",
+      "text": "Wie beurteilst du deine Haupt-App bei den folgenden Punkten? (Auch ohne eigenen Kontakt: Wie schätzt du es ein? Wenn du es nicht weisst, wähle «kann ich nicht beurteilen».)",
       "antworten": "Skalenfrage je Zeile, fünf Knöpfe 1 bis 5, beschriftet nur 1 «sehr schlecht» und 5 «sehr gut»; dazu «kann ich nicht beurteilen»; Zeilen: Ich erhalte rasch eine Antwort von einem Menschen; Mein Anliegen wird beim ersten Kontakt gelöst; Ich kann mich direkt mit einem Menschen austauschen; Erreichbar am Abend; Erreichbar am Wochenende; Erreichbar per Telefon; Die Mitarbeitenden sind in der Schweiz; Antwort in der Sprache, die ich bevorzuge; Ich erfahre, wie es mit meinem Anliegen weitergeht; Ich kann ein Problem selbst in der App lösen, ohne jemanden zu kontaktieren",
       "wer": "alle"
      }
@@ -3427,7 +3658,20 @@
      "Am wichtigsten ist, zu erfahren, wie es mit dem Anliegen weitergeht. 157 von 181 (87 %) gültigen Urteilen nennen es eher oder sehr wichtig. Vergleichen wir Wichtigkeit und Erfüllung bei denselben Personen, die schon Kontakt mit dem Kundendienst ihrer Hauptapp hatten (T4A), liegen nur die Rückmeldung zum Stand und die rasche Antwort über dem Median wichtig und unter dem Median erfüllt. Die grössten Abstände haben Abend (19), Wochenende (18), Selbsthilfe (17) und Stand des Anliegens (17 Prozentpunkte). Abend und Wochenende können 42 und 52 von 149 dieser Personen nicht beurteilen. Den Yuh-Teil beantworten wir nicht, es liegen je Merkmal nur 5 bis 13 gültige Urteile vor."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Von den Befragten mit Kontakt finden 81 Prozent eine rasche Antwort wichtig und 71 Prozent erfüllt, beim Stand des Anliegens sind es 86 und 70 Prozent.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Für jede der zehn Eigenschaften rechnen wir bei denselben Personen den Anteil wichtig und den Anteil erfüllt.",
+     "Die gestrichelten Linien sind die Mediane, getrennt für Wichtigkeit und Erfüllung gerechnet. Beide liegen gerundet bei 73 Prozent."
+    ],
+    "nicht": "Auch diese beiden Eigenschaften sehen die meisten als erfüllt. Es geht um die Lage im Vergleich zu den anderen Eigenschaften und nicht um ein schlechtes Urteil.",
+    "regeln": [
+     "Jede Eigenschaft hat ihre eigene Basis, je nachdem, wie viele bei beiden Fragen ein gültiges Urteil abgaben.",
+     "Den Teil nur für Yuh beantworten wir nicht. Je Eigenschaft liegen dort nur 5 bis 13 gültige Urteile vor."
+    ]
+   }
   },
   {
    "id": "e-selbst",
@@ -3549,12 +3793,22 @@
       "code": "T16Q",
       "text": "Warum lieber selbst in der App?",
       "antworten": "geschlossen, eine Antwort: das geht schneller · ich will niemanden bemühen · schlechte Erfahrungen mit Kundendiensten · ich löse Dinge generell lieber selbst · anderes",
-      "wer": "T16P = selbst in der App"
+      "wer": ""
      }
     ],
     "zitate": [
      "Bei gleich schneller Lösung bevorzugen 76 von 192 (40 %) die Lösung selbst in der App, 35 von 192 (18 %) Mitarbeitende, und 51 von 192 (27 %) machen es vom Problem abhängig (T16P). Kein Gegensatz: 99 von 184 finden Selbsthilfe und Telefon beide wichtig, und von denen, die lieber selbst lösen, sehen 51 von 71 das Telefon als Vorteil."
     ]
+   },
+   "panel": {
+    "zahl": "76 der 192 Befragten würden ein Problem lieber selbst in der App lösen, wenn beide Wege gleich schnell sind.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir haben gefragt, welchen Weg man bevorzugt, wenn sich ein Problem auf beiden Wegen gleich schnell lösen lässt.",
+     "Lieber mit Mitarbeitenden lösen es 35, und 51 machen es vom Problem abhängig."
+    ],
+    "nicht": "37 der 76, die lieber selbst lösen, begründen das mit «das geht schneller», obwohl die Frage gleiche Geschwindigkeit vorgab.",
+    "regeln": []
    }
   },
   {
@@ -3575,7 +3829,7 @@
     "beides"
    ],
    "titel": "99 von 184 finden Selbsthilfe und Telefon beide wichtig.",
-   "hinweis": "Selbsthilfe und Mensch sind kein Gegensatz. Selbsthilfe heisst, ein Problem selbst in der App lösen.",
+   "hinweis": "Selbsthilfe und Telefon schliessen sich nicht aus. Selbsthilfe heisst, ein Problem selbst in der App lösen.",
    "mark": "99 beides wichtig",
    "doc": {
     "werte": [
@@ -3640,6 +3894,16 @@
      "Bei gleich schneller Lösung bevorzugen 76 von 192 (40 %) die Lösung selbst in der App, 35 von 192 (18 %) Mitarbeitende, und 51 von 192 (27 %) machen es vom Problem abhängig (T16P). Kein Gegensatz: 99 von 184 finden Selbsthilfe und Telefon beide wichtig, und von denen, die lieber selbst lösen, sehen 51 von 71 das Telefon als Vorteil.",
      "Selbsthilfe zuerst, der Mensch als Absicherung (A: 99 von 184; B: Anleitung zur Selbsthilfe)."
     ]
+   },
+   "panel": {
+    "zahl": "99 der 184 Befragten finden sowohl die Erreichbarkeit per Telefon als auch die Selbsthilfe in der App eher oder sehr wichtig.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir zählen alle, die bei beiden Eigenschaften eine der zwei obersten Stufen gewählt haben, unter allen mit gültigem Urteil zu beiden.",
+     "Von denen, die lieber selbst lösen und die Telefonfrage gültig beantwortet haben, sehen 51 von 71 ein zusätzliches Telefon als Vorteil."
+    ],
+    "nicht": "Gefragt haben wir nach dem Telefon und nicht allgemein nach dem Menschen. Wie die Leute einen Chat mit Mitarbeitenden sehen, zeigt diese Zahl nicht.",
+    "regeln": []
    }
   },
   {
@@ -3718,12 +3982,22 @@
       "code": "T6",
       "text": "Bei welcher Banking-App hattest du in den letzten zwölf Monaten zuletzt Kontakt mit dem Kundendienst?",
       "antworten": "geschlossen, eine Antwort: App meiner Hausbank · Zak · Revolut · Yuh · Neon · andere (Freitext bei: Welche Bank? · Welche App?)",
-      "wer": "T5 = ja"
+      "wer": ""
      }
     ],
     "zitate": [
      "98 von 192 (51 %) hatten in den letzten zwölf Monaten Kontakt mit einem Kundendienst, meist einer Hausbank, mit Yuh nur 5. Standardanliegen wie Karte und Anmeldung wurden in 35 von 42 Fällen beim ersten Kontakt gelöst, Fallbearbeitung wie Zahlung und Dokumente in 11 von 23. Zufrieden waren nach einer Lösung beim ersten Kontakt 54 von 62, ohne sie 9 von 23. Heute gelöst ist das Anliegen bei 26 von 36, die keine Lösung beim ersten Austausch angaben oder sich nicht erinnern."
     ]
+   },
+   "panel": {
+    "zahl": "98 der 192 Befragten hatten in den letzten zwölf Monaten Kontakt mit einem Kundendienst, nur bei 5 davon war der letzte Kontakt bei Yuh.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Als Kontakt zählt, wenn jemand einem Kundendienst geschrieben, mit ihm gechattet, auch mit einem Chatbot, oder angerufen hat.",
+     "Danach haben wir gefragt, bei welcher App der letzte Kontakt war. Meist war es eine Hausbank."
+    ],
+    "nicht": "Wir fragen nur nach dem letzten Kontakt. Frühere Kontakte bei Yuh sind deshalb nicht ausgeschlossen.",
+    "regeln": []
    }
   },
   {
@@ -3799,18 +4073,30 @@
       "code": "T8",
       "text": "Worum ging es hauptsächlich?",
       "antworten": "geschlossen, eine Antwort: Karte · Anmeldung in der App · Zahlung · Kontoeröffnung oder Kontoschliessung · Geldanlagen · Dokumente · anderes",
-      "wer": "T5 = ja"
+      "wer": ""
      },
      {
       "code": "T10",
       "text": "War dein Anliegen nach dem ersten Austausch mit dem Kundendienst gelöst, ohne dass du erneut nachfragen musstest?",
       "antworten": "geschlossen, eine Antwort: ja · nein · weiss ich nicht mehr",
-      "wer": "T5 = ja, nicht bei T9 «bis heute keine Antwort»"
+      "wer": ""
      }
     ],
     "zitate": [
      "98 von 192 (51 %) hatten in den letzten zwölf Monaten Kontakt mit einem Kundendienst, meist einer Hausbank, mit Yuh nur 5. Standardanliegen wie Karte und Anmeldung wurden in 35 von 42 Fällen beim ersten Kontakt gelöst, Fallbearbeitung wie Zahlung und Dokumente in 11 von 23. Zufrieden waren nach einer Lösung beim ersten Kontakt 54 von 62, ohne sie 9 von 23. Heute gelöst ist das Anliegen bei 26 von 36, die keine Lösung beim ersten Austausch angaben oder sich nicht erinnern.",
      "Bei allen Anbietern hängt Fallbearbeitung mit seltenerer Erstlösung und mit Servicekritik zusammen (A, Zahlung und Dokumente: gelöst 11 von 23; C, Sperrung mit Kundendienstkritik 23 von 39); für Yuh ist das eine Hypothese."
+    ]
+   },
+   "panel": {
+    "zahl": "Bei Zahlungen und Dokumenten löste der erste Kontakt 11 von 23 Anliegen, bei Karte und Anmeldung 35 von 42.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir nehmen den letzten Kontakt bei allen Anbietern zusammen und teilen ihn nach der Art des Anliegens ein. Karte und Anmeldung nennen wir Standardanliegen, Zahlung und Dokumente Fallbearbeitung.",
+     "Gelöst heisst, dass das Anliegen nach dem ersten Austausch erledigt war, ohne dass jemand nachfragen musste."
+    ],
+    "nicht": "Standardanliegen liefen öfter über das Telefon. Ob die Art des Anliegens oder der Kanal den Unterschied macht, können wir nicht trennen.",
+    "regeln": [
+     "Die Zahlen gelten für alle Anbieter zusammen, meist Hausbanken. Für Yuh allein ist das eine Hypothese."
     ]
    }
   },
@@ -3830,7 +4116,7 @@
      {
       "n": "nofcr_zufr.n",
       "k": "nofcr_zufr",
-      "label": "ohne Lösung beim ersten Austausch",
+      "label": "ohne Lösung beim ersten Kontakt",
       "cols": 8
      }
     ]
@@ -3838,8 +4124,8 @@
    "nums": [
     "fcr_zufr"
    ],
-   "titel": "Wer beim ersten Kontakt eine Lösung bekam, war meist zufrieden, 54 von 62.",
-   "hinweis": "Ohne Lösung beim ersten Austausch waren es deutlich weniger. Das ist ein Zusammenhang, keine Ursache.",
+   "titel": "54 von 62, die beim ersten Kontakt eine Lösung bekamen, waren zufrieden.",
+   "hinweis": "Ohne Lösung beim ersten Kontakt waren es deutlich weniger. Das ist ein Zusammenhang, keine Ursache.",
    "mark": "54 zufrieden",
    "doc": {
     "werte": [
@@ -3869,7 +4155,7 @@
       "key": "nofcr_zufr"
      }
     ],
-    "rechnung": "Zufrieden heisst Stufe 4 oder 5 bei T11. Nach Lösung beim ersten Kontakt (T10 ja) 54 von 62, ohne Lösung beim ersten Austausch 9 von 23 (39 Prozent). Kontakte ohne Antwort zählen nicht dazu. Unter den 23 ohne Lösung beim ersten Austausch sind auch Fälle, die später gelöst wurden.",
+    "rechnung": "Zufrieden heisst Stufe 4 oder 5 bei T11. Nach Lösung beim ersten Kontakt (T10 ja) 54 von 62, ohne Lösung beim ersten Kontakt 9 von 23 (39 Prozent). Kontakte ohne Antwort zählen nicht dazu. Unter den 23 ohne Lösung beim ersten Kontakt sind auch Fälle, die später gelöst wurden.",
     "regeln": [
      "T14A und T14B sehen nur Personen, die Yuh kennen; ihr Nenner ist deshalb 54. Die 37 offenen Nennungen in T13 haben wir gezählt, aber nicht codiert. Den Anteil «kann ich nicht beurteilen» nennen wir vor jedem Mittelwert. T15, T15B und T16P berichten wir als Haltung im Gedankenspiel, nicht als Verhalten. Der stille Wechsel ist T3C \\= ja mit T3C2 \\= nein. Soll und Ist je Quote stehen in Tabelle 3 (Kapitel 2.5)."
     ],
@@ -3885,19 +4171,29 @@
       "code": "T10",
       "text": "War dein Anliegen nach dem ersten Austausch mit dem Kundendienst gelöst, ohne dass du erneut nachfragen musstest?",
       "antworten": "geschlossen, eine Antwort: ja · nein · weiss ich nicht mehr",
-      "wer": "T5 = ja, nicht bei T9 «bis heute keine Antwort»"
+      "wer": ""
      },
      {
       "code": "T11",
       "text": "Wie zufrieden warst du mit diesem Kontakt insgesamt?",
       "antworten": "Skalenfrage, fünf Knöpfe 1 bis 5, beschriftet nur 1 «sehr unzufrieden» und 5 «sehr zufrieden», ohne Ausweichoption",
-      "wer": "T5 = ja"
+      "wer": ""
      }
     ],
     "zitate": [
      "98 von 192 (51 %) hatten in den letzten zwölf Monaten Kontakt mit einem Kundendienst, meist einer Hausbank, mit Yuh nur 5. Standardanliegen wie Karte und Anmeldung wurden in 35 von 42 Fällen beim ersten Kontakt gelöst, Fallbearbeitung wie Zahlung und Dokumente in 11 von 23. Zufrieden waren nach einer Lösung beim ersten Kontakt 54 von 62, ohne sie 9 von 23. Heute gelöst ist das Anliegen bei 26 von 36, die keine Lösung beim ersten Austausch angaben oder sich nicht erinnern.",
      "Lösung und Tempo hängen beide mit der Zufriedenheit zusammen, ohne Rangfolge (A: 54 von 62 gegen 9 von 23); dass die Rückmeldung zum Stand beides verbindet, ist unsere Annahme (R2)."
     ]
+   },
+   "panel": {
+    "zahl": "54 der 62 Leute, die beim ersten Kontakt eine Lösung bekamen, waren zufrieden, ohne Lösung waren es 9 von 23.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Zufrieden heisst Stufe 4 oder 5 auf der Skala von 1 bis 5.",
+     "Kontakte, auf die nie eine Antwort kam, zählen wir nicht mit. Unter den 23 ohne Lösung beim ersten Austausch sind auch Fälle, die später gelöst wurden."
+    ],
+    "nicht": "Lösung und Zufriedenheit hängen zusammen. Ob die Lösung die Zufriedenheit auslöst, können wir mit unseren Daten nicht sagen.",
+    "regeln": []
    }
   },
   {
@@ -3932,7 +4228,20 @@
      "Ein Gespräch mit mehreren Anliegen zählt als ein Kontakt; Ablauf und Eindruck je Anbieter stehen in (Anhang A4)."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So haben wir beobachtet",
+    "gezaehlt": [
+     "Zwei von uns haben vom 17. bis 20. November 2026 bei Yuh Chatanfragen zu drei Anliegen und drei Telefongespräche festgehalten.",
+     "Bei Zak waren es drei Kontaktformulare und ein Telefongespräch. Ein Gespräch mit mehreren Anliegen zählt als ein Kontakt."
+    ],
+    "nicht": "Die Momentaufnahmen zeigen Erfahrungen und Eindrücke, aber keine Prozente, Lösungsquoten oder Rangfolge.",
+    "regeln": [
+     "Die Eindrücke hängen von der jeweiligen Mitarbeiterin, der Tageszeit und unserer eigenen Erwartung ab.",
+     "Ein Teil der Angaben stammt aus dem Gedächtnis, ein Teil der Schilderungen aus zweiter Hand."
+    ]
+   }
   },
   {
    "id": "m-telefon",
@@ -3960,7 +4269,17 @@
      "Am Telefon erklärten Mitarbeitende die drei Anliegen, die Zahlung nur als Frage, weil wir keine getätigt hatten; schriftlich antwortete bei Yuh ein Automat, bei Zak folgte ein Rückrufangebot. Am Telefon leiteten sie auch zur Selbsthilfe an, etwa zum Sperren der Karte in der App; geprüft haben wir nur Standardanliegen an Werktagen."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So haben wir beobachtet",
+    "gezaehlt": [
+     "Wir haben bei Yuh und bei Zak angerufen und festgehalten, wie das Gespräch ablief und welchen Eindruck es machte.",
+     "Bei beiden erklärte ein Mensch unsere Anliegen und zeigte auch, wie man sich selbst hilft, zum Beispiel beim Sperren der Karte in der App."
+    ],
+    "nicht": "Die Zahlung war nur eine Frage, weil wir keine echte Zahlung getätigt hatten. Wie der Kundendienst einen echten Zahlungsfall bearbeitet, haben wir nicht gesehen.",
+    "regeln": []
+   }
   },
   {
    "id": "m-schriftlich",
@@ -3989,7 +4308,17 @@
      "Am Telefon erklärten Mitarbeitende die drei Anliegen, die Zahlung nur als Frage, weil wir keine getätigt hatten; schriftlich antwortete bei Yuh ein Automat, bei Zak folgte ein Rückrufangebot. Am Telefon leiteten sie auch zur Selbsthilfe an, etwa zum Sperren der Karte in der App; geprüft haben wir nur Standardanliegen an Werktagen."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So haben wir beobachtet",
+    "gezaehlt": [
+     "Bei Yuh haben wir im Chat geschrieben, bei Zak das Kontaktformular ausgefüllt, denn einen Chat hat Zak nicht.",
+     "Bei Zak kam jedes Mal sofort eine automatische Bestätigung und nach rund einem Tag das Angebot, zurückzurufen."
+    ],
+    "nicht": "Schriftlich bietet Zak nur das Kontaktformular mit Rückruf an. Chat und Formular können wir deshalb nicht direkt vergleichen.",
+    "regeln": []
+   }
   },
   {
    "id": "m-offen",
@@ -4001,7 +4330,7 @@
    },
    "nums": [],
    "titel": "Ob und wann Yuhs Chat an einen Menschen übergibt, blieb offen.",
-   "hinweis": "Geprüft haben wir drei Standardanliegen, Karte, neues Handy und Zahlung, nur an Werktagen. Zak hat keinen Chat.",
+   "hinweis": "Wir haben drei Anliegen geprüft, die Karte, ein neues Handy und eine Zahlung, nur an Werktagen. Zak hat keinen Chat.",
    "doc": {
     "werte": [],
     "rechnung": "Qualitative Beobachtung, nichts gezählt.",
@@ -4019,7 +4348,17 @@
      "Am Telefon erklärten Mitarbeitende die drei Anliegen, die Zahlung nur als Frage, weil wir keine getätigt hatten; schriftlich antwortete bei Yuh ein Automat, bei Zak folgte ein Rückrufangebot. Am Telefon leiteten sie auch zur Selbsthilfe an, etwa zum Sperren der Karte in der App; geprüft haben wir nur Standardanliegen an Werktagen."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So haben wir beobachtet",
+    "gezaehlt": [
+     "Im Chat von Yuh antwortete bei unseren Anfragen ein Automat.",
+     "Geprüft haben wir drei Anliegen, die Karte, ein neues Handy und eine Frage zur Zahlung, alle an Werktagen."
+    ],
+    "nicht": "Wir haben nur an Werktagen und nur mit diesen drei Anliegen geprüft. Ob der Chat zu anderen Zeiten oder bei anderen Anliegen an einen Menschen übergibt, wissen wir nicht.",
+    "regeln": []
+   }
   },
   {
    "id": "c-einheit",
@@ -4070,7 +4409,20 @@
      "Als Kundendienstkritik zählen wir Bewertungen mit Kritik am Kundendienst (Kategorien 1 bis 3, Urteil Kritik). Im Zeitfenster Jahr sind es im Google Play Store bei Yuh 21 von 50 (42 %) kritischen Bewertungen, bei Neon 13 von 50 (26 %) und bei Zak 10 von 30 (33 %). Im App Store sind es bei Yuh 15 von 50 (30 %) und bei Neon 19 von 50 (38 %); Zak hat dort nur 15 kritische Bewertungen. Im gemeinsamen Fenster ab 29. August 2026 sind es im Google Play Store bei Yuh 12 von 25 und bei Revolut 16 von 50 Bewertungen, im App Store 9 von 18 und 13 von 26."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Bei Yuh auf Google Play haben wir 50 kritische Bewertungen gezogen.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Je Anbieter und Store haben wir per Zufall bis zu fünfzig kritische Bewertungen gezogen und von Hand codiert.",
+     "Kritisch heisst ein oder zwei Sterne. Bei Yuh, Neon und Zak stammen die Bewertungen aus einem Jahr, vom 1. November 2025 bis 31. Oktober 2026."
+    ],
+    "nicht": "Die Bewertungen zeigen die Sicht derer, die eine Bewertung schreiben, und nicht die der ganzen Kundschaft.",
+    "regeln": [
+     "Kritische und positive Bewertungen haben wir getrennt gezogen.",
+     "Wir zitieren keine Bewertungen, wir zählen nur, welche Themen vorkommen."
+    ]
+   }
   },
   {
    "id": "c-yuh",
@@ -4155,6 +4507,16 @@
     "zitate": [
      "Als Kundendienstkritik zählen wir Bewertungen mit Kritik am Kundendienst (Kategorien 1 bis 3, Urteil Kritik). Im Zeitfenster Jahr sind es im Google Play Store bei Yuh 21 von 50 (42 %) kritischen Bewertungen, bei Neon 13 von 50 (26 %) und bei Zak 10 von 30 (33 %). Im App Store sind es bei Yuh 15 von 50 (30 %) und bei Neon 19 von 50 (38 %); Zak hat dort nur 15 kritische Bewertungen. Im gemeinsamen Fenster ab 29. August 2026 sind es im Google Play Store bei Yuh 12 von 25 und bei Revolut 16 von 50 Bewertungen, im App Store 9 von 18 und 13 von 26."
     ]
+   },
+   "panel": {
+    "zahl": "In 21 der 50 kritischen Yuh-Bewertungen bei Google Play geht es um den Kundendienst, im App Store in 15 von 50.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Als Kritik am Kundendienst zählen wir eine Bewertung, wenn sie Wartezeit, Erreichbarkeit oder Antwortqualität kritisiert.",
+     "Eine Bewertung zählt einmal, auch wenn sie mehrere dieser Themen nennt."
+    ],
+    "nicht": "Wie viele Kundinnen und Kunden von Yuh insgesamt mit dem Kundendienst unzufrieden sind, zeigt die Zahl nicht.",
+    "regeln": []
    }
   },
   {
@@ -4174,7 +4536,7 @@
     "thema_app"
    ],
    "titel": "Am häufigsten kritisiert wird die App selbst.",
-   "hinweis": "Kritische Yuh-Bewertungen bei Google Play, eine Bewertung kann mehrere Themen haben. In allen Zellen mit genug Bewertungen ist die App das häufigste Kritikthema.",
+   "hinweis": "Kritische Yuh-Bewertungen bei Google Play, eine Bewertung kann mehrere Themen haben. Bei allen Apps und Stores mit genug Bewertungen ist die App das häufigste Kritikthema.",
    "mark": "29 von 50",
    "doc": {
     "werte": [
@@ -4239,6 +4601,16 @@
     "zitate": [
      "Als Kundendienstkritik zählen wir Bewertungen mit Kritik am Kundendienst (Kategorien 1 bis 3, Urteil Kritik). Im Zeitfenster Jahr sind es im Google Play Store bei Yuh 21 von 50 (42 %) kritischen Bewertungen, bei Neon 13 von 50 (26 %) und bei Zak 10 von 30 (33 %). Im App Store sind es bei Yuh 15 von 50 (30 %) und bei Neon 19 von 50 (38 %); Zak hat dort nur 15 kritische Bewertungen. Im gemeinsamen Fenster ab 29. August 2026 sind es im Google Play Store bei Yuh 12 von 25 und bei Revolut 16 von 50 Bewertungen, im App Store 9 von 18 und 13 von 26."
     ]
+   },
+   "panel": {
+    "zahl": "In 29 der 50 kritischen Yuh-Bewertungen bei Google Play geht es um die App selbst.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Eine Bewertung kann bis zu drei Themen haben. Deshalb ergeben die Themen zusammen mehr als 50.",
+     "Nach der App folgen Erreichbarkeit mit 12, Wartezeit mit 10 und Antwortqualität mit 8 Bewertungen."
+    ],
+    "nicht": "Beim Thema App stimmten die beiden Codierenden seltener überein. Diesen Wert lesen wir deshalb nur als Tendenz.",
+    "regeln": []
    }
   },
   {
@@ -4315,7 +4687,7 @@
       {
        "n": "kd_Zak_as.n",
        "k": "kd_Zak_as",
-       "label": "Zak, wenige Bewertungen",
+       "label": "Zak, nur wenige Bewertungen",
        "cols": 6,
        "tone": "mid",
        "mark": true
@@ -4407,6 +4779,18 @@
      "Als Kundendienstkritik zählen wir Bewertungen mit Kritik am Kundendienst (Kategorien 1 bis 3, Urteil Kritik). Im Zeitfenster Jahr sind es im Google Play Store bei Yuh 21 von 50 (42 %) kritischen Bewertungen, bei Neon 13 von 50 (26 %) und bei Zak 10 von 30 (33 %). Im App Store sind es bei Yuh 15 von 50 (30 %) und bei Neon 19 von 50 (38 %); Zak hat dort nur 15 kritische Bewertungen. Im gemeinsamen Fenster ab 29. August 2026 sind es im Google Play Store bei Yuh 12 von 25 und bei Revolut 16 von 50 Bewertungen, im App Store 9 von 18 und 13 von 26.",
      "Im Google Play Store ist der Kundendienst bei Yuh häufiger Thema der Kritik als bei Neon und Zak, im App Store seltener als bei Neon. Die Zellen unterscheiden sich auch im Anteil geschilderter Kontakte; einen Leistungsunterschied leiten wir daraus nicht ab."
     ]
+   },
+   "panel": {
+    "zahl": "Bei Google Play betrifft die Kritik bei Yuh in 42 Prozent der kritischen Bewertungen den Kundendienst, bei Neon in 26 und bei Zak in 33 Prozent.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Je Anbieter und Store teilen wir die Bewertungen mit Kritik am Kundendienst durch alle kritischen Bewertungen dieser Gruppe.",
+     "Im App Store ist das Bild anders. Dort liegt Yuh mit 15 von 50 unter Neon mit 19 von 50."
+    ],
+    "nicht": "Die Anbieter unterscheiden sich auch darin, wie oft Bewertungen einen Kontakt schildern. Einen Unterschied in der Leistung der Kundendienste leiten wir daraus nicht ab.",
+    "regeln": [
+     "Zak hat im App Store nur 15 kritische Bewertungen, davon kritisieren 4 den Kundendienst. Dort nennen wir nur die Anzahl."
+    ]
    }
   },
   {
@@ -4437,8 +4821,8 @@
     "kdg_Yuh_gp"
    ],
    "mark": "12 von 25",
-   "titel": "Auch bei Revolut ist der Kundendienst ein Thema der Kritik, bei Yuh betrifft sie bei Google Play im selben Fenster einen höheren Anteil.",
-   "hinweis": "Revolut haben wir nur für gut zwei Monate ab Ende August gezogen, Yuh steht hier mit demselben kurzen Fenster daneben. Die Felder sind verschieden gross, verglichen wird der Anteil.",
+   "titel": "Auch bei Revolut wird der Kundendienst kritisiert, bei Yuh aber öfter.",
+   "hinweis": "Gezählt sind kritische Bewertungen bei Google Play. Revolut haben wir nur von Ende August bis Ende Oktober gezogen, deshalb steht Yuh hier mit demselben Zeitraum daneben. Verglichen wird der Anteil.",
    "doc": {
     "werte": [
      {
@@ -4478,6 +4862,16 @@
     "zitate": [
      "Als Kundendienstkritik zählen wir Bewertungen mit Kritik am Kundendienst (Kategorien 1 bis 3, Urteil Kritik). Im Zeitfenster Jahr sind es im Google Play Store bei Yuh 21 von 50 (42 %) kritischen Bewertungen, bei Neon 13 von 50 (26 %) und bei Zak 10 von 30 (33 %). Im App Store sind es bei Yuh 15 von 50 (30 %) und bei Neon 19 von 50 (38 %); Zak hat dort nur 15 kritische Bewertungen. Im gemeinsamen Fenster ab 29. August 2026 sind es im Google Play Store bei Yuh 12 von 25 und bei Revolut 16 von 50 Bewertungen, im App Store 9 von 18 und 13 von 26."
     ]
+   },
+   "panel": {
+    "zahl": "Im selben Fenster kritisieren bei Google Play 12 von 25 kritischen Yuh-Bewertungen den Kundendienst, bei Revolut 16 von 50.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Revolut haben wir nur vom 29. August bis 31. Oktober 2026 gezogen.",
+     "Damit der Vergleich aufgeht, nehmen wir für Yuh dasselbe kurze Fenster und vergleichen die Anteile."
+    ],
+    "nicht": "Gut zwei Monate sind ein kurzes Fenster. Über ein ganzes Jahr können wir Yuh und Revolut nicht vergleichen.",
+    "regeln": []
    }
   },
   {
@@ -4507,9 +4901,9 @@
    "nums": [
     "c_kontakt"
    ],
-   "titel": "Über alle vier Apps und beide Zeitfenster kritisieren kritische Bewertungen, die einen Kontakt schildern, fast immer auch den Kundendienst, 111 von 119.",
-   "hinweis": "Ohne geschilderten Kontakt kommt es selten vor. Das liegt teils am Codebuch, denn wer einen Kontakt schildert, bewertet ihn meist.",
-   "mark": "111",
+   "mark": "111 von 119",
+   "titel": "Schildert eine kritische Bewertung einen Kontakt, kritisiert sie fast immer auch den Kundendienst.",
+   "hinweis": "Gezählt sind alle vier Apps über beide Zeiträume. Rechts sind die Bewertungen ohne geschilderten Kontakt, dunkelgrau die wenigen davon, die den Kundendienst trotzdem kritisieren. Dass es mit Kontakt so oft vorkommt, liegt teils an unseren Codierregeln, denn wer einen Kontakt schildert, bewertet ihn meist.",
    "doc": {
     "werte": [
      {
@@ -4547,6 +4941,16 @@
     "zitate": [
      "Kritische Bewertungen, die einen Kontakt schildern, kritisieren in 111 von 119 Fällen den Kundendienst, ohne geschilderten Kontakt in 16 von 234. Bei Yuh schildern 20 von 50 (Google Play) und 15 von 50 (App Store) einen Kontakt und kritisieren dabei alle den Kundendienst; bei Neon im Google Play Store nur 6 von 50, im App Store 24 von 50."
     ]
+   },
+   "panel": {
+    "zahl": "111 der 119 kritischen Bewertungen, die einen Kontakt schildern, kritisieren auch den Kundendienst.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir zählen alle kritischen Bewertungen über alle vier Anbieter und beide Zeitfenster, jede nur einmal.",
+     "Ohne geschilderten Kontakt kritisieren nur 16 von 234 den Kundendienst."
+    ],
+    "nicht": "Das liegt zum Teil am Codebuch, denn wer einen Kontakt schildert, bewertet ihn meist auch.",
+    "regeln": []
    }
   },
   {
@@ -4613,6 +5017,20 @@
     "zitate": [
      "Über alle Anbieter kritisieren Bewertungen mit Sperrungskritik in 23 von 39 Fällen auch den Kundendienst, solche mit App-Kritik in 38 von 167; bei Yuh steht Kundendienstkritik in 16 von 51 Bewertungen neben App-Kritik, in 7 von 51 neben einer Sperrung. App-Kritik und Kritik an der Antwortqualität treten seltener gemeinsam auf als bei unabhängigen Codes erwartet (19 Nennungen, Lift 0,48).",
      "Bei allen Anbietern hängt Fallbearbeitung mit seltenerer Erstlösung und mit Servicekritik zusammen (A, Zahlung und Dokumente: gelöst 11 von 23; C, Sperrung mit Kundendienstkritik 23 von 39); für Yuh ist das eine Hypothese."
+    ]
+   },
+   "panel": {
+    "zahl": "Geht es um eine Sperrung, kritisieren 23 von 39 Bewertungen auch den Kundendienst, bei Kritik an der App sind es 38 von 167.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Zur Sperrung zählen gesperrte Karten und Konten, blockiertes Guthaben und Kündigungen.",
+     "Wir zählen über alle Anbieter, wie oft neben der Sperrung oder der App-Kritik auch der Kundendienst kritisiert wird."
+    ],
+    "nicht": "Die Bewertungen zeigen nur, was zusammen genannt wird. Was zuerst kam, die Sperrung oder der Ärger mit dem Kundendienst, sehen wir nicht.",
+    "regeln": [
+     "Zusätzlich vergleichen wir, wie oft zwei Themen zusammen vorkommen, mit der Zahl, die wir bei Zufall erwarten würden. Diese Kennzahl heisst Lift und geht über den Unterricht hinaus.",
+     "App-Kritik und Kritik an der Antwortqualität kommen seltener zusammen vor als bei Zufall, der Lift liegt bei 0,48.",
+     "Die Kategorie App lesen wir nur als Tendenz."
     ]
    }
   },
@@ -4686,6 +5104,15 @@
      "Bei Yuh war der Anteil der Servicekritik von Mai bis Oktober höher als von November bis April, bei Neon nicht einheitlich",
      "Yuhs Servicekritik ist Erfahrungskritik, ihr Anteil war von Mai bis Oktober höher (C, Google Play: 9 von 28 gegen 12 von 22), ohne belegte Ursache."
     ]
+   },
+   "panel": {
+    "zahl": "Bei Yuh auf Google Play ging es von Mai bis Oktober in 12 von 22 kritischen Bewertungen um den Kundendienst, von November bis April in 9 von 28.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir haben die gezogenen kritischen Bewertungen aus dem Jahr in zwei Halbjahre geteilt und je Halbjahr gezählt."
+    ],
+    "nicht": "Die Zahlen beschreiben unsere Zufallsziehung. Einen Trend oder eine Ursache leiten wir daraus nicht ab.",
+    "regeln": []
    }
   },
   {
@@ -4736,6 +5163,16 @@
      "In den positiven Bewertungen desselben Fensters loben im Google Play Store bei Yuh 1 von 25 (4 %) den Kundendienst, im App Store 3 von 25. Bei 138 doppelt codierten Bewertungen stimmten die Codierenden je Kategorie in 72 bis 94 Prozent überein; weil Kappa bei seltenen Kategorien tief ausfällt, berichten wir zusätzlich PABAK. Ausser bei der Kategorie App (0,43) liegen alle PABAK-Werte über 0,6. Die Kategorie App deuten wir als Tendenz (Anhang A5).",
      "In positiven Yuh-Bewertungen werden Kontakt und Kundendienst selten erwähnt"
     ]
+   },
+   "panel": {
+    "zahl": "Nur 6 der 79 positiven Yuh-Bewertungen loben den Kundendienst.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Wir haben alle positiven Yuh-Bewertungen aus beiden Stores und beiden Zeitfenstern genommen, jede nur einmal.",
+     "Gezählt haben wir die Bewertungen, die den Kundendienst ausdrücklich loben."
+    ],
+    "nicht": "Positive und kritische Bewertungen haben wir getrennt gezogen. Deshalb rechnen wir sie nicht gegeneinander auf.",
+    "regeln": []
    }
   },
   {
@@ -4807,7 +5244,17 @@
      "Bei allen Anbietern hängt Fallbearbeitung mit seltenerer Erstlösung und mit Servicekritik zusammen (A, Zahlung und Dokumente: gelöst 11 von 23; C, Sperrung mit Kundendienstkritik 23 von 39); für Yuh ist das eine Hypothese."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Bei Zahlungen und Dokumenten löste der erste Kontakt 11 von 23 Anliegen, und Bewertungen zu einer Sperrung kritisieren in 23 von 39 Fällen auch den Kundendienst.",
+    "gezaehlt_titel": "Woher das kommt",
+    "gezaehlt": [
+     "Hier legen wir Befragung und Bewertungen nebeneinander. In der Befragung wird Fallbearbeitung seltener beim ersten Kontakt gelöst als Standardanliegen mit 35 von 42.",
+     "In den Bewertungen wird eine Sperrung oft zusammen mit Kritik am Kundendienst genannt."
+    ],
+    "nicht": "Innerhalb jeder Methode hängt es zusammen, die beiden Methoden verrechnen wir aber nicht miteinander. Für Yuh allein ist es eine Hypothese.",
+    "regeln": []
+   }
   },
   {
    "id": "v-ke3",
@@ -4865,7 +5312,7 @@
       "key": "tempo_ueber5"
      }
     ],
-    "rechnung": "Zeile KE3 des Joint Display. Zufrieden heisst Stufe 4 oder 5 bei T11. Lösung: zufrieden nach Lösung beim ersten Kontakt 54 von 62, ohne Lösung beim ersten Austausch 9 von 23 (Kontakte ohne jede Antwort ausgeschlossen). Tempo meint die Wartezeit bis zur Antwort eines Menschen, nicht die Dauer bis zur Lösung: bei Lösung beim ersten Kontakt zufrieden nach bis zu fünf Minuten Wartezeit 28 von 29, nach mehr als fünf Minuten 21 von 28; die übrigen Erstlösungen haben keine Wartezeit angegeben.",
+    "rechnung": "Zeile KE3 des Joint Display. Zufrieden heisst Stufe 4 oder 5 bei T11. Lösung: zufrieden nach Lösung beim ersten Kontakt 54 von 62, ohne Lösung beim ersten Kontakt 9 von 23 (Kontakte ohne jede Antwort ausgeschlossen). Tempo meint die Wartezeit bis zur Antwort eines Menschen, nicht die Dauer bis zur Lösung: bei Lösung beim ersten Kontakt zufrieden nach bis zu fünf Minuten Wartezeit 28 von 29, nach mehr als fünf Minuten 21 von 28; die übrigen Erstlösungen haben keine Wartezeit angegeben.",
     "regeln": [],
     "grenzen": [
      "Eigene Darstellung nach dem Joint Display von Fetters (2013). A, B und C beruhen auf verschiedenen Personen und Fällen; die Matrix zeigt Lesarten, keinen Zusammenhang."
@@ -4879,7 +5326,19 @@
      "Lösung und Tempo hängen beide mit der Zufriedenheit zusammen, ohne Rangfolge (A: 54 von 62 gegen 9 von 23); dass die Rückmeldung zum Stand beides verbindet, ist unsere Annahme (R2)."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "54 von 62 waren nach einer Lösung beim ersten Kontakt zufrieden, ohne Lösung nur 9 von 23.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Zufrieden heisst Stufe 4 oder 5. Kontakte ohne jede Antwort zählen wir nicht mit.",
+     "Beim Tempo meinen wir die Wartezeit, bis ein Mensch antwortet, mit einer Schwelle von fünf Minuten. Nach einer Lösung beim ersten Kontakt waren bis fünf Minuten 28 von 29 zufrieden, nach mehr als fünf Minuten 21 von 28."
+    ],
+    "nicht": "Welches von beiden wichtiger ist, zeigen unsere Daten nicht. Dass die Rückmeldung zum Stand Lösung und Tempo verbindet, nehmen wir nur an.",
+    "regeln": [
+     "Die übrigen Erstlösungen haben keine Wartezeit angegeben."
+    ]
+   }
   },
   {
    "id": "v-ke4",
@@ -4889,7 +5348,7 @@
     "ke": "KE4"
    },
    "nums": [],
-   "titel": "Selbsthilfe und Mensch, beides ist wichtig.",
+   "titel": "Selbsthilfe zuerst, der Mensch als Absicherung.",
    "hinweis": "Befragung und Momentaufnahmen stützen es. Die Branchenquellen widersprechen teilweise, dort geht der Trend zur Automatisierung.",
    "doc": {
     "werte": [
@@ -4929,7 +5388,18 @@
      "Selbsthilfe zuerst, der Mensch als Absicherung (A: 99 von 184; B: Anleitung zur Selbsthilfe)."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "99 der 184 Befragten finden Selbsthilfe in der App und Erreichbarkeit per Telefon beide eher oder sehr wichtig.",
+    "gezaehlt_titel": "Woher das kommt",
+    "gezaehlt": [
+     "In der Befragung haben wir nach dem Telefon gefragt. Den Menschen am Telefon lesen wir als Absicherung, wenn die Selbsthilfe nicht reicht.",
+     "Bei den Momentaufnahmen leiteten die Mitarbeitenden am Telefon auch zur Selbsthilfe an.",
+     "Die Sekundärquellen widersprechen teilweise, dort geht der Trend zur Automatisierung."
+    ],
+    "nicht": "Innerhalb der Befragung finden viele beides wichtig. Mit den Momentaufnahmen verrechnen wir diese Zahl nicht, wir legen sie nur daneben.",
+    "regeln": []
+   }
   },
   {
    "id": "v-ke5",
@@ -4939,8 +5409,8 @@
     "ke": "KE5"
    },
    "nums": [],
-   "titel": "Kritik am Kundendienst stammt aus Kontakten.",
-   "hinweis": "Gemeint ist die Kritik an Yuh in den Bewertungen. Die beiden Halbjahre sind je eigene Ziehungen, das ist kein Trend und keine Ursache.",
+   "titel": "Yuhs Kritik am Kundendienst beruht auf Erlebtem und war von Mai bis Oktober häufiger.",
+   "hinweis": "Wer den Kundendienst kritisiert, schildert meist einen Kontakt. Die beiden Halbjahre sind je eigene Stichproben, eine Ursache ist nicht belegt. Befragung und Momentaufnahmen sagen dazu nichts.",
    "doc": {
     "werte": [
      {
@@ -4983,7 +5453,17 @@
      "Yuhs Servicekritik ist Erfahrungskritik, ihr Anteil war von Mai bis Oktober höher (C, Google Play: 9 von 28 gegen 12 von 22), ohne belegte Ursache."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Kritische Bewertungen, die einen Kontakt schildern, kritisieren in 111 von 119 Fällen auch den Kundendienst.",
+    "gezaehlt_titel": "Woher das kommt",
+    "gezaehlt": [
+     "Diese Erkenntnis stützen nur die Bewertungen. Befragung und Momentaufnahmen sagen dazu nichts.",
+     "Bei Yuh auf Google Play war der Anteil der Kundendienstkritik von Mai bis Oktober mit 12 von 22 höher als von November bis April mit 9 von 28."
+    ],
+    "nicht": "Die Halbjahre sind Teile unserer Zufallsziehung. Warum der Anteil von Mai bis Oktober höher war, wissen wir nicht.",
+    "regeln": []
+   }
   },
   {
    "id": "v-ke6",
@@ -4996,7 +5476,7 @@
     "randzeit"
    ],
    "titel": "Das Schweizer Team ist 55 von 168 Wochenstunden erreichbar.",
-   "hinweis": "So liest du das. Jedes Feld ist eine Stunde der Woche, Montag oben, Mitternacht links. In den übrigen Stunden hilft bei dringenden Anliegen ein Partner, wo er sitzt, ist offen. Standort Schweiz und Abend oder Wochenende finden 72 von 178 Befragten wichtig.",
+   "hinweis": "Jedes Feld ist eine Stunde der Woche, Montag oben, Mitternacht links. In den übrigen Stunden hilft bei dringenden Anliegen ein Partner, wo er sitzt, ist offen. Den Standort Schweiz und zusätzlich den Abend oder das Wochenende finden 72 von 178 Befragten wichtig.",
    "mark": "55",
    "doc": {
     "werte": [
@@ -5037,6 +5517,16 @@
     "zitate": [
      "Das Schweizer Team ist werktags von 08 bis 19 Uhr erreichbar, 55 von 168 Wochenstunden, wo der Partner sonst sitzt, ist offen; Standort und Randzeit wollen 72 von 178 Befragte."
     ]
+   },
+   "panel": {
+    "zahl": "Das Schweizer Team ist 55 von 168 Wochenstunden erreichbar, und 72 von 178 Befragten wollen den Standort Schweiz und den Abend oder das Wochenende.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Werktags von 08 bis 19 Uhr sind fünf Tage mal elf Stunden. Diese Zeiten nennt Yuh selbst in seinen Unterlagen.",
+     "Bei den Befragten zählen wir alle, die den Standort Schweiz und mindestens den Abend oder das Wochenende eher oder sehr wichtig finden."
+    ],
+    "nicht": "In den übrigen Stunden hilft bei dringenden Anliegen ein Partner. Wo er sitzt, wissen wir nicht.",
+    "regeln": []
    }
   },
   {
@@ -5047,7 +5537,7 @@
    },
    "nums": [],
    "titel": "Ein Pfeil mit Plus heisst, beide Grössen bewegen sich gleich. Ein Ungleich-Zeichen kehrt die Richtung um.",
-   "hinweis": "So liest du das. Mehr Kundschaft heisst mehr Anfragen. Mehr Belastung je Person heisst weniger Lösungen beim ersten Kontakt. Die Strichart sagt, wie gut eine Beziehung belegt ist.",
+   "hinweis": "Mehr Kundschaft heisst mehr Anfragen. Mehr Belastung je Person heisst weniger Lösungen beim ersten Kontakt. Die Strichart sagt, wie gut eine Beziehung belegt ist.",
    "doc": {
     "werte": [],
     "rechnung": "Wirkungsnetz nach Thommen (2022, S. 46–47).",
@@ -5066,7 +5556,17 @@
      "Nach Thommen (2022, S. 47) hängt ein Problem meist von mehreren verknüpften Faktoren ab. Das Wirkungsnetz verbindet die Befunde aus A, B und C mit gleichläufigen (+) und gegenläufigen (≠) Beziehungen; «verstärkend» und «ausgleichend» sind unsere Lesehilfe, die Belege stehen in Anhang A12 des Materialbands."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "Woher das kommt",
+    "gezaehlt": [
+     "Das Wirkungsnetz zeichnen wir nach Thommen (2022, S. 46–47).",
+     "Ein Pfeil mit Plus heisst, dass sich beide Grössen in dieselbe Richtung bewegen, etwa mehr Kundschaft und mehr Anfragen. Ein Ungleich-Zeichen kehrt die Richtung um, etwa mehr Belastung je Person und weniger Lösungen beim ersten Kontakt."
+    ],
+    "nicht": "Das Netz zeigt, wie wir die Befunde lesen. Es ist kein gerechnetes Modell von Ursache und Wirkung.",
+    "regeln": []
+   }
   },
   {
    "id": "n-r1",
@@ -5077,7 +5577,7 @@
    },
    "nums": [],
    "titel": "«Überlast», ein verstärkender Kreis.",
-   "hinweis": "Mehr Anfragen, mehr Belastung je Person, weniger Lösung beim ersten Kontakt, mehr offene Anliegen und wieder mehr Anfragen. Zwei Ungleich-Zeichen hintereinander heben die Umkehr auf, der Kreis läuft davon. Keine dieser Beziehungen messen unsere Daten an beiden Enden.",
+   "hinweis": "Mehr Anfragen, mehr Belastung je Person, weniger Lösung beim ersten Kontakt, mehr offene Anliegen und wieder mehr Anfragen. Eine gerade Zahl von Ungleich-Zeichen hebt die Umkehr auf, deshalb läuft ein solcher Kreis davon. Von diesen Beziehungen messen wir keine an beiden Enden.",
    "doc": {
     "werte": [],
     "rechnung": "Kreis R1: Anfragen inkl. Folgekontakte → Belastung je Person → Lösung beim ersten Kontakt → offene Anliegen, Folgekontakte → zurück. Gegenläufige Beziehungen: 2. Belege je Beziehung: Anfragen inkl. Folgekontakte → Belastung je Person (+), Thommen Abb. 7: Aufträge und Arbeitsbelastung, auf Anfragen übertragen; Belastung je Person → Lösung beim ersten Kontakt (≠), Thommen: Arbeitsbelastung, Motivation, Produktqualität; Hinweis aus C: Lift Wartezeit–Antwortqualität 1,86; Lösung beim ersten Kontakt → offene Anliegen, Folgekontakte (≠), Definition; offene Anliegen, Folgekontakte → Anfragen inkl. Folgekontakte (+), Definition: Folgekontakte sind Anfragen.",
@@ -5097,7 +5597,19 @@
      "Nach Thommen (2022, S. 47) hängt ein Problem meist von mehreren verknüpften Faktoren ab. Das Wirkungsnetz verbindet die Befunde aus A, B und C mit gleichläufigen (+) und gegenläufigen (≠) Beziehungen; «verstärkend» und «ausgleichend» sind unsere Lesehilfe, die Belege stehen in Anhang A12 des Materialbands."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So lesen wir den Kreis",
+    "gezaehlt": [
+     "Mehr Anfragen bringen mehr Belastung je Person. Das senkt die Lösungen beim ersten Kontakt, es bleiben mehr Anliegen offen, und jeder Folgekontakt ist wieder eine Anfrage.",
+     "Der Kreis hat zwei Ungleich-Zeichen. Sie heben sich auf, deshalb verstärkt sich der Kreis."
+    ],
+    "nicht": "Von diesen Beziehungen messen wir keine an beiden Enden mit eigenen Daten. Sie stützen sich auf Thommens Logik und auf Definitionen.",
+    "regeln": [
+     "Dass mehr Belastung weniger Lösungen beim ersten Kontakt bringt, übertragen wir aus Thommen. Einen Hinweis geben die Bewertungen, denn dort werden Wartezeit und Antwortqualität öfter zusammen kritisiert als bei Zufall, der Lift liegt bei 1,86."
+    ]
+   }
   },
   {
    "id": "n-r2",
@@ -5108,7 +5620,7 @@
    },
    "nums": [],
    "titel": "«Rückmeldeausfall», ein verstärkender Kreis.",
-   "hinweis": "Mehr Anfragen, mehr Belastung je Person, weniger Rückmeldung zum Stand, mehr offene Anliegen und wieder mehr Anfragen. Zwei Ungleich-Zeichen hintereinander heben die Umkehr auf, der Kreis läuft davon. Keine dieser Beziehungen messen unsere Daten an beiden Enden, zwei sind Annahmen.",
+   "hinweis": "Mehr Anfragen, mehr Belastung je Person, weniger Rückmeldung zum Stand, mehr offene Anliegen und wieder mehr Anfragen. Von diesen Beziehungen messen wir keine an beiden Enden, zwei sind Annahmen.",
    "doc": {
     "werte": [],
     "rechnung": "Kreis R2: Anfragen inkl. Folgekontakte → Belastung je Person → Rückmeldung zum Stand → offene Anliegen, Folgekontakte → zurück. Gegenläufige Beziehungen: 2. Belege je Beziehung: Anfragen inkl. Folgekontakte → Belastung je Person (+), Thommen Abb. 7: Aufträge und Arbeitsbelastung, auf Anfragen übertragen; Belastung je Person → Rückmeldung zum Stand (≠), Yuh-Kritik Nr. 2 «nicht zurückgemeldet»; Ursache Arbeitslast nicht belegt; Rückmeldung zum Stand → offene Anliegen, Folgekontakte (≠), Annahme: Wer den Stand kennt, fragt nicht nach; offene Anliegen, Folgekontakte → Anfragen inkl. Folgekontakte (+), Definition: Folgekontakte sind Anfragen.",
@@ -5128,7 +5640,19 @@
      "Nach Thommen (2022, S. 47) hängt ein Problem meist von mehreren verknüpften Faktoren ab. Das Wirkungsnetz verbindet die Befunde aus A, B und C mit gleichläufigen (+) und gegenläufigen (≠) Beziehungen; «verstärkend» und «ausgleichend» sind unsere Lesehilfe, die Belege stehen in Anhang A12 des Materialbands."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So lesen wir den Kreis",
+    "gezaehlt": [
+     "Mehr Anfragen bringen mehr Belastung je Person. Dann gibt es weniger Rückmeldung zum Stand, mehr Anliegen bleiben offen, und wer nachfragt, stellt wieder eine Anfrage.",
+     "Auch hier heben sich zwei Ungleich-Zeichen auf, und der Kreis verstärkt sich."
+    ],
+    "nicht": "Keine dieser Beziehungen messen wir an beiden Enden, und zwei davon sind Annahmen. Dass die Belastung die Rückmeldung senkt, ist nicht belegt.",
+    "regeln": [
+     "Dass die Rückmeldung ausbleibt, stützt eine Kritik, die Yuh selbst nennt. Dass weniger nachfragt, wer den Stand kennt, nehmen wir an."
+    ]
+   }
   },
   {
    "id": "n-r3",
@@ -5139,7 +5663,7 @@
    },
    "nums": [],
    "titel": "«Wachstumsmotor», ein verstärkender Kreis, bei Yuh gebremst.",
-   "hinweis": "Mehr Kundenzahl, mehr Gewinn und Budget, mehr Personal Kundendienst und so weiter, bis wieder mehr Kundenzahl. Je zwei Ungleich-Zeichen heben die Umkehr auf, der Kreis läuft davon. Thommen-Aussenkreis, bei Yuh gebremst. Eine dieser Beziehungen messen unsere Daten an beiden Enden, zwei sind Annahmen.",
+   "hinweis": "Mehr Kundschaft, mehr Gewinn und Budget, mehr Personal Kundendienst und so weiter, bis wieder mehr Kundschaft. Von diesen Beziehungen messen wir eine an beiden Enden, zwei sind Annahmen.",
    "doc": {
     "werte": [],
     "rechnung": "Kreis R3: Kundenzahl → Gewinn und Budget → Personal Kundendienst → Belastung je Person → Wartezeit → Zufriedenheit mit dem Kontakt → öffentliche Servicekritik → wahrgenommener Unterschied → zurück. Gegenläufige Beziehungen: 4. Belege je Beziehung: Kundenzahl → Gewinn und Budget (+), Thommen: Aufträge, Umsatz, Gewinn; Yuh seit 2024 in der Gewinnzone; Gewinn und Budget → Personal Kundendienst (+), Thommen: Budget, Rekrutierung; bei Yuh gebremst («nicht einfach mehr Personen»); Personal Kundendienst → Belastung je Person (≠), Yuh: Die Wartezeit steht in direktem Zusammenhang mit den Mitarbeitenden; Belastung je Person → Wartezeit (+), Yuh: bei Unterbesetzung 5 bis 7 statt 2 bis 5 Minuten; Wartezeit → Zufriedenheit mit dem Kontakt (≠), A: zufrieden bis 30 Minuten 52 von 61 gegen länger 11 von 28; Zufriedenheit mit dem Kontakt → öffentliche Servicekritik (≠), Lesart: C misst den geschilderten Kontakt, nicht die Zufriedenheit (Kundendienstkritik bei Kontakt 111 von 119); öffentliche Servicekritik → wahrgenommener Unterschied (≠), Annahme; Kontext Yuh: Besonders sichtbar sind jene, deren Anliegen nicht unmittelbar gelöst werden konnten; wahrgenommener Unterschied → Kundenzahl (+), Annahme (Yuh: Mehrwert des Kundendiensts für beide Zielgruppen).",
@@ -5159,7 +5683,21 @@
      "Nach Thommen (2022, S. 47) hängt ein Problem meist von mehreren verknüpften Faktoren ab. Das Wirkungsnetz verbindet die Befunde aus A, B und C mit gleichläufigen (+) und gegenläufigen (≠) Beziehungen; «verstärkend» und «ausgleichend» sind unsere Lesehilfe, die Belege stehen in Anhang A12 des Materialbands."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So lesen wir den Kreis",
+    "gezaehlt": [
+     "Mehr Kundschaft bringt mehr Gewinn und Budget, damit mehr Personal im Kundendienst, weniger Belastung je Person und kürzere Wartezeiten.",
+     "Kürzere Wartezeiten bringen mehr Zufriedenheit, weniger öffentliche Kritik, einen deutlicheren Unterschied zu anderen Apps und wieder mehr Kundschaft. Die vier Ungleich-Zeichen heben sich paarweise auf, der Kreis verstärkt sich.",
+     "Bei Yuh ist der Kreis gebremst, denn nach Yuhs eigener Aussage heisst mehr Budget nicht einfach mehr Personen."
+    ],
+    "nicht": "An beiden Enden messen wir nur Wartezeit und Zufriedenheit. Zwei Beziehungen sind Annahmen.",
+    "regeln": [
+     "Wartezeit und Zufriedenheit messen wir in der Befragung mit einer Schwelle von 30 Minuten. Bis 30 Minuten waren 52 von 61 zufrieden, bei längerer Wartezeit oder ohne Antwort 11 von 28.",
+     "Die Bewertungen messen den geschilderten Kontakt und nicht die Zufriedenheit. Die Beziehung zwischen Zufriedenheit und öffentlicher Kritik ist deshalb eine Lesart."
+    ]
+   }
   },
   {
    "id": "n-r4",
@@ -5170,7 +5708,7 @@
    },
    "nums": [],
    "titel": "«Weiterempfehlung», ein verstärkender Kreis, bei Yuh in den Bewertungen kaum sichtbar.",
-   "hinweis": "Mehr Zufriedenheit mit dem Kontakt, mehr öffentliches Lob, mehr Wissen um Telefon und Standort und so weiter, bis wieder mehr Zufriedenheit mit dem Kontakt. Zwei Ungleich-Zeichen hintereinander heben die Umkehr auf, der Kreis läuft davon. Bei Yuh in den Bewertungen kaum sichtbar. Eine dieser Beziehungen messen unsere Daten an beiden Enden, drei sind Annahmen.",
+   "hinweis": "Mehr Zufriedenheit mit dem Kontakt, mehr öffentliches Lob, mehr Wissen um Telefon und Standort und so weiter, bis wieder mehr Zufriedenheit mit dem Kontakt. Von diesen Beziehungen messen wir eine an beiden Enden, drei sind Annahmen.",
    "doc": {
     "werte": [],
     "rechnung": "Kreis R4: Zufriedenheit mit dem Kontakt → öffentliches Lob → Wissen um Telefon und Standort → wahrgenommener Unterschied → Kundenzahl → Gewinn und Budget → Personal Kundendienst → Belastung je Person → Wartezeit → zurück. Gegenläufige Beziehungen: 2. Belege je Beziehung: Zufriedenheit mit dem Kontakt → öffentliches Lob (+), Lesart: positive Yuh-Bewertungen mit Kontakt 4 von 79; eine Wirkung der Zufriedenheit misst C nicht; öffentliches Lob → Wissen um Telefon und Standort (+), Annahme; Wissen um Telefon und Standort → wahrgenommener Unterschied (+), A schwach: 9 von 14 Telefonwissende können keinen Unterschied beurteilen; wahrgenommener Unterschied → Kundenzahl (+), Annahme (Yuh: Mehrwert des Kundendiensts für beide Zielgruppen); Kundenzahl → Gewinn und Budget (+), Thommen: Aufträge, Umsatz, Gewinn; Yuh seit 2024 in der Gewinnzone; Gewinn und Budget → Personal Kundendienst (+), Thommen: Budget, Rekrutierung; bei Yuh gebremst («nicht einfach mehr Personen»); Personal Kundendienst → Belastung je Person (≠), Yuh: Die Wartezeit steht in direktem Zusammenhang mit den Mitarbeitenden; Belastung je Person → Wartezeit (+), Yuh: bei Unterbesetzung 5 bis 7 statt 2 bis 5 Minuten; Wartezeit → Zufriedenheit mit dem Kontakt (≠), A: zufrieden bis 30 Minuten 52 von 61 gegen länger 11 von 28.",
@@ -5190,7 +5728,21 @@
      "Nach Thommen (2022, S. 47) hängt ein Problem meist von mehreren verknüpften Faktoren ab. Das Wirkungsnetz verbindet die Befunde aus A, B und C mit gleichläufigen (+) und gegenläufigen (≠) Beziehungen; «verstärkend» und «ausgleichend» sind unsere Lesehilfe, die Belege stehen in Anhang A12 des Materialbands."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So lesen wir den Kreis",
+    "gezaehlt": [
+     "Mehr Zufriedenheit mit dem Kontakt bringt mehr öffentliches Lob, damit mehr Wissen um Telefon und Standort, einen deutlicheren Unterschied und mehr Kundschaft. Von dort läuft der Kreis über Budget, Personal, Belastung und Wartezeit zurück zur Zufriedenheit.",
+     "Zwei Ungleich-Zeichen heben sich auf, deshalb verstärkt sich der Kreis.",
+     "Bei Yuh ist der Kreis in den Bewertungen kaum sichtbar, denn nur 4 von 79 positiven Yuh-Bewertungen schildern einen Kontakt."
+    ],
+    "nicht": "Eigene Daten an beiden Enden haben wir nur für Wartezeit und Zufriedenheit, drei Beziehungen sind Annahmen.",
+    "regeln": [
+     "Auch von den 14 Leuten, die vom Telefon wissen, können 9 keinen Unterschied beurteilen. Die Beziehung zwischen Wissen und wahrgenommenem Unterschied ist deshalb nur schwach gestützt.",
+     "Für die Wartezeit gilt die Schwelle von 30 Minuten aus der Befragung."
+    ]
+   }
   },
   {
    "id": "n-b1",
@@ -5201,7 +5753,7 @@
    },
    "nums": [],
    "titel": "«Wachstumsgrenze», ein ausgleichender Kreis.",
-   "hinweis": "Mehr Kundenzahl, mehr Anfragen, mehr Belastung je Person und so weiter, bis wieder weniger Kundenzahl. Ein Ungleich-Zeichen bleibt übrig und kehrt die Richtung um, deshalb gleicht sich der Kreis aus. Eine dieser Beziehungen messen unsere Daten an beiden Enden, zwei sind Annahmen.",
+   "hinweis": "Mehr Kundschaft, mehr Anfragen, mehr Belastung je Person und so weiter, bis wieder weniger Kundschaft. Eine ungerade Zahl von Ungleich-Zeichen kehrt die Richtung um, deshalb gleicht sich ein solcher Kreis aus. Von diesen Beziehungen messen wir eine an beiden Enden, zwei sind Annahmen.",
    "doc": {
     "werte": [],
     "rechnung": "Kreis B1: Kundenzahl → Anfragen inkl. Folgekontakte → Belastung je Person → Wartezeit → Zufriedenheit mit dem Kontakt → öffentliche Servicekritik → wahrgenommener Unterschied → zurück. Gegenläufige Beziehungen: 3. Belege je Beziehung: Kundenzahl → Anfragen inkl. Folgekontakte (+), Definition: mehr Kundschaft, mehr Anfragen; Anfragen inkl. Folgekontakte → Belastung je Person (+), Thommen Abb. 7: Aufträge und Arbeitsbelastung, auf Anfragen übertragen; Belastung je Person → Wartezeit (+), Yuh: bei Unterbesetzung 5 bis 7 statt 2 bis 5 Minuten; Wartezeit → Zufriedenheit mit dem Kontakt (≠), A: zufrieden bis 30 Minuten 52 von 61 gegen länger 11 von 28; Zufriedenheit mit dem Kontakt → öffentliche Servicekritik (≠), Lesart: C misst den geschilderten Kontakt, nicht die Zufriedenheit (Kundendienstkritik bei Kontakt 111 von 119); öffentliche Servicekritik → wahrgenommener Unterschied (≠), Annahme; Kontext Yuh: Besonders sichtbar sind jene, deren Anliegen nicht unmittelbar gelöst werden konnten; wahrgenommener Unterschied → Kundenzahl (+), Annahme (Yuh: Mehrwert des Kundendiensts für beide Zielgruppen).",
@@ -5221,7 +5773,19 @@
      "Nach Thommen (2022, S. 47) hängt ein Problem meist von mehreren verknüpften Faktoren ab. Das Wirkungsnetz verbindet die Befunde aus A, B und C mit gleichläufigen (+) und gegenläufigen (≠) Beziehungen; «verstärkend» und «ausgleichend» sind unsere Lesehilfe, die Belege stehen in Anhang A12 des Materialbands."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So lesen wir den Kreis",
+    "gezaehlt": [
+     "Mehr Kundschaft bringt mehr Anfragen, mehr Belastung je Person und längere Wartezeiten. Das senkt die Zufriedenheit, die öffentliche Kritik nimmt zu, der Unterschied zu anderen Apps verblasst, und die Kundenzahl sinkt wieder.",
+     "Der Kreis hat drei Ungleich-Zeichen. Eine Umkehr bleibt übrig, deshalb gleicht sich der Kreis aus."
+    ],
+    "nicht": "Nur die Beziehung zwischen Wartezeit und Zufriedenheit stützt sich an beiden Enden auf unsere Daten, zwei Pfeile sind Annahmen.",
+    "regeln": [
+     "Für die Wartezeit gilt die Schwelle von 30 Minuten. Bis 30 Minuten waren 52 von 61 zufrieden, bei längerer Wartezeit oder ohne Antwort 11 von 28."
+    ]
+   }
   },
   {
    "id": "n-b2",
@@ -5232,7 +5796,7 @@
    },
    "nums": [],
    "titel": "«Sichtbarkeit erzeugt Last», ein ausgleichender Kreis.",
-   "hinweis": "Mehr Wissen um Telefon und Standort, mehr Anfragen, mehr Belastung je Person und so weiter, bis wieder weniger Wissen um Telefon und Standort. Ein Ungleich-Zeichen bleibt übrig und kehrt die Richtung um, deshalb gleicht sich der Kreis aus. Eine dieser Beziehungen messen unsere Daten an beiden Enden, zwei sind Annahmen.",
+   "hinweis": "Mehr Wissen um Telefon und Standort, mehr Anfragen, mehr Belastung je Person und so weiter, bis wieder weniger Wissen um Telefon und Standort. Von diesen Beziehungen messen wir eine an beiden Enden, zwei sind Annahmen.",
    "doc": {
     "werte": [],
     "rechnung": "Kreis B2: Wissen um Telefon und Standort → Anfragen inkl. Folgekontakte → Belastung je Person → Wartezeit → Zufriedenheit mit dem Kontakt → öffentliches Lob → zurück. Gegenläufige Beziehungen: 1. Belege je Beziehung: Wissen um Telefon und Standort → Anfragen inkl. Folgekontakte (+), Annahme: mehr Anrufe auf begrenzte Kapazität; Anfragen inkl. Folgekontakte → Belastung je Person (+), Thommen Abb. 7: Aufträge und Arbeitsbelastung, auf Anfragen übertragen; Belastung je Person → Wartezeit (+), Yuh: bei Unterbesetzung 5 bis 7 statt 2 bis 5 Minuten; Wartezeit → Zufriedenheit mit dem Kontakt (≠), A: zufrieden bis 30 Minuten 52 von 61 gegen länger 11 von 28; Zufriedenheit mit dem Kontakt → öffentliches Lob (+), Lesart: positive Yuh-Bewertungen mit Kontakt 4 von 79; eine Wirkung der Zufriedenheit misst C nicht; öffentliches Lob → Wissen um Telefon und Standort (+), Annahme.",
@@ -5252,7 +5816,21 @@
      "Nach Thommen (2022, S. 47) hängt ein Problem meist von mehreren verknüpften Faktoren ab. Das Wirkungsnetz verbindet die Befunde aus A, B und C mit gleichläufigen (+) und gegenläufigen (≠) Beziehungen; «verstärkend» und «ausgleichend» sind unsere Lesehilfe, die Belege stehen in Anhang A12 des Materialbands."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So lesen wir den Kreis",
+    "gezaehlt": [
+     "Wissen mehr Leute vom Telefon und vom Standort, kommen mehr Anfragen, und die Belastung je Person steigt.",
+     "Längere Wartezeiten senken die Zufriedenheit, es gibt weniger Lob und damit wieder weniger Wissen um den Zugang.",
+     "Nur ein Ungleich-Zeichen kehrt die Richtung um, deshalb gleicht sich der Kreis aus."
+    ],
+    "nicht": "Dass mehr Wissen mehr Anrufe bringt, nehmen wir an. Gemessen haben wir das nicht.",
+    "regeln": [
+     "Diesen Kreis nutzen wir in Kapitel 3, um zu begründen, warum wir den Servicezugang nicht zuerst vertiefen.",
+     "Für die Wartezeit gilt die Schwelle von 30 Minuten aus der Befragung."
+    ]
+   }
   },
   {
    "id": "n-b3",
@@ -5263,7 +5841,7 @@
    },
    "nums": [],
    "titel": "«Anleitung zur Selbsthilfe», ein ausgleichender Kreis.",
-   "hinweis": "Mehr Anfragen, mehr Anleitung zur Selbsthilfe, mehr erfolgreiche Selbsthilfe und wieder weniger Anfragen. Ein Ungleich-Zeichen bleibt übrig und kehrt die Richtung um, deshalb gleicht sich der Kreis aus. Keine dieser Beziehungen messen unsere Daten an beiden Enden, zwei sind Annahmen.",
+   "hinweis": "Mehr Anfragen, mehr Anleitung zur Selbsthilfe, mehr erfolgreiche Selbsthilfe und wieder weniger Anfragen. Von diesen Beziehungen messen wir keine an beiden Enden, zwei sind Annahmen.",
    "doc": {
     "werte": [],
     "rechnung": "Kreis B3: Anfragen inkl. Folgekontakte → Anleitung zur Selbsthilfe → erfolgreiche Selbsthilfe → zurück. Gegenläufige Beziehungen: 1. Belege je Beziehung: Anfragen inkl. Folgekontakte → Anleitung zur Selbsthilfe (+), Annahme: mehr Kontakte, mehr Gelegenheit zur Anleitung; Anleitung zur Selbsthilfe → erfolgreiche Selbsthilfe (+), Annahme: B beobachtet die Anleitung zur Selbsthilfe, nicht den späteren Erfolg; erfolgreiche Selbsthilfe → Anfragen inkl. Folgekontakte (≠), Anbieterziel von Yuhlia, Wirkung nicht geprüft; ob nach dem Chatbot angerufen wird, ist bei Yuh unklar.",
@@ -5283,7 +5861,19 @@
      "Nach Thommen (2022, S. 47) hängt ein Problem meist von mehreren verknüpften Faktoren ab. Das Wirkungsnetz verbindet die Befunde aus A, B und C mit gleichläufigen (+) und gegenläufigen (≠) Beziehungen; «verstärkend» und «ausgleichend» sind unsere Lesehilfe, die Belege stehen in Anhang A12 des Materialbands."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So lesen wir den Kreis",
+    "gezaehlt": [
+     "Mehr Anfragen geben mehr Gelegenheit, den Leuten die Selbsthilfe zu zeigen. Mehr erfolgreiche Selbsthilfe senkt wieder die Anfragen.",
+     "Ein Ungleich-Zeichen bleibt, also gleicht sich der Kreis aus."
+    ],
+    "nicht": "Bei den Momentaufnahmen haben wir gesehen, dass Mitarbeitende zur Selbsthilfe anleiten, aber nicht, ob die Leute danach selbst zurechtkommen.",
+    "regeln": [
+     "Dass erfolgreiche Selbsthilfe die Anfragen senkt, ist Yuhs Ziel für den eigenen Chatbot. Ob es so wirkt und ob nach dem Chatbot trotzdem angerufen wird, ist offen."
+    ]
+   }
   },
   {
    "id": "n-b4",
@@ -5294,7 +5884,7 @@
    },
    "nums": [],
    "titel": "«Ausweichen in die Selbsthilfe», ein ausgleichender Kreis.",
-   "hinweis": "Mehr Wartezeit, weniger Präferenz für den Menschen, mehr erfolgreiche Selbsthilfe, weniger Anfragen, weniger Belastung je Person und wieder weniger Wartezeit. Ein Ungleich-Zeichen bleibt übrig und kehrt die Richtung um, deshalb gleicht sich der Kreis aus. Nur bei lösbaren Anliegen. Keine dieser Beziehungen messen unsere Daten an beiden Enden, eine ist eine Annahme.",
+   "hinweis": "Mehr Wartezeit, weniger Präferenz für den Menschen, mehr erfolgreiche Selbsthilfe, weniger Anfragen, weniger Belastung je Person und wieder weniger Wartezeit. Nur bei lösbaren Anliegen. Von diesen Beziehungen messen wir keine an beiden Enden, eine ist eine Annahme.",
    "doc": {
     "werte": [],
     "rechnung": "Kreis B4: Wartezeit → Präferenz für den Menschen → erfolgreiche Selbsthilfe → Anfragen inkl. Folgekontakte → Belastung je Person → zurück. Gegenläufige Beziehungen: 3. Belege je Beziehung: Wartezeit → Präferenz für den Menschen (≠), Lesart: Mitarbeitende bevorzugt nach langem Warten 2 von 28 gegen kurz 19 von 61, Kanal nicht getrennt, Richtung offen; Präferenz für den Menschen → erfolgreiche Selbsthilfe (≠), Annahme: A misst nur den ersten Versuch (zuerst selbst gesucht bei «selbst» 34 von 54 gegen «Mitarbeitende» 9 von 30); erfolgreiche Selbsthilfe → Anfragen inkl. Folgekontakte (≠), Anbieterziel von Yuhlia, Wirkung nicht geprüft; ob nach dem Chatbot angerufen wird, ist bei Yuh unklar; Anfragen inkl. Folgekontakte → Belastung je Person (+), Thommen Abb. 7: Aufträge und Arbeitsbelastung, auf Anfragen übertragen; Belastung je Person → Wartezeit (+), Yuh: bei Unterbesetzung 5 bis 7 statt 2 bis 5 Minuten.",
@@ -5314,22 +5904,33 @@
      "Nach Thommen (2022, S. 47) hängt ein Problem meist von mehreren verknüpften Faktoren ab. Das Wirkungsnetz verbindet die Befunde aus A, B und C mit gleichläufigen (+) und gegenläufigen (≠) Beziehungen; «verstärkend» und «ausgleichend» sind unsere Lesehilfe, die Belege stehen in Anhang A12 des Materialbands."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So lesen wir den Kreis",
+    "gezaehlt": [
+     "Lange Wartezeiten führen dazu, dass weniger Leute einen Menschen wollen. Dann lösen mehr ihr Problem selbst, es kommen weniger Anfragen, die Belastung sinkt und die Wartezeit wieder.",
+     "Drei Ungleich-Zeichen lassen eine Umkehr übrig, deshalb gleicht sich der Kreis aus."
+    ],
+    "nicht": "Das gilt nur für Anliegen, die man selbst lösen kann. Keine Beziehung in diesem Kreis messen wir an beiden Enden.",
+    "regeln": [
+     "Nach langem Warten, also über 30 Minuten oder ohne Antwort, bevorzugen 2 von 28 Mitarbeitende, nach kurzem Warten 19 von 61. Den Kanal haben wir dabei nicht getrennt, die Richtung ist offen.",
+     "Ob jemand zuerst selbst sucht, messen wir nur beim ersten Versuch."
+    ]
+   }
   },
   {
    "id": "n-alle",
    "kapitel": "netz",
    "viz": {
-    "t": "netz",
-    "mode": "alle",
-    "knoepfe": true
+    "t": "kreise"
    },
    "nums": [
     "knoten",
     "kanten"
    ],
    "titel": "Zusammen bilden die Kreise ein Netz aus 18 Grössen und 29 Beziehungen.",
-   "hinweis": "Wähle unten einen Kreis, dann leuchtet er im Netz auf. Durchgezogen sind eigene Daten an beiden Enden, gestrichelt eigene Daten als Lesart, Anbieterangabe, Thommen-Logik oder Definition, gepunktet eine Annahme.",
+   "hinweis": "Hier stehen alle acht Kreise nebeneinander, jeder von oben nach unten gelesen. Ein Plus heisst gleiche Richtung, ein Ungleich-Zeichen kehrt sie um. Die Linie ist durchgezogen bei eigenen Daten an beiden Enden, gestrichelt bei eigenen Daten als Lesart, Anbieterangabe, Thommen-Logik oder Definition und gepunktet bei einer Annahme.",
    "doc": {
     "werte": [
      {
@@ -5367,7 +5968,17 @@
      "Im Wirkungsnetz hängen Fallbearbeitung, Rückmeldung und Wissen mit Zufriedenheit und Kritik zusammen"
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Das Netz verbindet 18 Einflussgrössen mit 29 Beziehungen.",
+    "gezaehlt_titel": "Woher das kommt",
+    "gezaehlt": [
+     "Jede Beziehung stützt sich auf unsere Daten, auf Angaben von Yuh, auf Thommens Logik oder auf eine Definition, oder sie ist eine Annahme.",
+     "Alle Grössen und Beziehungen mit ihrem Beleg stehen im Materialband in Anhang A12."
+    ],
+    "nicht": "Wie stark eine Grösse auf eine andere wirkt, haben wir nicht geschätzt.",
+    "regeln": []
+   }
   },
   {
    "id": "n-hebel",
@@ -5377,8 +5988,8 @@
     "mode": "hebel"
    },
    "nums": [],
-   "titel": "Im angenommenen Netz wirken Kundenzahl, Anteil Fallbearbeitung, Rückmeldung zum Stand und Wissen um Telefon und Standort auf viele andere Grössen.",
-   "hinweis": "Orange sind diese aktiven Grössen, sie wirken auf mindestens zwei andere und werden höchstens von einer beeinflusst. Dunkel sind die kritischen, sie wirken und werden beeinflusst. Aktiv heisst aktiv im angenommenen Netz, nicht nachgewiesen wirksam.",
+   "titel": "Vier Grössen wirken im Netz auf viele andere.",
+   "hinweis": "Orange sind Kundenzahl, Anteil Fallbearbeitung, Rückmeldung zum Stand und Wissen um Telefon und Standort. Sie wirken auf mindestens zwei andere Grössen und werden selbst höchstens von einer beeinflusst. Dunkel sind Grössen, die stark wirken und zugleich stark beeinflusst werden. Das gilt im angenommenen Netz, nachgewiesen ist die Wirkung nicht.",
    "doc": {
     "werte": [],
     "rechnung": "Einflussmatrix, aktiv = mindestens zwei ausgehende und höchstens eine eingehende Beziehung.",
@@ -5398,17 +6009,33 @@
      "Im angenommenen Netz sind Fallbearbeitung, Rückmeldung, Wissen und Kundenzahl aktiv, die Zufriedenheit kritisch, die Kritik ein Anzeiger (Einflussmatrix, Anhang A12)"
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Für jede Grösse zählen wir, auf wie viele andere sie wirkt und von wie vielen sie beeinflusst wird. Jede Beziehung zählt gleich viel.",
+     "Aktiv nennen wir eine Grösse, die auf mindestens zwei andere wirkt und selbst höchstens von einer beeinflusst wird. Kritisch nennen wir eine Grösse, die auf andere wirkt und selbst beeinflusst wird."
+    ],
+    "nicht": "Aktiv heisst aktiv im angenommenen Netz. Dass diese Grössen in Wirklichkeit so stark wirken, haben wir nicht nachgewiesen.",
+    "regeln": [
+     "Die Einflussmatrix geht über den Unterricht hinaus, sie steht nicht im Lehrmittel.",
+     "Im Netz ist die Zufriedenheit kritisch und die Kritik ein Anzeiger."
+    ]
+   }
   },
   {
    "id": "w-swot",
    "kapitel": "swot",
    "viz": {
     "t": "swot",
-    "hi": []
+    "hi": [
+     "S1",
+     "W5"
+    ]
    },
    "nums": [],
-   "titel": "Die SWOT ordnet alles in Stärken, Schwächen, Chancen und Gefahren.",
+   "titel": "Am schwersten wiegen das Telefon für alle als Stärke und der wenig bekannte Servicezugang als Schwäche.",
    "hinweis": "Breiter ist, was für die Ausgangslage wichtiger ist. Die Gewichte haben wir selbst vergeben.",
    "doc": {
     "werte": [],
@@ -5427,7 +6054,20 @@
     "fragen": [],
     "zitate": []
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "So haben wir gewichtet",
+    "gezaehlt": [
+     "Jeden Eintrag gewichten wir von 1 für unwichtig bis 10 für sehr wichtig, je nachdem, wie wichtig er für die Ausgangslage ist.",
+     "In einer eigenen Spalte zeigt die Belegstärke von 1 bis 5, wie gut ein Eintrag belegt ist.",
+     "Stärken und Schwächen stammen aus der Konkurrenzanalyse und dem Vergleich mit Yuh, Chancen und Gefahren aus Markt und Umfeld, ergänzt um unsere Befunde."
+    ],
+    "nicht": "Die Gewichte haben wir selbst vergeben. Sie sind unser Urteil und keine Messung.",
+    "regeln": [
+     "Die Summen je Feld hängen davon ab, wie viele Einträge ein Feld hat. Deshalb vergleichen wir sie nicht."
+    ]
+   }
   },
   {
    "id": "w-beleg",
@@ -5483,7 +6123,18 @@
      "Den Standort Schweiz bewerten 51 von 82 (62 %) Neobank-Nutzende als eher oder grossen Vorteil (T15), den zusätzlichen Telefonkontakt 64 von 80 (80 %) (T15B). Auch wer Yuhs Telefon nicht kennt, sieht darin einen Vorteil (30 von 39)."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "64 der 80 Neobank-Nutzenden sehen ein zusätzliches Telefon im Gedankenspiel als Vorteil.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Die Stärke «Telefon für alle» und die Chance, dass die Kundschaft Menschen am Telefon will, haben beide die Belegstärke 4.",
+     "Für das Telefon zählen wir alle, die «eher Vorteil» oder «grosser Vorteil» gewählt haben. Wer «kann ich nicht sagen» wählte, zählt nicht zur Basis.",
+     "Dazu kommt, dass Neon und Revolut das Telefon nur in bezahlten Plänen anbieten."
+    ],
+    "nicht": "Der Bericht nennt das einen hypothetischen Mehrwert, denn gefragt haben wir nach einem Gedankenspiel und nicht nach Verhalten.",
+    "regeln": []
+   }
   },
   {
    "id": "w-kritik",
@@ -5557,7 +6208,19 @@
     "fragen": [],
     "zitate": []
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Nur 14 der 54 Neobank-Nutzenden, die Yuh kennen, wissen vom Telefon und 7 vom Standort Schweiz.",
+    "gezaehlt_titel": "So haben wir gezählt",
+    "gezaehlt": [
+     "Der wenig bekannte Servicezugang hat das Gewicht 9, die Fallbearbeitung das Gewicht 8.",
+     "Bei der Fallbearbeitung stützen wir uns auf alle Anbieter. Bewertungen zu einer Sperrung kritisieren in 23 von 39 Fällen auch den Kundendienst."
+    ],
+    "nicht": "Für Yuh allein ist der Zusammenhang zwischen Fallbearbeitung und Kritik eine Hypothese.",
+    "regeln": [
+     "Bei der Schwäche Fallbearbeitung nennt der Materialband die Belegstärke 4 und schreibt, sie treibe die Kritik. Die Tabelle im Bericht nennt die Belegstärke 3 und einen Zusammenhang über alle Anbieter. Wir folgen hier dem Bericht."
+    ]
+   }
   },
   {
    "id": "w-diagnose",
@@ -5596,7 +6259,17 @@
     "fragen": [],
     "zitate": []
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "Woher das kommt",
+    "gezaehlt": [
+     "Die Diagnose fasst unsere Befunde in vier Sätzen zusammen. Mit «Merkmal» meinen wir dort das Telefon und den Standort Schweiz.",
+     "Den ersten Satz stützen die Fragen zur Bekanntheit und die Erkenntnis, dass der Vorteil gefällt, aber nicht mit Yuh verbunden wird."
+    ],
+    "nicht": "Ob Yuh die Erwartungen seiner Kundschaft erfüllt, bleibt bei 24 Yuh-Nutzenden offen.",
+    "regeln": []
+   }
   },
   {
    "id": "i-richtungen",
@@ -5624,7 +6297,19 @@
     "fragen": [],
     "zitate": []
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": null,
+    "gezaehlt_titel": "Woher das kommt",
+    "gezaehlt": [
+     "Die Stossrichtungen leiten wir aus den Feldern der SWOT-Matrix ab und prüfen sie am Wirkungsnetz.",
+     "Daraus entstehen drei Stossrichtungen mit zusammen acht Ideen."
+    ],
+    "nicht": "Die Ideen sind Ausgangspunkte für die Praxisarbeit 6b und noch keine geplanten Massnahmen.",
+    "regeln": [
+     "Die frühere Idee, das Lohnkonto als Grund für den Menschen zu nutzen, haben wir nicht übernommen. In unserer Stichprobe finden 93 von 144 mit Lohnkonto den direkten Austausch wichtig, bei den übrigen sind es 33 von 41."
+    ]
+   }
   },
   {
    "id": "i-nutzwert",
@@ -5741,7 +6426,23 @@
     "fragen": [],
     "zitate": []
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Vorne liegen der Stand des Anliegens mit 4,05 und der Mensch, der die Selbsthilfe zeigt, mit 4,00 Punkten.",
+    "gezaehlt_titel": "So haben wir gerechnet",
+    "gezaehlt": [
+     "Jede Idee bekommt in vier Kriterien 1 bis 5 Punkte, nämlich für Belegstärke, Hebel im Netz, Bezug zu einer Stärke oder Kritik und Kapazität.",
+     "Wir gewichten die Belegstärke mit 30 Prozent, Hebel und Bezug mit je 25 und die Kapazität mit 20 Prozent. Der Nutzwert ist die Summe aus Punkten mal Gewicht, geteilt durch die Summe der Gewichte."
+    ],
+    "nicht": "Die Punkte sind unser Urteil auf Grundlage der Befunde und keine Messung.",
+    "regeln": [
+     "Die Belegstärke wiegt am meisten, weil Yuh begründete Vorschläge verlangt. Die Kapazität wiegt am wenigsten, weil das Muss-Kriterium sie schon vorprüft.",
+     "Keine Idee setzt zusätzliche Stellen oder Anlageberatung voraus. Datenschutz und Umsetzbarkeit mit bestehenden Ressourcen sind Bedingungen für die Vertiefung.",
+     "Bei der Belegstärke gibt es 5 Punkte, wenn mehrere Methoden die Idee direkt stützen, und 1 Punkt, wenn sie nur auf einer Annahme beruht.",
+     "Bei der Kapazität gibt es 5 Punkte, wenn die Idee die Last senkt, und 1 Punkt, wenn sie den Zugang bekannter macht und so direkt mehr Anfragen bringt.",
+     "Die Ideen 2, 5 und 6 liegen nahe beieinander, ihre Reihenfolge ist nicht trennscharf."
+    ]
+   }
   },
   {
    "id": "i-gewichte",
@@ -5761,7 +6462,7 @@
       "d": "4,00",
       "x": 4.0,
       "q": "nw(1,'gleich')",
-      "label": "Nutzwert Idee 1, Gewichte gleich",
+      "label": "Nutzwert Idee 1, alle gleich gewichtet",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5771,7 +6472,7 @@
       "d": "3,50",
       "x": 3.5,
       "q": "nw(2,'gleich')",
-      "label": "Nutzwert Idee 2, Gewichte gleich",
+      "label": "Nutzwert Idee 2, alle gleich gewichtet",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5781,7 +6482,7 @@
       "d": "3,50",
       "x": 3.5,
       "q": "nw(3,'gleich')",
-      "label": "Nutzwert Idee 3, Gewichte gleich",
+      "label": "Nutzwert Idee 3, alle gleich gewichtet",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5791,7 +6492,7 @@
       "d": "4,00",
       "x": 4.0,
       "q": "nw(4,'gleich')",
-      "label": "Nutzwert Idee 4, Gewichte gleich",
+      "label": "Nutzwert Idee 4, alle gleich gewichtet",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5801,7 +6502,7 @@
       "d": "3,25",
       "x": 3.25,
       "q": "nw(5,'gleich')",
-      "label": "Nutzwert Idee 5, Gewichte gleich",
+      "label": "Nutzwert Idee 5, alle gleich gewichtet",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5811,7 +6512,7 @@
       "d": "3,50",
       "x": 3.5,
       "q": "nw(6,'gleich')",
-      "label": "Nutzwert Idee 6, Gewichte gleich",
+      "label": "Nutzwert Idee 6, alle gleich gewichtet",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5821,7 +6522,7 @@
       "d": "2,75",
       "x": 2.75,
       "q": "nw(7,'gleich')",
-      "label": "Nutzwert Idee 7, Gewichte gleich",
+      "label": "Nutzwert Idee 7, alle gleich gewichtet",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5831,7 +6532,7 @@
       "d": "3,00",
       "x": 3.0,
       "q": "nw(8,'gleich')",
-      "label": "Nutzwert Idee 8, Gewichte gleich",
+      "label": "Nutzwert Idee 8, alle gleich gewichtet",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5841,7 +6542,7 @@
       "d": "3,80",
       "x": 3.8,
       "q": "nw(1,'last40')",
-      "label": "Nutzwert Idee 1, Gewichte last40",
+      "label": "Nutzwert Idee 1, Gewichtung «Kapazität zählt mehr»",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5851,7 +6552,7 @@
       "d": "3,20",
       "x": 3.2,
       "q": "nw(2,'last40')",
-      "label": "Nutzwert Idee 2, Gewichte last40",
+      "label": "Nutzwert Idee 2, Gewichtung «Kapazität zählt mehr»",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5861,7 +6562,7 @@
       "d": "3,40",
       "x": 3.4,
       "q": "nw(3,'last40')",
-      "label": "Nutzwert Idee 3, Gewichte last40",
+      "label": "Nutzwert Idee 3, Gewichtung «Kapazität zählt mehr»",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5871,7 +6572,7 @@
       "d": "4,00",
       "x": 4.0,
       "q": "nw(4,'last40')",
-      "label": "Nutzwert Idee 4, Gewichte last40",
+      "label": "Nutzwert Idee 4, Gewichtung «Kapazität zählt mehr»",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5881,7 +6582,7 @@
       "d": "2,80",
       "x": 2.8,
       "q": "nw(5,'last40')",
-      "label": "Nutzwert Idee 5, Gewichte last40",
+      "label": "Nutzwert Idee 5, Gewichtung «Kapazität zählt mehr»",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5891,7 +6592,7 @@
       "d": "3,00",
       "x": 3.0,
       "q": "nw(6,'last40')",
-      "label": "Nutzwert Idee 6, Gewichte last40",
+      "label": "Nutzwert Idee 6, Gewichtung «Kapazität zählt mehr»",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5901,7 +6602,7 @@
       "d": "2,60",
       "x": 2.6,
       "q": "nw(7,'last40')",
-      "label": "Nutzwert Idee 7, Gewichte last40",
+      "label": "Nutzwert Idee 7, Gewichtung «Kapazität zählt mehr»",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5911,7 +6612,7 @@
       "d": "2,60",
       "x": 2.6,
       "q": "nw(8,'last40')",
-      "label": "Nutzwert Idee 8, Gewichte last40",
+      "label": "Nutzwert Idee 8, Gewichtung «Kapazität zählt mehr»",
       "orte": [
        "Materialband: A13 Nutzwert"
       ],
@@ -5935,7 +6636,17 @@
     "fragen": [],
     "zitate": []
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Mit gleichen Gewichten kommen der Stand des Anliegens und der Mensch, der die Selbsthilfe zeigt, je auf 4,00 Punkte und bleiben vorne.",
+    "gezaehlt_titel": "So haben wir gerechnet",
+    "gezaehlt": [
+     "Neben unserer Gewichtung rechnen wir zwei Varianten. Bei gleichen Gewichten zählt jedes Kriterium 25 Prozent.",
+     "In der Variante «Kapazität zählt mehr» zählt die Kapazität 40 Prozent und jedes andere Kriterium 20. Dort liegt der Mensch, der die Selbsthilfe zeigt, mit 4,00 vor dem Stand des Anliegens mit 3,80."
+    ],
+    "nicht": "Geprüft haben wir nur diese drei Varianten. Mit frei gewählten Gewichten kann eine andere Idee vorne liegen.",
+    "regeln": []
+   }
   },
   {
    "id": "i-empfehlung",
@@ -5954,7 +6665,7 @@
    },
    "nums": [],
    "titel": "Wir empfehlen, zuerst offene Anliegen verlässlich zu begleiten und die Selbsthilfe mit dem Menschen als Rückfallebene.",
-   "hinweis": "Orange sind die zwei vorderen Ideen. Den Servicezugang verständlich zu machen, liegt knapp dahinter. Weil mehr Bekanntheit mehr Anfragen bringen könnte, prüft die Praxisarbeit 6b ihn parallel. Die Wahl trifft die Praxisarbeit 6b.",
+   "hinweis": "Orange sind die zwei vorderen Ideen. Die beste Idee zum Servicezugang folgt auf Platz drei. Weil mehr Bekanntheit mehr Anfragen bringen könnte, prüft die Praxisarbeit 6b ihn parallel. Die Wahl trifft die Praxisarbeit 6b.",
    "doc": {
     "werte": [],
     "rechnung": "Empfehlung aus Kapitel 3.",
@@ -5969,7 +6680,19 @@
      "Weil Yuh Erstlösung und Zufriedenheit nicht misst und wir nur 24 Yuh-Nutzende erreichten, könnte Yuh nach jedem Kontakt danach fragen. Zu prüfen sind, ob verständliche Standmeldungen Folgekontakte senken und ob Personen nach der Anleitung selbst lösen. Randzeiten und den Montagmorgen sollte eine Folgestudie testen, das Wissen um den Zugang ein Werbe- und Kommunikationstest."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Die beste Idee zum Servicezugang kommt mit 3,65 Punkten auf Platz drei.",
+    "gezaehlt_titel": "Woher das kommt",
+    "gezaehlt": [
+     "Wir empfehlen der Praxisarbeit 6b, zuerst die Begleitung offener Anliegen und die Selbsthilfe mit dem Menschen als Rückfallebene zu vertiefen.",
+     "Den Ausschlag gibt der Kreis «Sichtbarkeit erzeugt Last», denn mehr Bekanntheit könnte mehr Anfragen bringen. Den Servicezugang prüft die Praxisarbeit 6b deshalb parallel, die Wahl trifft sie selbst."
+    ],
+    "nicht": "Weil Yuh Erstlösung und Zufriedenheit nicht misst und wir nur 24 Yuh-Nutzende erreichten, sind die Wirkungen der Ideen noch zu prüfen.",
+    "regeln": [
+     "Eine Folgestudie sollte prüfen, ob verständliche Standmeldungen Folgekontakte senken und ob Leute nach der Anleitung selbst lösen."
+    ]
+   }
   },
   {
    "id": "r-gewicht",
@@ -5980,11 +6703,11 @@
    "nums": [
     "ng_max"
    ],
-   "titel": "Gewichtet nach Alter und Sprachregion ändern sich die Kernergebnisse um höchstens 5,2 Prozentpunkte.",
-   "hinweis": "So liest du das. Der leere Kreis ist der Wert unserer Stichprobe, der volle der nach Wohnkanton gewichtete, der Strich die zweite Gewichtung nach Umfragesprache. Je näher beieinander, desto robuster.",
+   "titel": "Gewichtet ändern sich die Kernergebnisse um höchstens 5,2 Prozentpunkte.",
+   "hinweis": "Der leere Kreis ist der Wert unserer Stichprobe. Der volle Kreis ist gewichtet nach Alter und Sprachregion, wobei wir die Sprachregion aus dem Wohnkanton ableiten. Der Strich zeigt dieselbe Gewichtung mit der Sprachregion aus der Umfragesprache. Je näher alles beieinander liegt, desto robuster ist der Wert.",
    "doc": {
     "werte": [],
-    "rechnung": "Gewichte je Zelle Alter mal Sprachregion auf die ständige Wohnbevölkerung, gekappt bei 5. Grösste Abweichung über alle Kennzahlen und beide Varianten: T13A Yuh bekannt (Neobank-Nutzende), Variante Umfragesprache, gewichtet 71,04 Prozent gegen ungewichtet 54 von 82 = 65,85 Prozent, Abstand 5,18, gerundet 5,2 Prozentpunkte.",
+    "rechnung": "Gewichte je Zelle Alter mal Sprachregion auf die ständige Wohnbevölkerung, gekappt bei 5. Grösste Abweichung über alle Kennzahlen und beide Varianten: Yuh bekannt (Neobank-Nutzende), Variante Umfragesprache, gewichtet 71,04 Prozent gegen ungewichtet 54 von 82 = 65,85 Prozent, Abstand 5,18, gerundet 5,2 Prozentpunkte.",
     "regeln": [
      "Vier Zusatzverfahren prüfen bei F1 und F2 Unterschiede und Zusammenhänge. Wir haben sie vor Einsicht in die Ergebnisse festgelegt, mit eigenen Python-Skripten gerechnet und mit SciPy (Version 1.13.1) nachgeprüft. Sie sind explorativ; Auswahlverfahren und mögliche Mehrfachteilnahmen begrenzen ihre Aussagekraft (Kapitel 2.5). Kein p-Wert liegt nach der Holm-Korrektur unter 0,05. Ohne die Dauerregel bleiben 196 Fälle, unter den Neobank-Nutzenden bewerten dann 52 von 85 (61 %) den Standort als Vorteil. Als Robustheitsprüfung gewichten wir die Fälle nach Alter und Sprachregion auf die ständige Wohnbevölkerung von 16 bis 65 Jahren. Die Nachgewichtung haben wir am 2. Dezember 2026 nachträglich ergänzt. Die Sprachregion leiten wir aus dem Wohnkanton ab, die zweisprachigen Kantone Freiburg und Wallis zählen wir zur französischen, Bern und Graubünden zur deutschen Schweiz (unsere Regel). Weil die italienische Schweiz zu wenige Fälle hat, legen wir sie mit der französischen zusammen. Die Gewichte liegen nach Wohnkanton zwischen 0,47 und 2,74, in der Variante Umfragesprache zwischen 0,45 und 2,74 (effektive Fallzahl 141 von 192). Die Gewichte liegen nach Wohnkanton zwischen 0,47 und 2,74, in der Variante Umfragesprache zwischen 0,45 und 2,74 (effektive Fallzahl 141 von 192)."
     ],
@@ -6003,7 +6726,23 @@
      "Die Gewichte liegen nach Wohnkanton zwischen 0,47 und 2,74, in der Variante Umfragesprache zwischen 0,45 und 2,74 (effektive Fallzahl 141 von 192)."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Nachgewichtet ändern sich die Kernergebnisse um höchstens 5,2 Prozentpunkte.",
+    "gezaehlt_titel": "So haben wir gerechnet",
+    "gezaehlt": [
+     "Wir gewichten jede Zelle aus Alter und Sprachregion so, dass sie ihrem Anteil an der ständigen Wohnbevölkerung von 16 bis 65 Jahren entspricht. Gewichte über 5 kappen wir.",
+     "Die Sprachregion bestimmen wir einmal nach Wohnkanton und einmal nach Umfragesprache.",
+     "Am stärksten weicht die Frage ab, ob Neobank-Nutzende Yuh kennen. Ungewichtet sind es 54 von 82, in der Variante Umfragesprache gewichtet 71,04 Prozent."
+    ],
+    "nicht": "Die Nachgewichtung zeigt, ob die Ergebnisse an der Zusammensetzung der Stichprobe hängen. Repräsentativ wird die Stichprobe dadurch nicht.",
+    "regeln": [
+     "Die Nachgewichtung haben wir am 2. Dezember 2026 nachträglich ergänzt.",
+     "Weil die italienische Schweiz zu wenige Fälle hat, legen wir sie mit der französischen zusammen.",
+     "Die Gewichte liegen nach Wohnkanton zwischen 0,47 und 2,74, nach Umfragesprache zwischen 0,45 und 2,74. Die effektive Fallzahl beträgt 141 von 192.",
+     "Lassen wir je einen Rekrutierungsweg weg, bleibt die Richtung der Kernwerte gleich, mit einer Ausnahme. Ohne die Hochschulen suchen von denen, die lieber selbst lösen, 17 von 35 zuerst selbst, mit allen Wegen 34 von 54."
+    ]
+   }
   },
   {
    "id": "r-kappa",
@@ -6041,7 +6780,20 @@
      "Bei 138 doppelt codierten Bewertungen stimmten die Codierenden je Kategorie in 72 bis 94 Prozent überein; weil Kappa bei seltenen Kategorien tief ausfällt, berichten wir zusätzlich PABAK. Ausser bei der Kategorie App (0,43) liegen alle PABAK-Werte über 0,6. Die Kategorie App deuten wir als Tendenz (Anhang A5)."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Je zwei von uns haben 138 Bewertungen unabhängig codiert und stimmten je Kategorie in 72 bis 94 Prozent der Fälle überein.",
+    "gezaehlt_titel": "So haben wir gerechnet",
+    "gezaehlt": [
+     "Je Kategorie berichten wir den Anteil gleicher Entscheide, Cohens Kappa und PABAK.",
+     "Abweichungen haben wir nach den Regeln des Codebuchs gemeinsam entschieden, abgeschlossen am 2. Dezember 2026."
+    ],
+    "nicht": "Bei der Kategorie App liegt PABAK nur bei 0,43. Diese Codes lesen wir deshalb nur als Tendenz.",
+    "regeln": [
+     "PABAK ist zweimal die Übereinstimmung minus eins. Bei der Richtung mit drei möglichen Werten rechnen wir dreimal die Übereinstimmung minus eins und teilen durch zwei.",
+     "Ausser bei der App liegen alle PABAK-Werte über 0,6."
+    ]
+   }
   },
   {
    "id": "r-tests",
@@ -6069,7 +6821,23 @@
      "Unterschiede zwischen Neobank-Nutzenden und übrigen Befragten haben wir zusätzlich statistisch geprüft. Keiner ist nach der Korrektur für mehrere Tests gesichert; nachgewichtet ändern sich die Kernergebnisse um höchstens 5,2 Prozentpunkte, ohne je einen Rekrutierungsweg bleibt ihre Richtung gleich (Anhang A2)."
     ]
    },
-   "mark": ""
+   "mark": "",
+   "panel": {
+    "zahl": "Kein p-Wert liegt nach der Holm-Korrektur unter 0,05.",
+    "gezaehlt_titel": "So haben wir gerechnet",
+    "gezaehlt": [
+     "Zweimal haben wir geprüft, ob Neobank-Nutzende den Standort Schweiz und ein zusätzliches Telefon anders bewerten als die übrigen Befragten.",
+     "Einmal haben wir geprüft, ob die Wichtigkeit von Telefon und Selbsthilfe zusammenhängt.",
+     "Die Tests haben wir vor dem Blick in die Ergebnisse festgelegt und die p-Werte für drei Tests korrigiert."
+    ],
+    "nicht": "Die Tests sind explorativ. Die Auswahl der Befragten und mögliche Mehrfachteilnahmen begrenzen ihre Aussagekraft.",
+    "regeln": [
+     "Für die beiden Vergleiche nehmen wir den Chi-Quadrat-Test mit Cramérs V, für den Zusammenhang die Rangkorrelation nach Spearman mit Permutationsprüfung.",
+     "Als Vorteil zählen Stufe 4 und 5, verglichen mit den übrigen gültigen Antworten. «Kann ich nicht sagen» schliessen wir aus.",
+     "Die drei Tests und die Nachgewichtung bilden zusammen unsere vier Zusatzverfahren.",
+     "Ohne die Regel zur Mindestdauer blieben 196 Fälle. Unter den Neobank-Nutzenden bewerten dann 52 von 85 den Standort als Vorteil."
+    ]
+   }
   }
  ],
  "ipa": {
@@ -6333,7 +7101,7 @@
     {
      "methode": "Bewertungen (C)",
      "urteil": "stützt",
-     "text": "Yuh bei Google Play, November bis April 9 von 28, Mai bis Oktober 12 von 22 | je Fenster gezogen, kein Trend"
+     "text": "Mit Kontakt kritisieren 111 von 119 Bewertungen den Kundendienst | Bei Yuh November bis April 9 von 28, Mai bis Oktober 12 von 22, kein Trend"
     },
     {
      "methode": "Sekundär",
@@ -7314,7 +8082,7 @@
  "k3_empfehlung": "Wir empfehlen der PA 6b, zuerst die Begleitung offener Anliegen und die Selbsthilfe mit sichtbarer Rückfallebene zu vertiefen. Das Mittel je Stossrichtung (3,70, 4,00 und 3,23) ist unsere Verdichtung und hängt von der Zahl der Ideen ab. Nach der besten Idee läge der Zugang mit 3,65 nur knapp dahinter. Den Ausschlag gibt deshalb der Kreislauf B2. Den Zugang verständlich zu machen prüft die PA 6b parallel, die Kommunikation dazu folgt, sobald Servicewerte aus Kundensicht vorliegen, die Yuh heute nicht misst. Die Wahl trifft die PA 6b.",
  "nachgewichtung": [
   {
-   "label": "T13A Yuh bekannt (Neobank-Nutzende)",
+   "label": "Yuh bekannt (Neobank-Nutzende)",
    "roh": {
     "k": 54,
     "n": 82,
@@ -7332,7 +8100,7 @@
    "diff": 5.182930638312527
   },
   {
-   "label": "T14A Standort Schweiz gewusst",
+   "label": "Standort Schweiz gewusst",
    "roh": {
     "k": 7,
     "n": 54,
@@ -7350,7 +8118,7 @@
    "diff": 1.9955950189130558
   },
   {
-   "label": "T14B Telefon gewusst",
+   "label": "Telefon gewusst",
    "roh": {
     "k": 14,
     "n": 54,
@@ -7368,7 +8136,7 @@
    "diff": 4.906215783338833
   },
   {
-   "label": "T15 Standort Schweiz als Vorteil (Neobank)",
+   "label": "Standort Schweiz als Vorteil (Neobank)",
    "roh": {
     "k": 51,
     "n": 82,
@@ -7386,7 +8154,7 @@
    "diff": 4.825279855081682
   },
   {
-   "label": "T15B Telefon zusätzlich als Vorteil (Neobank)",
+   "label": "Telefon zusätzlich als Vorteil (Neobank)",
    "roh": {
     "k": 64,
     "n": 80,
@@ -7404,7 +8172,7 @@
    "diff": 1.4926040678483474
   },
   {
-   "label": "T3_9 «Ich erfahre, wie es weitergeht» wichtig",
+   "label": "«Ich erfahre, wie es weitergeht» wichtig",
    "roh": {
     "k": 157,
     "n": 181,
@@ -7422,7 +8190,7 @@
    "diff": 1.6849192626478384
   },
   {
-   "label": "T16P selbst in der App",
+   "label": "selbst in der App",
    "roh": {
     "k": 76,
     "n": 192,
@@ -7440,7 +8208,7 @@
    "diff": 2.299552408323862
   },
   {
-   "label": "T16P mit Mitarbeitenden",
+   "label": "mit Mitarbeitenden",
    "roh": {
     "k": 35,
     "n": 192,
@@ -7832,11 +8600,11 @@
   "Revolut. (2026 e). <em>Hinweis zum KI-Support</em> [Rechtliches, Version Schweiz]. Abgerufen am 1. Dezember 2026, von https://www.revolut.com/de-CH/legal/rita-disclaimer/.",
   "Runne, Y. (2026, 12. Mai). Hypi Lenzburg und Neon setzen Zusammenarbeit fort. <em>finews.ch</em>. https://www.finews.ch/news/banken/72193-hypi-lenzburg-neon-verlaengern-zusammenarbeit.",
   "Schweizer Radio und Fernsehen [SRF]. (2026, 16. September). Finma prüft Antrag: Revolut beantragt Banklizenz in der Schweiz. <em>Schweizer Radio und Fernsehen</em>. https://www.srf.ch/news/wirtschaft/finma-prueft-antrag-revolut-beantragt-banklizenz-in-der-schweiz.",
-  "SciPy community. (o. D.-a). <em>scipy.stats.chi2</em>contingency_. Abgerufen am 22. November 2026, von https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html.",
-  "SciPy community. (o. D.-b). <em>scipy.stats.fisher</em>exact_. Abgerufen am 22. November 2026, von https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.fisher_exact.html.",
+  "SciPy community. (o. D.-a). <em>scipy.stats.chi2_contingency</em>. Abgerufen am 22. November 2026, von https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html.",
+  "SciPy community. (o. D.-b). <em>scipy.stats.fisher_exact</em>. Abgerufen am 22. November 2026, von https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.fisher_exact.html.",
   "SciPy community. (o. D.-c). <em>scipy.stats.contingency.association</em>. Abgerufen am 22. November 2026, von https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.contingency.association.html.",
   "SciPy community. (o. D.-d). <em>scipy.stats.spearmanr</em>. Abgerufen am 22. November 2026, von https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html.",
-  "SciPy community. (o. D.-e). <em>scipy.stats.permutation</em>test_. Abgerufen am 22. November 2026, von https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html.",
+  "SciPy community. (o. D.-e). <em>scipy.stats.permutation_test</em>. Abgerufen am 22. November 2026, von https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html.",
   "Sferrazzo, P. (2026, 23. November). <em>PM Grundlagen II (Handlungsfeld 9)</em> [Unterrichtsfolien, PDF]. Moodle der KV Business School Zürich.",
   "Stripe. (2025, 29. September). <em>Stripe und OpenAI: Instant Checkout und Agentic Commerce Protocol</em> [Newsroom]. https://stripe.com/newsroom/news/stripe-openai-instant-checkout.",
   "Swissquote. (2026). <em>Bericht an die Aktionärinnen und Aktionäre 2025</em> (Geschäftsbericht 2025). https://www.swissquote.com/de/group/annual-report/2025/main-chapters/shareholders.",
