@@ -2238,7 +2238,7 @@
     "weg_mail_schulen"
    ],
    "titel": "Die meisten Antworten kamen über Mails an Schulen und Organisationen.",
-   "hinweis": "Schulen heisst Mail mit Aushang an Hoch- und Berufsfachschulen, Organisationen heisst Mail an Organisationen und Unternehmen. Eine Rücklaufquote berechnen wir nicht, weil eine Mail unbekannt viele Personen erreicht.",
+   "hinweis": "Schulen heisst Mail mit Aushang an Hoch- und Berufsfachschulen, Organisationen heisst Mail an Organisationen und Unternehmen. Eine Rücklaufquote je Person lässt sich nicht berechnen, weil eine Mail unbekannt viele Personen erreicht.",
    "mark": "58",
    "doc": {
     "werte": [
@@ -2336,7 +2336,7 @@
     "rechnung": "Die Links trugen je Weg eine eigene Kennung, eine Antwort kam ohne Kennung. Gezählt sind die auswertbaren Antworten je Weg, zusammen 192.",
     "regeln": [],
     "grenzen": [
-     "Eine Rücklaufquote berechnen wir nicht, weil eine Mail unbekannt viele Personen erreicht."
+     "Eine Rücklaufquote je Person lässt sich nicht berechnen, weil eine Mail unbekannt viele Personen erreicht."
     ],
     "stelle": [
      "Anhang A2"
@@ -22043,6 +22043,6 @@
  ],
  "methode": {
   "zusatz": "Wir haben geprüft, ob Neobank-Nutzende anders antworten als die übrigen und ob Telefon und Selbsthilfe zusammenhängen. Die Wissensfragen zu Standort und Telefon werten wir für die 54 Neobank-Nutzenden aus, die Yuh kennen. Die Verfahren haben wir vor Einsicht in die Ergebnisse festgelegt, mit eigenen Python-Skripten gerechnet und mit SciPy (Version 1.13.1) nachgeprüft. Kein p-Wert liegt nach der Korrektur nach Holm (1979) unter 0,05.",
-  "register_zeilen": 1339
+  "register_zeilen": 1343
  }
 }
