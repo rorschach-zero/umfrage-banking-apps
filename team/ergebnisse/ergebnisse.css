@@ -465,3 +465,10 @@ thead th{white-space:normal;vertical-align:bottom}
 @media (max-width:600px){.tw table.ng th[scope=row],.tw table.kp th[scope=row]{min-width:0}table.kp td,table.kp th{padding-left:6px;font-size:12px}}
 .cell.c12 .tw{max-width:860px}
 @media (max-width:600px){table.quoten th:nth-child(2),table.quoten td:nth-child(2){display:none}}
+/* v4: Stossrichtungen in schmalen Karten, Nutzwerttabelle, Bereinigung */
+.c4.obs dl{grid-template-columns:1fr;gap:2px}
+.c4.obs dd{margin-bottom:8px}
+.c4.obs h3{margin:0 0 10px}
+table.nw td,table.ber td{white-space:nowrap}
+table.nw td.wrap{white-space:normal;min-width:260px}
+table.nw td.wrap{text-align:left;font-family:var(--text);font-size:13px;line-height:1.45}

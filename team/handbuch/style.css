@@ -514,3 +514,16 @@ body.hk-open .step .card { opacity: 0 !important; transition: opacity 200ms ease
 .f-ipa .tick { stroke: var(--text-grey); stroke-width: 1; }
 .endkreis { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
 .endkreis.voll { fill: var(--ink); }
+
+.kappa-lehr { max-width: 760px; }
+.kappa-lehr h4 { font-family: var(--serif); font-size: 21px; margin: 26px 0 6px; }
+.kappa-lehr p { font-size: 17px; line-height: 1.55; }
+.kl-tag { display: block; font: 700 12.5px var(--sans); color: #c2410c; margin-bottom: 6px; }
+.kl-bsp { background: var(--paper-2); border-radius: 12px; padding: 14px 16px; }
+.kl-spiel { background: var(--paper-2); border-radius: 12px; padding: 14px 16px; margin: 18px 0 26px; }
+.kl-spiel label { display: block; font: 600 15px var(--sans); }
+.kl-spiel input { display: block; width: 100%; margin-top: 8px; accent-color: var(--orange); }
+.kl-werte { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; font: 700 15px var(--sans); }
+.kl-tafel td, .kl-tafel th { padding: 6px 10px; }
+.kl-schritte li { margin: 6px 0; line-height: 1.5; }
+.bereinigung { max-width: 760px; } .bereinigung p, .br-bsp li { font-size: 17px; line-height: 1.55; } .br-tab td, .br-tab th { padding: 7px 10px; } .bereinigung h4 { font-family: var(--serif); font-size: 21px; margin: 26px 0 6px; } #basis { scroll-margin-top: 48px; }

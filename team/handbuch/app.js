@@ -334,7 +334,7 @@
   C.ipa = (vz) => {
     const { root, fresh } = chartRoot('ipa');
     const rows = D.ipa.zeilen.slice().sort((a, b) => V[b.w].p - V[a.w].p);
-    const only = vz.only, labW = 200, x0 = geo.x0 + labW, x1 = geo.x1 - 230, rh = Math.min(64, geo.h / 12);
+    const only = vz.only, labW = 300, x0 = geo.x0 + labW, x1 = geo.x1 - 230, rh = Math.min(64, geo.h / 12);
     const yFull = i => geo.cy - (rows.length * rh) / 2 + i * rh + rh / 2;
     const fi = rows.findIndex(r => r.nr === (only || 9)), F = rows[fi];
     if (fresh) {
@@ -404,7 +404,7 @@
     const L = [], hits = [];
     rows.forEach((r, i) => { const y = only ? geo.cy - 10 : yFull(i); if (!only || r.nr === only) hits.push(hit(x0 - labW, y - rh / 2 + 4, x1 - x0 + labW, rh - 8, `<b>${esc(r.label)}</b><br>wichtig ${V[r.w].k} von ${V[r.w].n} (${V[r.w].p} %)<br>erfüllt ${V[r.e].k} von ${V[r.e].n} (${V[r.e].p} %)`)); });
     if (only) {
-      const { yW, sx } = root.querySelector('.fokus').__ends, w = V[F.w].p, e = V[F.e].p;
+      const yW = geo.cy - 10 - 26, sx = p => x0 + p / 100 * (x1 - x0), w = V[F.w].p, e = V[F.e].p;  // focus layout, 0–100 %, independent of a running tween
       L.push(annot(sx((w + e) / 2), yW - 64, ['die Lücke'], sx((w + e) / 2), yW - 12, 'middle'));
       // the full circle and empty circle at the bar ends
       L.push({ kind: 'endkreis', x: sx(w), y: yW, voll: false }, { kind: 'endkreis', x: sx(e), y: yW + 52, voll: true });
@@ -843,7 +843,7 @@
       el('rect', { class: 'track', x: x0, y: y + 10, width: x1 - x0, height: 14, rx: 7 }, g);
       el('rect', { class: 'val', x: x0, y: y + 10, width: sx(r.po) - x0, height: 14, rx: 7 }, g);
       el('text', { class: 'lbl note', x: x1 + 8, y: y + 22 }, g).textContent = r.po + ' %';
-      el('text', { class: 'lbl cat name', x: x0 - 18, y: y + 22, 'text-anchor': 'end' }, g).textContent = r.label.replace(/^Kategorie \d+ /, '').replace('Richtung, Fall-Kategorie-Entscheide', 'Richtung des Urteils, je Fall und Kategorie');
+      el('text', { class: 'lbl cat name', x: x0 - 18, y: y + 22, 'text-anchor': 'end' }, g).textContent = r.label.replace(/^(?:Kategorie )?\d+ /, '').replace('Richtung, Fall-Kategorie-Entscheide', 'Richtung des Urteils, je Fall und Kategorie');
     });
     return { L: [lbl(x1, top - 12, 'Anteil gleicher Entscheide', 'lbl note', 'end')],
       hits: rows.map((r, i) => hit(x0 - labW, top + i * rh, x1 - x0 + labW, rh - 4, `<b>${esc(r.label)}</b><br>Übereinstimmung ${r.po} %<br>PABAK ${r.pabak}`)) };
@@ -954,6 +954,8 @@
     if (P.nicht) s += `<h4>${P.zahl ? 'Was die Zahl nicht sagt' : 'Was das nicht sagt'}</h4><p>${esc(P.nicht)}</p>`;
     const kats = D.katalog.filter(k => k.story.includes(step.id));
     const orte = d.stelle.map(x => `<span class="ort">${esc(x)}</span>`).concat(kats.map(k => `<a class="ort" href="#${k.id}">${esc(k.band)}, ${esc(k.nr)}</a>`));
+    if (step.id === 's-alle') s += `<h4>Zum Nachlesen</h4><p class="orte"><a class="ort" href="#bereinigung">Von ${D.bereinigung.start} zu ${V.n.k} Antworten</a> · <a class="ort" href="#basis">Warum die Basis wechselt</a></p>`;
+    if (d.kappa) s += '<h4>Zum Nachlesen</h4><p class="orte"><a class="ort" href="#kappa">Kappa und PABAK Schritt für Schritt</a></p>';
     if (orte.length) s += `<h4>Im Bericht</h4><p class="orte">${orte.join('<span class="sep"> · </span>')}</p>`;
     // for reviewers, collapsed: answer options, all values, special tables, one quote
     let p = '';
@@ -996,6 +998,60 @@
     }
     if (k.note) s += `<p class="frage-meta">${esc(k.note)}</p>`;
     return s;
+  }
+
+  // Kappa and PABAK explained from zero, numbers from kappa.json (built from nachweise/kappa_pabak.json)
+  const r2 = x => deNum((Math.round(x * 100 + 1e-9) / 100).toFixed(2)), r3 = x => deNum((Math.round(x * 1000 + 1e-9) / 1000).toFixed(3)), pc = x => Math.round(x * 100 + 1e-9);
+  function kappaLehre(K) {
+    const W = K.schritte.find(x => x.name === 'Wartezeit'), A = K.schritte.find(x => x.name === 'App');
+    const tief = K.alle.filter(x => x.pabak < 0.6).map(x => ({ App: 'der App', Kontakt: 'dem Kontakt', Richtung: 'der Richtung' }[x.name] || x.name));
+    const ja = (S, wer) => S.anteil_a && (wer === 'a' ? S.anteil_a.True : S.anteil_b.True);
+    let h = '<div class="kl-einstieg">';
+    h += `<h4>Warum wir doppelt codieren</h4><p>Menschen lesen denselben Text verschieden. Deshalb haben zwei von uns ${W.n} Bewertungen unabhängig voneinander eingeteilt, ohne die Codes der anderen Person zu sehen. So prüfen wir, ob das Codebuch klar genug ist.</p>`;
+    h += `<h4>Der einfachste Gedanke</h4><p>Bei der Wartezeit waren wir uns bei ${W.gleich} von ${W.n} Bewertungen einig, also bei ${pc(W.po)} Prozent. Das klingt sehr gut.</p>`;
+    h += `<h4>Der Haken</h4><p class="kl-bsp"><span class="kl-tag">Gedankenbeispiel, keine Daten aus unserer Erhebung</span>Stellen wir uns 100 Fotos vor, und nur auf 5 ist ein Hund. Eine Person schaut genau hin, die andere sagt ohne hinzuschauen immer «kein Hund». Trotzdem sind sich beide bei 95 von 100 Fotos einig. Bei seltenen Themen ist Einigkeit also billig, und die Wartezeit ist ein seltenes Thema.</p>`;
+    h += `<h4>Kappa</h4><p>Cohens Kappa fragt deshalb, wie viel besser wir waren als blosses Raten. Der Wert 1 heisst perfekt einig, der Wert 0 heisst nicht besser als Raten. Weil Kritik an der Wartezeit selten ist, ergäbe bei uns schon der Zufall ${pc(W.pe)} Prozent Einigkeit. Kappa ist deshalb nur ${r2(W.kappa)}.</p>`;
+    h += `<h4>PABAK</h4><p>PABAK rechnet so, als kämen «ja» und «nein» gleich oft vor. Dann hängt der Wert nur noch davon ab, wie oft wir gleich entschieden haben, und seltene Themen werden nicht bestraft. Bei der Wartezeit ergeben ${W.gleich} gleiche Entscheide von ${W.n} einen PABAK von ${r2(W.pabak)}.</p>`;
+    h += `<h4>Beide zusammen lesen</h4><p>Ist Kappa tief und PABAK hoch, ist das Thema selten, aber wir waren uns einig. So ist es bei der Wartezeit. Sind beide tief, waren wir uns wirklich uneinig. So ist es bei der App, mit Kappa ${r2(A.kappa)} und PABAK ${r2(A.pabak)}.</p>`;
+    h += `<h4>Was daraus folgt</h4><p>${tief.length ? `Ausser bei ${tief.join(' und ')} liegt PABAK überall über dem Richtwert von 0,6 nach Landis und Koch (1977). Die Ergebnisse zu ${tief.join(' und ')} lesen wir deshalb nur als Tendenz.` : 'PABAK liegt überall über 0,6.'} Abweichungen haben wir im Konsens entschieden.</p>`;
+    // example slider, clearly not data
+    h += `<div class="kl-spiel"><p class="kl-tag">Beispiel zum Ausprobieren, keine Daten. Zwei Personen sind sich bei 90 von 100 Fällen einig, beide sagen gleich oft ja.</p>
+      <label>Wie oft kommt das Thema vor? <b class="kl-p">20</b> von 100 Fällen<input type="range" min="5" max="50" value="20" class="kl-range"></label>
+      <div class="kl-werte"></div></div>`;
+    h += '</div>';
+    h += '<details class="hl"><summary>Für alle, die nachrechnen wollen</summary><div class="hl-body hk">';
+    K.schritte.forEach(S => {
+      const bin = S.kategorien === 2, T = (u, v) => (S.tafel.find(t => t[0] === u && t[1] === v) || [0, 0, 0])[2];
+      h += `<h4>${esc(S.name)}</h4>`;
+      if (bin) {
+        h += `<table class="kl-tafel"><thead><tr><th></th><th class="num">B sagt ja</th><th class="num">B sagt nein</th></tr></thead><tbody><tr><td>A sagt ja</td><td class="num">${T('True', 'True')} beide ja</td><td class="num">${T('True', 'False')}</td></tr><tr><td>A sagt nein</td><td class="num">${T('False', 'True')}</td><td class="num">${T('False', 'False')} beide nein</td></tr></tbody></table>`;
+        const pa = S.anteil_a.True, pb = S.anteil_b.True;
+        h += `<ol class="kl-schritte">
+          <li>Einig waren wir, wenn beide ja oder beide nein sagten. Das sind ${T('True', 'True')} + ${T('False', 'False')} = ${S.gleich} von ${S.n}. Also Po = ${S.gleich} ÷ ${S.n} = ${r3(S.po)}.</li>
+          <li>Person A sagt in ${r3(pa)} der Fälle ja, Person B in ${r3(pb)}.</li>
+          <li>So oft wären wir rein zufällig gleich, wenn jede Person nur ihren Anteil ja würfelt: Pe = ${r3(pa)} × ${r3(pb)} + ${r3(1 - pa)} × ${r3(1 - pb)} = ${r3(S.pe)}.</li>
+          <li>Kappa = (Po − Pe) ÷ (1 − Pe) = (${r3(S.po)} − ${r3(S.pe)}) ÷ (1 − ${r3(S.pe)}) = ${r2(S.kappa)}.</li>
+          <li>PABAK = 2 × Po − 1 = 2 × ${r3(S.po)} − 1 = ${r2(S.pabak)}.</li></ol>`;
+      } else {
+        const werte = Object.keys(S.anteil_a), name = { '+': 'positiv', '-': 'negativ', '0': 'neutral' };
+        h += `<table class="kl-tafel"><thead><tr><th></th>${werte.map(v => `<th class="num">B ${esc(name[v] || v)}</th>`).join('')}</tr></thead><tbody>${werte.map(u => `<tr><td>A ${esc(name[u] || u)}</td>${werte.map(v => `<td class="num">${T(u, v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        h += `<ol class="kl-schritte">
+          <li>Einig waren wir auf der Diagonale, ${S.gleich} von ${S.n}. Also Po = ${r3(S.po)}.</li>
+          <li>Anteile je Person: ${werte.map(v => `${esc(name[v] || v)} A ${r3(S.anteil_a[v])}, B ${r3(S.anteil_b[v])}`).join(', ')}.</li>
+          <li>Zufällig gleich wären wir mit Pe = ${werte.map(v => `${r3(S.anteil_a[v])} × ${r3(S.anteil_b[v])}`).join(' + ')} = ${r3(S.pe)}.</li>
+          <li>Kappa = (${r3(S.po)} − ${r3(S.pe)}) ÷ (1 − ${r3(S.pe)}) = ${r2(S.kappa)}.</li>
+          <li>Bei drei Möglichkeiten rechnet PABAK (3 × Po − 1) ÷ 2 = (3 × ${r3(S.po)} − 1) ÷ 2 = ${r2(S.pabak)}.</li></ol>`;
+      }
+    });
+    h += '<h4>Alle Merkmale</h4><table><thead><tr><th>Merkmal</th><th class="num">Bewertungen</th><th class="num">gleich entschieden</th><th class="num">Kappa</th><th class="num">PABAK</th></tr></thead><tbody>' +
+      K.alle.map(x => `<tr><td>${esc(x.name)}</td><td class="num">${x.n}</td><td class="num">${pc(x.po)} %</td><td class="num">${r2(x.kappa)}</td><td class="num">${r2(x.pabak)}</td></tr>`).join('') + '</tbody></table></div></details>';
+    $('.kappa-lehr').innerHTML = h;
+    const rg = $('.kl-range'), upd = () => {
+      const p = +rg.value / 100, po = 0.9, pe = p * p + (1 - p) * (1 - p), k = (po - pe) / (1 - pe);
+      $('.kl-p').textContent = rg.value;
+      $('.kl-werte').innerHTML = `<span>einig 90 %</span><span>zufällig einig ${Math.round(pe * 100)} %</span><span>Kappa ${r2(k)}</span><span>PABAK ${r2(2 * po - 1)}</span>`;
+    };
+    rg.addEventListener('input', upd); upd();
   }
 
   function build() {
@@ -1051,7 +1107,21 @@
       });
       kat.appendChild(sec);
     });
-    $('.glossar').innerHTML = D.glossar.map(g => `<dt>${esc(g.begriff)}</dt><dd>${esc(g.text)}${g.beispiel ? `<span class="bsp">Beispiel aus unseren Daten. ${esc(g.beispiel)}</span>` : ''}</dd>`).join('');
+    const BR = D.bereinigung, vv = k => `${V[k].k} von ${V[k].n}`;
+    $('.bereinigung').innerHTML = `<p>${esc(BR.text.slice(0, 2).join(' '))}</p>
+      <table class="br-tab"><thead><tr><th>Schritt</th><th class="num">weg</th><th class="num">bleiben</th></tr></thead><tbody>
+      <tr><td>gespeicherte Antworten</td><td class="num"></td><td class="num">${BR.start}</td></tr>` +
+      BR.schritte.map(x => `<tr><td>${esc(x.schritt)}</td><td class="num">${x.weg}</td><td class="num">${x.bleiben}</td></tr>`).join('') + `</tbody></table>
+      <h4 id="basis">Warum die Basis wechselt</h4>
+      <p>Ausgewertet haben wir ${V.n.k} Antworten. ${esc(BR.text.slice(2).join(' '))}</p>
+      <ul class="br-bsp"><li>Das Telefon finden ${vv('tel_wichtig')} wichtig, die übrigen konnten es nicht sagen.</li>
+      <li>Den Stand des Anliegens finden ${vv('stand')} wichtig.</li>
+      <li>Beide Fragen gültig beantwortet haben ${V.beides.n}, davon finden ${V.beides.k} beides wichtig.</li>
+      <li>Die Fragen zu Telefon und Standort von Yuh werten wir für die ${V.kennt.k} Neobank-Nutzenden aus, die Yuh kennen.</li>
+      <li>Die Erfüllung vergleichen wir nur bei Personen mit Kontakt zum Kundendienst ihrer Hauptapp, das sind ${V.mit_kontakt_hauptapp.n}.</li></ul>
+      <p>${esc(BR.ohne_dauer)} Das ist unsere Gegenprobe, ob die Regel zur Dauer die Ergebnisse verschiebt.</p>`;
+    fetch('kappa.json').then(r => r.json()).then(kappaLehre).catch(() => {});
+    $('.glossar').innerHTML = D.glossar.map(g => `<dt>${esc(g.begriff)}</dt><dd>${esc(g.text)}${g.beispiel ? `<span class="bsp">Beispiel aus unseren Daten. ${esc(g.beispiel)}</span>` : ''}${/Kappa/.test(g.begriff) ? ' <a href="#kappa">Schritt für Schritt erklärt</a>' : ''}${/^Basis/.test(g.begriff) ? ' <a href="#basis">Warum die Basis wechselt</a>' : ''}</dd>`).join('');
     $('.faq-liste').innerHTML = D.faq.map((f, i) => `<details class="faq-item"${i === 0 ? ' open' : ''}><summary>${esc(f.frage)}</summary><div class="faq-a"><p class="faq-kurz">${esc(f.kurz)}</p>${f.antwort.length ? '<p class="faq-q">So steht es im Bericht</p>' : ''}${f.antwort.map(a => `<blockquote>${esc(a)}</blockquote>`).join('')}<p class="faq-q">Zu sehen in</p><div class="chips">${f.belege.map(id => `<a class="chip link" href="#${id}">${esc(titelOf(id))}</a>`).join('')}</div></div></details>`).join('');
     $('.quellen').innerHTML = D.quellen.map(q => `<li>${q}</li>`).join('');
     $('.stand').textContent = `Datenstand ${D.stand}. Alle Zahlen stammen aus unserer eigenen Erhebung mit Online-Befragung, Service-Momentaufnahmen und Bewertungsanalyse. Ausgewertet haben wir sie im Bericht PA6a und im Materialband.`;
@@ -1070,6 +1140,7 @@
     const close = () => { document.body.classList.remove('hk-open'); $('.stage-svg').style.transform = ''; drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); scrim.hidden = true; if (lastFocus) lastFocus.focus(); };
     document.addEventListener('click', e => {
       const b = e.target.closest('.herleitung'); if (b) open(+b.dataset.step);
+      if (e.target.closest('#drawer a[href^="#"]')) close();
       const u = e.target.closest('.umschalten');
       if (u) {
         const st = D.steps[+u.dataset.step]; altOn = !altOn;

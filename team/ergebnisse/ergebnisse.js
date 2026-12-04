@@ -1,4 +1,4 @@
-/* Ergebnisseite PA6a, v3 (nach Audit 3). Liest nur daten.json (nachweise/ergebnisseite_daten.py).
+/* Ergebnisseite PA6a, v4 (überarbeiteter Bericht vom 3.12.2026, ohne Kürzel). Liest nur daten.json (nachweise/ergebnisseite_daten.py).
    Jeder Satz, Titel und jede Anmerkung kommt aus daten.texte und damit aus dem aktuellen Berichtsquelltext;
    hier stehen nur Bedienelemente und Achsen. Balken ab null, «x von n», Prozent nur ab n = 20. */
 (function () {
@@ -118,60 +118,62 @@
     function Y(v) { return T + (1 - (v - y0) / (y1 - y0)) * (Hh - T - B); }
     var pts = P.map(function (p) { return { l: p.label, w: share(p.w), e: share(p.e), d: p }; });
     var mx = median(pts.map(function (p) { return p.w; })), my = median(pts.map(function (p) { return p.e; }));
-    var q = quadrant.split(', ');
+    var q = quadrant.indexOf(', ') > 0 ? quadrant.split(', ') : quadrant.replace(' und ', '\n und ').split('\n'), komma = quadrant.indexOf(', ') > 0;
     var s = '<svg class="ipa" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-labelledby="ipa-t"><title id="ipa-t">Wichtigkeit und Erfüllung je Merkmal</title>';
     s += '<rect class="q" x="' + X(mx) + '" y="' + Y(my) + '" width="' + (X(x1) - X(mx)) + '" height="' + (Y(y0) - Y(my)) + '"/>';
-    s += '<text class="qt" x="' + (X(x1) - 8) + '" y="' + (Y(y0) - 24) + '" text-anchor="end">' + esc(q[0]) + (q[1] ? ',' : '') + '</text>' + (q[1] ? '<text class="qt" x="' + (X(x1) - 8) + '" y="' + (Y(y0) - 10) + '" text-anchor="end">' + esc(q[1]) + '</text>' : '');
+    s += '<text class="qt" x="' + (X(x1) - 8) + '" y="' + (Y(y0) - 24) + '" text-anchor="end">' + esc(cap(q[0])) + (q[1] && komma ? ',' : '') + '</text>' + (q[1] ? '<text class="qt" x="' + (X(x1) - 8) + '" y="' + (Y(y0) - 10) + '" text-anchor="end">' + esc(q[1]) + '</text>' : '');
     [30, 50, 70, 90].forEach(function (v) {
       s += '<line class="gl" x1="' + X(x0) + '" x2="' + X(x1) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + ' %</text>';
       s += '<line class="gl" y1="' + Y(y0) + '" y2="' + Y(y1) + '" x1="' + X(v) + '" x2="' + X(v) + '"/><text x="' + X(v) + '" y="' + (Hh - B + 18) + '" text-anchor="middle">' + v + ' %</text>';
     });
     s += '<line class="med" x1="' + X(mx) + '" x2="' + X(mx) + '" y1="' + Y(y0) + '" y2="' + Y(y1) + '"/><line class="med" x1="' + X(x0) + '" x2="' + X(x1) + '" y1="' + Y(my) + '" y2="' + Y(my) + '"/>';
-    s += '<text class="axt" x="' + ((X(x0) + X(x1)) / 2) + '" y="' + (Hh - 6) + '" text-anchor="middle">Wichtigkeit (T3)</text>';
-    s += '<text class="axt" transform="translate(14 ' + ((Y(y0) + Y(y1)) / 2) + ') rotate(-90)" text-anchor="middle">Erfüllung (T4)</text>';
+    s += '<text class="axt" x="' + ((X(x0) + X(x1)) / 2) + '" y="' + (Hh - 6) + '" text-anchor="middle">Wichtigkeit</text>';
+    s += '<text class="axt" transform="translate(14 ' + ((Y(y0) + Y(y1)) / 2) + ') rotate(-90)" text-anchor="middle">Erfüllung</text>';
     pts.forEach(function (p) {
       var r = 4 + 7 * Math.sqrt(p.d.null.k / 52), o = IPA_LAB[p.l] || [9, 4, 'start'], i = tips.length, hot = p.w > mx && p.e < my;
       tips.push({ t: p.d.nr + ' ' + p.l, rows: [{ s: { label: 'Wichtigkeit', c: 'var(--d-ink)' }, d: p.d.w }, { s: { label: 'Erfüllung', c: 'var(--d-blue)' }, d: p.d.e }, { s: { label: 'kann ich nicht beurteilen', c: 'var(--d-ref)' }, d: p.d.null }] });
       s += '<g class="pt' + (hot ? ' hot' : '') + '" tabindex="0" data-tip="' + i + '"><circle cx="' + X(p.w) + '" cy="' + Y(p.e) + '" r="' + r.toFixed(1) + '"/>' +
-        '<text class="pl" x="' + (X(p.w) + o[0] + (o[0] > 0 ? r - 4 : 4 - r)) + '" y="' + (Y(p.e) + o[1]) + '" text-anchor="' + o[2] + '">' + esc(p.l) + '</text></g>';
+        '<text class="pl" x="' + (X(p.w) + o[0] + (o[0] > 0 ? r - 4 : 4 - r)) + '" y="' + (Y(p.e) + o[1]) + '" text-anchor="' + o[2] + '">' + esc(p.d.nr) + '</text></g>';
     });
     s += '</svg>';
-    var list = pts.slice().sort(function (a, b) { return (b.w - b.e) - (a.w - a.e); }).map(function (p) { return { label: p.l, w: p.d.w, e: p.d.e }; });
-    var lg1 = '<ul class="legend"><li><span class="sw round" data-c="var(--d-ink)"></span>Merkmal</li><li><span class="sw round" data-c="var(--d-orange)"></span>' + esc(quadrant) + '</li><li><span class="sw line"></span>Median</li></ul>';
-    var lg2 = legend([{ label: 'Wichtigkeit (T3)', c: 'var(--d-ink)', cls: 'round' }, { label: 'Erfüllung (T4)', c: 'var(--d-blue)', cls: 'sq' }]);
+    var list = pts.slice().sort(function (a, b) { return (b.w - b.e) - (a.w - a.e); }).map(function (p) { return { label: p.d.nr + ' ' + p.l, w: p.d.w, e: p.d.e }; });
+    var lg1 = '<ul class="legend"><li><span class="sw round" data-c="var(--d-ink)"></span>Merkmal</li><li><span class="sw round" data-c="var(--d-orange)"></span>' + esc(cap(quadrant)) + '</li><li><span class="sw line"></span>Median</li></ul>';
+    var lg2 = legend([{ label: 'Wichtigkeit', c: 'var(--d-ink)', cls: 'round' }, { label: 'Erfüllung', c: 'var(--d-blue)', cls: 'sq' }]);
     return '<div class="ipa-wrap">' + lg1 + s + '</div><div class="ipa-list">' + lg2 + dumbbell(list, [{ label: 'Wichtigkeit', c: 'var(--d-ink)' }, { label: 'Erfüllung', c: 'var(--d-blue)' }], ['w', 'e']) + '</div>';
   }
 
-  /* Wirkungsnetz: Lage, Knoten, Kanten, Linienart und Kreislaufmarken wie Abbildung E41 */
+  /* Wirkungsnetz wie Abbildung «Wirkungsnetz des Kundendiensts» im Bericht: nur die Grössen und Beziehungen,
+     die der Bericht zeigt (im_bericht), in seiner Lage; Kreislaufmarken mit der Nummer aus dem Bericht. Keine Kürzel. */
+  function verst(c) { return /^verstärkend/.test(c.art); }
   function netzSvg(N) {
-    var S = 5, W = N.breite * S, Hh = N.hoehe * S, NW = 21 * S, NH = 12 * S, pos = {};
-    N.knoten.forEach(function (k) { pos[k.id] = { x: k.x * S, y: k.y * S, k: k }; });
+    var S = 6, W = N.bericht_breite * S, Hh = N.bericht_hoehe * S, NW = N.bericht_knoten[0] * S, NH = N.bericht_knoten[1] * S, pos = {};
+    var K = N.knoten.filter(function (k) { return k.im_bericht; }), E = N.kanten.filter(function (e) { return e.im_bericht; });
+    K.forEach(function (k) { pos[k.id] = { x: k.bx * S, y: k.by * S, k: k }; });
     function clip(a, b) {
-      var dx = b.x - a.x, dy = b.y - a.y, hw = NW / 2 + 4, hh = NH / 2 + 4;
+      var dx = b.x - a.x, dy = b.y - a.y, hw = NW / 2 + 3, hh = NH / 2 + 3;
       var t = Math.min(dx ? hw / Math.abs(dx) : 1e9, dy ? hh / Math.abs(dy) : 1e9);
       return { x: a.x + dx * t, y: a.y + dy * t };
     }
     function wrap(t) {
       var w = t.split(' '), l = [''];
-      w.forEach(function (x) { if ((l[l.length - 1] + ' ' + x).trim().length > 17 && l[l.length - 1]) l.push(x); else l[l.length - 1] = (l[l.length - 1] + ' ' + x).trim(); });
+      w.forEach(function (x) { if ((l[l.length - 1] + ' ' + x).trim().length > 18 && l[l.length - 1]) l.push(x); else l[l.length - 1] = (l[l.length - 1] + ' ' + x).trim(); });
       return l;
     }
-    var s = '<svg class="netz" viewBox="-8 -8 ' + (W + 16) + ' ' + (Hh + 16) + '" role="img" aria-labelledby="netz-t netz-d"><title id="netz-t">Wirkungsnetz</title><desc id="netz-d">18 Einflussgrössen und 29 Beziehungen; Belege in der Liste unter der Grafik.</desc>' +
+    var s = '<svg class="netz" viewBox="-8 -8 ' + (W + 16) + ' ' + (Hh + 16) + '" role="img" aria-labelledby="netz-t netz-d"><title id="netz-t">Wirkungsnetz</title><desc id="netz-d">' + K.length + ' von ' + N.knoten.length + ' Einflussgrössen und ' + E.length + ' Beziehungen, wie im Bericht.</desc>' +
       '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" class="ahp"/></marker>' +
       '<marker id="ah-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" class="ahp-on"/></marker></defs><g class="edges">';
-    N.kanten.forEach(function (e) {
+    E.forEach(function (e) {
       var p = clip(pos[e.von], pos[e.nach]), q = clip(pos[e.nach], pos[e.von]), mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
       s += '<g class="edge ' + e.linie + '" data-e="' + e.von + '>' + e.nach + '"><path d="M' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ' L' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + '" marker-end="url(#ah)"/>' +
         '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="8"/><text class="sg' + (e.zeichen === '≠' ? ' neg' : '') + '" x="' + mx.toFixed(1) + '" y="' + (my + 4).toFixed(1) + '" text-anchor="middle">' + e.zeichen + '</text></g>';
     });
     s += '</g><g class="marks">';
-    N.kreise.forEach(function (c) { s += '<g class="mark ' + (c.id[0] === 'R' ? 'rv' : 'bv') + '" data-m="' + c.id + '"><circle cx="' + c.x * S + '" cy="' + c.y * S + '" r="12"/><text x="' + c.x * S + '" y="' + (c.y * S + 4) + '" text-anchor="middle">' + c.id + '</text></g>'; });
+    N.kreise.forEach(function (c) { if (c.nr_bericht && c.bx != null) s += '<g class="mark ' + (verst(c) ? 'rv' : 'bv') + '" data-m="' + c.id + '"><circle cx="' + c.bx * S + '" cy="' + c.by * S + '" r="12"/><text x="' + c.bx * S + '" y="' + (c.by * S + 4) + '" text-anchor="middle">' + c.nr_bericht + '</text></g>'; });
     s += '</g><g class="nodes">';
-    N.knoten.forEach(function (k) {
+    K.forEach(function (k) {
       var p = pos[k.id], lines = wrap(k.label);
       s += '<g class="node' + (k.aktiv ? ' hebel' : '') + '" data-k="' + k.id + '"><rect x="' + (p.x - NW / 2) + '" y="' + (p.y - NH / 2) + '" width="' + NW + '" height="' + NH + '" rx="8"/>' +
-        '<text class="kid" x="' + p.x + '" y="' + (p.y - (lines.length > 1 ? 12 : 5)) + '" text-anchor="middle">' + k.id + '</text>' +
-        lines.map(function (l, j) { return '<text class="kl" x="' + p.x + '" y="' + (p.y + (lines.length > 1 ? 3 + j * 14 : 11)) + '" text-anchor="middle">' + esc(l) + '</text>'; }).join('') + '</g>';
+        lines.map(function (l, j) { return '<text class="kl" x="' + p.x + '" y="' + (p.y + 4 + (j - (lines.length - 1) / 2) * 14).toFixed(1) + '" text-anchor="middle">' + esc(l) + '</text>'; }).join('') + '</g>';
     });
     return s + '</g></svg>';
   }
@@ -186,9 +188,9 @@
     html += '<div class="hero"><h1>' + (cut > 0 ? esc(ut.slice(0, cut)) + ' <span>' + esc(ut.slice(cut + 1)) + '</span>' : esc(ut)) + '</h1>' +
       '<ul class="facts"><li>Befragung <b>3.11.–1.12.2026</b></li><li><b>' + k.n.k + '</b> auswertbare Antworten</li><li>Bewertungsanalyse <b>' + k.bewertungen.k + '</b> Bewertungen</li><li>Service-Momentaufnahmen <b>17.–20.11.2026</b></li></ul>' +
       '<p class="caveat"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".9" fill="currentColor"/></svg>' +
-      '<span>' + esc(cap(T.repraesentativ)) + '. ' + esc(T.einleitung) + '</span></p>' +
-      '<div class="ke-index"><h2 class="ke-index-h">Sechs Kernerkenntnisse</h2><ol>' + KE.map(function (e) { return '<li><a href="#' + e.id.toLowerCase() + '"><span class="ke-id">' + e.id + '</span><span>' + esc(e.kurz) + '</span></a></li>'; }).join('') + '</ol></div></div>';
-    html += '<nav class="toc" aria-label="Abschnitte"><ol>' + [['stichprobe', 'Stichprobe'], ['f1', 'F1 Bekanntheit'], ['f2', 'F2 Erwartungen'], ['f3', 'F3 Service'], ['f4', 'F4 Bewertungen'], ['vernetzt', 'Erkenntnisse'], ['robust', 'Robustheit']]
+      '<span>' + esc(cap(T.repraesentativ)) + '. ' + esc(T.einleitung) + ' ' + esc(T.grenzen) + '</span></p>' +
+      '<div class="ke-index"><h2 class="ke-index-h">Sechs Kernerkenntnisse</h2><ol>' + KE.map(function (e) { return '<li><a href="#' + e.id.toLowerCase() + '"><span>' + esc(e.kurz) + '</span></a></li>'; }).join('') + '</ol></div></div>';
+    html += '<nav class="toc" aria-label="Abschnitte"><ol>' + [['stichprobe', 'Stichprobe'], ['f1', 'F1 Bekanntheit'], ['f2', 'F2 Erwartungen'], ['f3', 'F3 Service'], ['f4', 'F4 Bewertungen'], ['vernetzt', 'Erkenntnisse'], ['robust', 'Robustheit'], ['swot', 'SWOT'], ['empfehlung', 'Stossrichtungen']]
       .map(function (x) { return '<li><a href="#' + x[0] + '">' + x[1] + '</a></li>'; }).join('') + '</ol></nav>';
 
     /* Stichprobe */
@@ -200,8 +202,10 @@
       cell('c12', T.st_vgl_titel, T.st_zuerich, legend(serRef) + '<div class="pair"><div><p class="tiles-h">Alter</p>' + bars(st.alter, serRef) + '</div><div><p class="tiles-h">Sprachregion</p>' + bars(st.region, serRef) + '</div></div>',
         notes([T.st_vgl_note, T.st_region_regel])),
       cell('c5', T.st_quoten_titel, T.st_yuh, quota, notes([T.st_quoten_note, T.planwert])),
-      cell('c7', T.st_wege_titel, T.st_wege, bars(st.wege.map(function (w) { return { label: w.label, sub: w.mails ? w.mails.k.toLocaleString('de-CH') + ' Mails' : '', werte: w.werte }; }), [{ label: 'Antworten', c: C.ink }], { mode: 'kn', cls: 'slim' }),
-        notes([T.st_wege_note, T.st_ruecklauf]))
+      cell('c7', T.st_wege_titel, T.st_wege, bars(st.wege.map(function (w) { return { label: w.label, sub: w.mails ? w.gruppe + ' · ' + w.mails.k.toLocaleString('de-CH') + ' Mails' : w.gruppe, werte: w.werte }; }), [{ label: 'Antworten', c: C.ink }], { mode: 'kn', cls: 'slim' }),
+        notes([T.st_wege_note, T.st_ruecklauf])),
+      cell('c12', T.st_ber_titel, T.st_ber_abgaenge, table(['Schritt', 'ausgeschlossen', 'verbleibend'], [['Gespeicherte Antwortzeilen', '', String(k.gespeichert.k)]].concat(st.bereinigung.map(function (r) { return [r.label, String(r.ausgeschlossen.k), String(r.verbleibend.k)]; })), 'ber'),
+        notes([T.st_ber_note, T.st_ber_regel, T.st_ber_durchklicken, T.st_ber_dauer]))
     ]);
 
     /* F1 */
@@ -219,6 +223,7 @@
       cell('c6', T.f2_beides_titel, T.f2_beides_say, '<p class="tiles-h">' + esc(T.f2_beides_tiles) + '</p>' + tiles(f2.beides, 'four') + '<p class="tiles-h">' + esc(T.f2_beides_pref) + '</p>' + bars(f2.pref_t15b, one, { mode: 'kn', cls: 'slim' }), notes(T.f2_beides_note)),
       cell('c6', T.f2_anl_titel, T.f2_anl_say, legend(serStd) + dumbbell(f2.anliegen, serStd, ['standard', 'bearbeitung']), notes(T.f2_anl_note)),
       cell('c6', T.f2_t16p_titel, T.f2_t16p_say, bars(f2.t16p, one, { cls: 'slim' }), ''),
+      cell('c6 soft', T.f2_verhalten_titel, T.f2_verhalten_say, '', ''),
       cell('c6 soft', T.f2_konto_titel, T.f2_konto_say, '', '')
     ]);
 
@@ -228,7 +233,7 @@
         '<dl><dt>Ablauf</dt><dd>' + esc(z.ablauf) + '</dd><dt>Eindruck</dt><dd>' + esc(cap(z.eindruck)) + '</dd><dt>Grenze</dt><dd>' + esc(cap(z.grenze)) + '</dd></dl></article>';
     });
     html += section('f3', 'F3', 'Erfahrungen bei den Service-Momentaufnahmen', T.f3_lead, f3cells.concat([
-      cell('c12 soft', T.f3_titel, T.f3_kontakte, '', notes([T.f3_einheit + '.', T.f3_note]))
+      cell('c12 soft', T.f3_titel, T.f3_ablauf, '<p class="pre">' + txt(T.f3_kontakte) + '</p>', notes([T.f3_einheit + '.', T.f3_grenze, T.f3_note]))
     ]));
 
     /* F4 */
@@ -249,19 +254,18 @@
     /* Vernetzte Erkenntnisse */
     var N = V.netz;
     var loops = '<div class="loops" role="group" aria-label="Kreislauf hervorheben"><button type="button" class="loop-b" aria-pressed="true" data-loop="">Alle Beziehungen</button>' +
-      N.kreise.map(function (c) { return '<button type="button" class="loop-b ' + (c.id[0] === 'R' ? 'rv' : 'bv') + '" aria-pressed="false" data-loop="' + c.id + '"><b>' + c.id + '</b> ' + esc(c.name) + '</button>'; }).join('') + '</div>';
-    var netzLegend = '<ul class="legend netz-legend"><li><i class="ln eigen"></i>durchgezogen</li><li><i class="ln gestrichelt"></i>gestrichelt</li><li><i class="ln annahme"></i>gepunktet</li><li><b class="sg-l">+</b> gleichläufig</li><li><b class="sg-l neg">≠</b> gegenläufig</li><li><span class="sw hebel-sw"></span>aktiv</li></ul>';
-    var rollen = '<div class="rollen"><h4>' + esc(T.vn_matrix_titel) + '</h4><ul>' + T.vn_matrix_saetze.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
-    var kanten = '<details class="more-d"><summary>' + esc(T.vn_kanten_titel) + '</summary>' + table(['Kante', 'Zeichen', 'Beleg', 'Art'], N.kanten.map(function (e) { return [e.von + ' → ' + e.nach, e.zeichen, { h: txt(e.beleg), cls: 'wrap' }, { h: esc(e.art), cls: 'wrap' }]; }), 'kanten') + '</details>';
-    var kreise = '<details class="more-d"><summary>' + esc(T.vn_kreise_titel) + '</summary>' + table(['Kreislauf', 'Pfad', 'Zahl ≠', 'Art'], N.kreise.map(function (c) { return [{ h: c.id + ' ' + esc(c.name) + (c.zusatz ? ' <span class="m">(' + esc(c.zusatz) + ')</span>' : '') }, { h: c.pfad.concat([c.pfad[0]]).join(' → '), cls: 'wrap' }, String(c.gegen), { h: esc(c.art), cls: 'wrap' }]; }), 'kanten') + '<p class="note">' + esc(T.vn_kreise_note) + '</p></details>';
+      N.kreise.map(function (c) { return '<button type="button" class="loop-b ' + (verst(c) ? 'rv' : 'bv') + '" aria-pressed="false" data-loop="' + c.id + '">' + (c.nr_bericht ? '<b>' + c.nr_bericht + '</b> ' : '') + esc(c.name) + '</button>'; }).join('') + '</div>';
+    var netzLegend = '<ul class="legend netz-legend"><li><i class="ln eigen"></i>durchgezogen</li><li><i class="ln gestrichelt"></i>gestrichelt</li><li><i class="ln annahme"></i>gepunktet</li><li><b class="sg-l">+</b> gleichläufig</li><li><b class="sg-l neg">≠</b> gegenläufig</li><li><span class="sw hebel-sw"></span>bewegt viele andere</li></ul>';
+    var rollen = '<div class="rollen">' + (T.vn_matrix_titel ? '<h4>' + esc(T.vn_matrix_titel) + '</h4>' : '') + '<ul>' + T.vn_matrix_saetze.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    var kreise = '<details class="more-d"><summary>' + esc(T.vn_kreise_titel) + '</summary><p class="pre">' + esc(T.vn_kreise_text) + '</p>' + table(['Kreislauf', 'Kette', 'Art'], N.kreise.map(function (c) { return [{ h: esc(c.name) + (c.zusatz ? ' <span class="m">(' + esc(c.zusatz) + ')</span>' : '') }, { h: esc(c.kette), cls: 'wrap' }, { h: esc(c.art), cls: 'wrap' }]; }), 'kanten') + '<p class="note">' + esc(T.vn_kreise_note) + '</p></details>';
     var keCards = KE.map(function (e) {
-      return '<article class="cell c6 ke" id="' + e.id.toLowerCase() + '"><div class="ke-head"><span class="ke-id">' + e.id + '</span><h3>' + esc(e.kurz) + '</h3></div><p class="ke-satz">' + txt(e.satz) + '</p>' +
+      return '<article class="cell c6 ke" id="' + e.id.toLowerCase() + '"><div class="ke-head"><h3>' + esc(e.kurz) + '</h3></div><p class="ke-satz">' + txt(e.satz) + '</p>' +
         '<dl class="kette">' + e.kette.map(function (x) { return '<div><dt>' + esc(x.methode) + '</dt><dd>' + chip(x.urteil) + (x.text ? ' <span>' + txt(x.text) + '</span>' : '') + '</dd></div>'; }).join('') +
         '</dl><p class="lesart"><span>' + esc(V.e40_kopf[5]) + '</span>' + esc(e.lesart) + '</p></article>';
     });
     var mx = '<div class="mx" role="table"><div class="mx-row mx-head" role="row">' + V.tri_kopf.map(function (h) { return '<span role="columnheader">' + esc(h) + '</span>'; }).join('') + '</div>' +
       KE.map(function (e) {
-        return '<div class="mx-row" role="row"><span class="mx-ke" role="rowheader"><b>' + e.id + '</b> ' + esc(e.kurz) + '</span>' + e.matrix.map(function (m) { return '<span role="cell"><em class="mx-m">' + esc(m.methode) + '</em>' + chip(m.urteil) + '</span>'; }).join('') +
+        return '<div class="mx-row" role="row"><span class="mx-ke" role="rowheader">' + esc(e.kurz) + '</span>' + e.matrix.map(function (m) { return '<span role="cell"><em class="mx-m">' + esc(m.methode) + '</em>' + chip(m.urteil) + '</span>'; }).join('') +
           '<span class="mx-l" role="cell">' + esc(e.matrix_lesart) + '</span></div>';
       }).join('') + '</div>';
     var gb = '<div class="gegen">' + V.gegenbefunde.map(function (g) {
@@ -269,19 +273,52 @@
     }).join('') + '</div>';
     html += section('vernetzt', '', 'Vernetzte Erkenntnisse', T.vn_lead, [
       cell('c12 netz-cell', T.vn_netz_titel, '', loops + '<p class="loop-info" id="loop-info" aria-live="polite"></p><p class="swipe">Grafik seitlich verschieben</p><div class="netz-wrap">' + netzSvg(N) + '</div>' + netzLegend +
-        '<p class="pre">' + esc(T.vn_legende) + '</p><p class="say">' + esc(T.vn_hebel) + '.</p>' + rollen + kanten + kreise, notes(T.vn_netz_note))
+        '<p class="say">' + esc(T.vn_hebel) + '.</p>' + rollen + kreise, notes(T.vn_netz_note))
     ].concat(keCards).concat([
       cell('c12', T.vn_tri_titel, '', mx + gb, notes(T.vn_tri_note))
     ]));
 
     /* Robustheit */
     var R = D.robust;
-    var ng = table(T.rb_ng_kopf, R.nachgewichtung.map(function (r) { return [r.label, { h: '<span class="nw">' + kn(r.roh) + '</span> <span class="m">(' + r.roh.p + ' %)</span>' }, r.wohnkanton.p + ' %', r.sprache.p + ' %']; }), 'ng');
+    var ng = table(T.rb_ng_kopf, R.nachgewichtung.map(function (r) { return [r.label, { h: '<span class="nw">' + kn(r.roh) + '</span> <span class="m">(' + r.roh.p + ' %)</span>' }, r.wohnkanton.p + ' %'].concat(T.rb_ng_kopf.length > 3 ? [r.sprache.p + ' %'] : []); }), 'ng');
+    var kpErkl = '<details class="more-d"><summary>Kappa und PABAK erklärt</summary>' + R.kappa_erklaert.map(function (x) { return '<p class="pre"><b>' + esc(x.titel) + '.</b> ' + txt(x.text) + '</p>'; }).join('') + '</details>';
     var kp = table(T.rb_kappa_kopf, R.kappa.map(function (r) { var low = parseFloat(r.pabak.d.replace(',', '.')) < 0.6; return [r.label, r.gleich.p + ' %', r.kappa.d, { h: r.pabak.d, cls: low ? 'low' : '' }, String(r.n.k)]; }), 'kp');
     html += section('robust', '', 'Robustheit', T.rb_lead, [
-      cell('c12', T.rb_ng_titel, T.rb_ng_gewichte, ng, notes(T.rb_ng_note)),
-      cell('c12 soft', T.rb_kappa_titel, T.rb_kappa_say, kp, notes(T.rb_kappa_note))
+      cell('c12', T.rb_ng_titel, T.rb_ng_text, ng, notes(T.rb_ng_note)),
+      cell('c12 soft', T.rb_kappa_titel, T.rb_kappa_say, kp + kpErkl, notes(T.rb_kappa_note))
     ]);
+
+    /* SWOT (Kapitel 2.7): Einträge mit Belegstärke und Gewichtung, Matrix mit vier Feldern */
+    var SW = D.swot, FELD = { S: 'Stärken', W: 'Schwächen', O: 'Chancen', T: 'Gefahren' }, swRows = [];
+    'SWOT'.split('').forEach(function (b) {
+      swRows.push([{ h: '<b>' + FELD[b] + '</b>' }, '', '', '']);
+      SW.eintraege.filter(function (x) { return x.code[0] === b; }).forEach(function (x) { swRows.push([{ h: '<b>' + esc(x.code) + '</b> ' + esc(x.name) }, { h: txt(x.grund), cls: 'wrap' }, String(x.belegstaerke), String(x.gewicht)]); });
+    });
+    html += section('swot', '', 'SWOT', T.swot_fazit, [
+      cell('c12', T.swot_titel, '', table(SW.kopf, swRows, 'nw'), esc(T.swot_note))
+    ].concat(SW.felder.map(function (f) { return cell('c6 soft', f.kurz + ' · ' + f.titel, f.text, '', ''); })));
+
+    /* Stossrichtungen, Ideen und Empfehlung (Kapitel 3, Anhang A6) */
+    var EM = D.empfehlung;
+    var srCards = EM.stossrichtungen.map(function (r) {
+      return '<article class="cell c4 obs"><h3>' + r.nr + ' ' + esc(r.name) + '</h3><dl><dt>Befund</dt><dd>' + txt(r.befund) + '</dd><dt>Hebel im Netz</dt><dd>' + esc(r.hebel) + '</dd><dt>Ideen</dt><dd>' +
+        r.ideen.map(function (i) { return i.nr + ' ' + esc(i.titel); }).join('<br>') + '</dd><dt>Risiko</dt><dd>' + txt(r.risiko) + '</dd><dt>Nutzwert</dt><dd>' + esc(r.mittel.d) + ' im Durchschnitt</dd></dl></article>';
+    });
+    var nwRows = [];
+    EM.stossrichtungen.forEach(function (r) {
+      nwRows.push([{ h: '<b>' + r.nr + '</b>' }, { h: '<b>' + esc(r.name) + '</b>', cls: 'wrap' }].concat(EM.ideen_kopf.slice(2).map(function () { return ''; })));
+      EM.ideen.filter(function (i) { return i.stossrichtung === r.nr; }).forEach(function (i) {
+        nwRows.push([String(i.nr), { h: '<b>' + esc(i.titel) + '.</b> ' + esc(i.text), cls: 'wrap' }, i.feld].concat(i.werte.map(function (w) { return String(w.k); })).concat([{ h: '<b>' + esc(i.nutzwert.d) + '</b>' }, i.gleich.d, i.kapazitaet40.d]));
+      });
+    });
+    var krit = '<details class="more-d"><summary>' + esc(T.sr_kriterien_titel) + '</summary>' + table(EM.kriterien_kopf, EM.kriterien.map(function (x) { return [x.kriterium, x.gewicht, { h: esc(x.hoch), cls: 'wrap' }, { h: esc(x.tief), cls: 'wrap' }]; }), 'kanten') + '<p class="note">' + esc(T.sr_kriterien_note) + '</p></details>';
+    html += section('empfehlung', '', 'Stossrichtungen und Empfehlung', T.sr_lead, [
+      cell('c12 soft', T.sr_titel, T.sr_untertitel, '', notes(T.sr_note))
+    ].concat(srCards).concat([
+      cell('c12', T.sr_nw_titel, T.sr_bewertung, table(EM.ideen_kopf, nwRows, 'nw') + krit, notes(T.sr_nw_note)),
+      cell('c12 soft', 'Empfehlung zur Vertiefung', T.sr_empfehlung, '<p class="pre">' + txt(T.sr_weitere) + '</p>', '')
+    ]));
+
 
     root.innerHTML = html;
     root.setAttribute('aria-busy', 'false');
@@ -318,7 +355,7 @@
           var n = svg.querySelector('.node[data-k="' + kid + '"]'); if (n) n.classList.add('on');
         });
         var m = svg.querySelector('.mark[data-m="' + c.id + '"]'); if (m) m.classList.add('on');
-        info.textContent = c.id + ' ' + c.name + ': ' + p.concat([p[0]]).join(' → ') + ' · ' + c.gegen + ' ≠ · ' + c.art + (c.zusatz ? ' · ' + c.zusatz : '');
+        info.textContent = c.name + (c.zusatz ? ' (' + c.zusatz + ')' : '') + ': ' + c.kette + ' · ' + c.art;
       });
     });
     var m = /^#kreis-([RB]\d)$/.exec(location.hash);
