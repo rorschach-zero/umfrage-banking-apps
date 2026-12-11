@@ -484,7 +484,7 @@
     let y = geo.cy - total / 2 + 20;
     const ys = hs.map(h => { const v = y; y += h + gap; return v; });
     if (!root.childElementCount) {
-      el('text', { class: 'lbl big lesart', x: x0 - 10, y: ys[0] - 14 }, root).textContent = { KE1: 'Der Vorteil, den kaum jemand mit Yuh verbindet', KE2: 'Fallbearbeitung und Kritik', KE3: 'Lösung, Tempo und Zufriedenheit', KE4: 'Selbsthilfe und Mensch', KE5: 'Kritik an erlebten Kontakten', KE6: 'Servicezeiten' }[ke.id] || ke.kurz;
+      el('text', { class: 'lbl big lesart', x: x0 - 10, y: ys[0] - 14 }, root).textContent = { KE1: 'Ein Vorteil, den nur wenige mit Yuh verbinden', KE2: 'Fallbearbeitung und Kritik', KE3: 'Lösung, Tempo und Zufriedenheit', KE4: 'Selbsthilfe und Mensch', KE5: 'Kritik an erlebten Kontakten', KE6: 'Servicezeiten' }[ke.id] || ke.kurz;
       rows.forEach((m, i) => {
         const st = STATE(ke.matrix[i]);
         const g = el('g', { class: 'erow', 'data-state': st, transform: `translate(${x0},${ys[i]})` }, root);
@@ -974,7 +974,8 @@
     if (P.zitat) p += `<h5>Im Bericht steht</h5><blockquote>${esc(P.zitat)}</blockquote>`;
     if (d.tab_b) p += '<p class="frage-meta">Das sind eigene Beobachtungen vom 17. bis 20. November 2026, keine gerechneten Werte.</p>';
     else if (d.ideen) p += '<p class="frage-meta">Die Punkte haben wir selbst vergeben. Gerechnet ist nur die Summe aus Punkten mal Gewicht.</p>';
-    else if (d.werte.some(w => w.k != null) || d.kappa) p += '<p class="frage-meta">Diese Zahlen rechnet unser Auswertungsskript aus den bereinigten Daten.</p>';
+    else if (d.kappa) p += '<p class="frage-meta">Diese Zahlen hat eine KI mit Python-Skripten aus unserer Codierung gerechnet (Hilfsmittelverzeichnis im Bericht).</p>';
+    else if (d.werte.some(w => w.k != null)) p += '<p class="frage-meta">Diese Zahlen rechnet unser Auswertungsskript aus den bereinigten Daten.</p>';
     if (p) s += `<details class="pruef"><summary>Mehr Einzelheiten</summary>${p}</details>`;
     return `<div class="hk">${s}</div>`;
   }
@@ -1011,10 +1012,10 @@
     const tief = K.alle.filter(x => x.pabak < 0.6).map(x => ({ App: 'der App', Kontakt: 'dem Kontakt', Richtung: 'der Richtung' }[x.name] || x.name));
     const ja = (S, wer) => S.anteil_a && (wer === 'a' ? S.anteil_a.True : S.anteil_b.True);
     let h = '<div class="kl-einstieg">';
-    h += `<h4>Warum wir doppelt codieren</h4><p>Menschen lesen denselben Text verschieden. Deshalb haben zwei von uns ${W.n} Bewertungen unabhängig voneinander eingeteilt, ohne die Codes der anderen Person zu sehen. So prüfen wir, ob das Codebuch klar genug ist.</p>`;
+    h += `<h4>Warum wir doppelt codieren</h4><p>Menschen lesen denselben Text verschieden. Deshalb haben zwei von uns ${W.n} Bewertungen unabhängig voneinander eingeteilt, ohne die Einteilung der anderen Person zu sehen.</p>`;
     h += `<h4>Der einfachste Gedanke</h4><p>Bei der Wartezeit waren wir uns bei ${W.gleich} von ${W.n} Bewertungen einig, also bei ${pc(W.po)} Prozent. Das klingt sehr gut.</p>`;
     h += `<h4>Der Haken</h4><p class="kl-bsp"><span class="kl-tag">Gedankenbeispiel, keine Daten aus unserer Erhebung</span>Stellen wir uns 100 Fotos vor, und nur auf 5 ist ein Hund. Eine Person schaut genau hin, die andere sagt ohne hinzuschauen immer «kein Hund». Trotzdem sind sich beide bei 95 von 100 Fotos einig. Bei seltenen Themen ist Einigkeit also billig, und die Wartezeit ist ein seltenes Thema.</p>`;
-    h += `<h4>Kappa</h4><p>Cohens Kappa fragt deshalb, wie viel besser wir waren als blosses Raten. Der Wert 1 heisst perfekt einig, der Wert 0 heisst nicht besser als Raten. Weil Kritik an der Wartezeit selten ist, ergäbe bei uns schon der Zufall ${pc(W.pe)} Prozent Einigkeit. Kappa ist deshalb nur ${r2(W.kappa)}.</p>`;
+    h += `<h4>Kappa</h4><p>Cohens Kappa fragt deshalb, wie viel besser wir waren als blosses Raten. Der Wert 1 heisst perfekt einig, der Wert 0 heisst nicht besser als Raten. Weil das Thema Wartezeit selten vorkommt, ergäbe bei uns schon der Zufall ${pc(W.pe)} Prozent Einigkeit. Kappa ist deshalb nur ${r2(W.kappa)}.</p>`;
     h += `<h4>PABAK</h4><p>PABAK rechnet so, als kämen «ja» und «nein» gleich oft vor. Dann hängt der Wert nur noch davon ab, wie oft wir gleich entschieden haben, und seltene Themen werden nicht bestraft. Bei der Wartezeit ergeben ${W.gleich} gleiche Entscheide von ${W.n} einen PABAK von ${r2(W.pabak)}.</p>`;
     h += `<h4>Beide zusammen lesen</h4><p>Ist Kappa tief und PABAK hoch, ist das Thema selten, aber wir waren uns einig. So ist es bei der Wartezeit. Sind beide tief, waren wir uns wirklich uneinig. So ist es bei der App, mit Kappa ${r2(A.kappa)} und PABAK ${r2(A.pabak)}.</p>`;
     h += `<h4>Was daraus folgt</h4><p>${tief.length ? `Ausser bei ${tief.join(' und ')} liegt PABAK überall über dem Richtwert von 0,6 nach Landis und Koch (1977). Die Ergebnisse ${tief.join(' und ').replace(/^der App$/, 'zur App').replace(/^(?!zur )/, 'zu ').replace('zu zur', 'zur')} lesen wir deshalb besonders vorsichtig.` : 'PABAK liegt überall über 0,6.'} Die abweichenden Fälle haben wir gemeinsam besprochen und uns geeinigt.</p>`;
@@ -1047,7 +1048,7 @@
           <li>Bei drei Möglichkeiten rechnet PABAK (3 × Po − 1) ÷ 2 = (3 × ${r3(S.po)} − 1) ÷ 2 = ${r2(S.pabak)}.</li></ol>`;
       }
     });
-    h += '<h4>Alle Themen</h4><table><thead><tr><th>Merkmal</th><th class="num">Bewertungen</th><th class="num">gleich entschieden</th><th class="num">Kappa</th><th class="num">PABAK</th></tr></thead><tbody>' +
+    h += '<h4>Alle Themen</h4><table><thead><tr><th>Thema</th><th class="num">Bewertungen</th><th class="num">gleich entschieden</th><th class="num">Kappa</th><th class="num">PABAK</th></tr></thead><tbody>' +
       K.alle.map(x => `<tr><td>${esc(x.name)}</td><td class="num">${x.n}</td><td class="num">${pc(x.po)} %</td><td class="num">${r2(x.kappa)}</td><td class="num">${r2(x.pabak)}</td></tr>`).join('') + '</tbody></table></div></details>';
     $('.kappa-lehr').innerHTML = h;
     const rg = $('.kl-range'), upd = () => {
@@ -1095,9 +1096,8 @@
     const m = D.methode;
     $('.methode').innerHTML = `
       <p>Jede Zahl auf dieser Seite rechnet unser eigenes Auswertungsskript aus den bereinigten Antworten und aus unserer Codierung der Bewertungen. Mit denselben Daten kommen immer dieselben Zahlen heraus. Prozente runden wir kaufmännisch und nennen sie erst ab 20 Fällen.</p>
-      <p>Zusätzlich haben wir vier Verfahren gerechnet, drei Tests und eine Nachgewichtung. Festgelegt haben wir sie, bevor wir die Ergebnisse kannten. Nach der Holm-Korrektur liegt keiner der drei Tests unter 0,05.</p>
       <p>Alle Zahlen des Berichts stehen in einem Zahlenregister, das jede gedruckte Zahl mit ihrer Berechnung verbindet. Ein Test vergleicht jede Zahl auf dieser Seite mit diesem Register.</p>
-      <p>Die Skripte haben wir mit KI-Unterstützung geschrieben, so wie es das Hilfsmittelverzeichnis des Berichts (Kapitel 6) ausweist.</p>` +
+      <p>Die Skripte haben wir mit KI-Unterstützung geschrieben, so wie es das Hilfsmittelverzeichnis des Berichts (Kapitel 6.1) ausweist.</p>` +
       (D.gemeinsam || []).map(x => `<details class="hl"><summary>${esc(x.titel)}</summary><div class="hl-body hk"><p>${esc(x.text)}</p></div></details>`).join('') +
       D.methoden.map(x => `<details class="hl"><summary>${esc(x.titel)}</summary><div class="hl-body hk">${x.absaetze.map(a => `<p>${esc(a)}</p>`).join('')}</div></details>`).join('');
     const titelOf = id => { const st = D.steps.find(x => x.id === id); return st ? st.titel : id; };
@@ -1112,12 +1112,12 @@
       kat.appendChild(sec);
     });
     const BR = D.bereinigung, vv = k => `${V[k].k} von ${V[k].n}`;
-    $('.bereinigung').innerHTML = `<p>${esc(BR.text.slice(0, 2).join(' '))}</p>
+    $('.bereinigung').innerHTML = `<p>${esc(BR.text.slice(0, 3).join(' '))}</p>
       <table class="br-tab"><thead><tr><th>Schritt</th><th class="num">weg</th><th class="num">bleiben</th></tr></thead><tbody>
       <tr><td>gespeicherte Antworten</td><td class="num"></td><td class="num">${BR.start}</td></tr>` +
       BR.schritte.map(x => `<tr><td>${esc(x.schritt)}</td><td class="num">${x.weg}</td><td class="num">${x.bleiben}</td></tr>`).join('') + `</tbody></table>
       <h4 id="basis">Warum die Basis wechselt</h4>
-      <p>Ausgewertet haben wir ${V.n.k} Antworten. ${esc(BR.text.slice(2).join(' '))}</p>
+      <p>Ausgewertet haben wir ${V.n.k} Antworten. ${esc(BR.text.slice(3).join(' '))}</p>
       <ul class="br-bsp"><li>Das Telefon finden ${vv('tel_wichtig')} wichtig. Drei der ${V.n.k} wählten «kann ich nicht sagen» und zählen hier nicht mit.</li>
       <li>Den Stand des Anliegens finden ${vv('stand')} wichtig.</li>
       <li>Telefon und Selbsthilfe haben ${V.beides.n} gültig beurteilt, davon finden ${V.beides.k} beides wichtig.</li>
