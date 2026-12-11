@@ -66,6 +66,33 @@
     <div class="bereinigung"></div>
     <h3 class="doku-h3" id="kappa">Kappa und PABAK Schritt für Schritt</h3>
     <div class="kappa-lehr"></div>
+    <h3 class="doku-h3" id="verfahren">Drei statistische Verfahren, einfach erklärt</h3>
+    <div class="verfahren">
+      <p>Diese Verfahren hatten wir im Unterricht nicht. Gerechnet hat sie eine KI mit Python-Skripten, wir haben die Ergebnisse gelesen und gedeutet. So steht es auch im Hilfsmittelverzeichnis des Berichts. Hier erklären wir, was die Verfahren tun und was bei uns herauskam.</p>
+
+      <h4>Chi-Quadrat-Test: Denken zwei Gruppen verschieden?</h4>
+      <p>Wir wollten wissen, ob Neobank-Nutzende den Standort Schweiz anders sehen als die übrigen Befragten.</p>
+      <table class="br-tab wo"><thead><tr><th>Gruppe</th><th>sehen einen Vorteil</th><th>sehen keinen Vorteil</th><th>Anteil mit Vorteil</th></tr></thead><tbody>
+        <tr><td>Neobank-Nutzende</td><td>51</td><td>31</td><td>51 von 82, also 62 Prozent</td></tr>
+        <tr><td>übrige Befragte</td><td>69</td><td>28</td><td>69 von 97, also 71 Prozent</td></tr>
+      </tbody></table>
+      <p>Der Test fragt, wie die Tabelle aussähe, wenn beide Gruppen gleich dächten. Dann würden rund 55 der 82 Neobank-Nutzenden und rund 65 der 97 übrigen einen Vorteil sehen. Unsere Zahlen weichen davon nur um je 4 Personen ab. Aus diesen Abweichungen entsteht die Kennzahl Chi-Quadrat, hier 1,61.</p>
+      <p>Dazu gehört der p-Wert. Er liegt bei 0,20. Das heisst, ein so grosser Unterschied entsteht in 20 von 100 Stichproben auch dann, wenn es in Wirklichkeit keinen gibt. Als Grenze gilt üblicherweise 0,05. Unser Unterschied kann also Zufall sein.</p>
+      <p>Wie stark ein Zusammenhang ist, zeigt Cramérs V. Der Wert 0 heisst kein Zusammenhang, der Wert 1 ein vollständiger. Bei uns sind es 0,09, also fast nichts.</p>
+      <p class="kl-bsp">Dasselbe haben wir beim Telefon geprüft. Ein zusätzliches Telefon sehen 64 von 80 Neobank-Nutzenden als Vorteil und 78 von 100 übrigen Befragten. Der p-Wert liegt bei 0,74 und Cramérs V bei 0,02. Auch hier ist kein Unterschied belegt.</p>
+
+      <h4>Rangkorrelation nach Spearman: Steigen zwei Antworten zusammen?</h4>
+      <p>Wir wollten wissen, ob Personen, die das Telefon wichtig finden, auch die Selbsthilfe in der App wichtig finden. 184 Personen haben beides auf einer Skala von 1 bis 5 beurteilt.</p>
+      <p>Das Verfahren bringt die Antworten in eine Rangfolge und prüft, ob hohe Werte bei der einen Frage mit hohen Werten bei der anderen zusammenfallen. Das Ergebnis liegt zwischen minus 1 und plus 1. Bei 0 gibt es keinen Zusammenhang, bei plus 1 steigen beide immer gemeinsam.</p>
+      <p>Bei uns sind es 0,12. Das ist fast kein Zusammenhang. Wer das Telefon wichtig findet, findet die Selbsthilfe also weder öfter noch seltener wichtig.</p>
+      <p>Für den p-Wert wurden die Antworten 9’999 Mal zufällig neu gemischt. In 929 dieser Durchgänge war der Zusammenhang mindestens so stark wie bei uns. Das ergibt einen p-Wert von 0,09 und liegt über der Grenze von 0,05.</p>
+
+      <h4>Gewichtung: Was wäre, wenn unsere Stichprobe anders zusammengesetzt wäre?</h4>
+      <p>In unserer Stichprobe sind Jüngere übervertreten. 49 Prozent sind 16 bis 29 Jahre alt, in der Bevölkerung von 16 bis 65 Jahren sind es 24 Prozent.</p>
+      <p>Bei der Gewichtung zählt jede Antwort etwas mehr oder etwas weniger, je nachdem, ob ihre Gruppe bei uns zu selten oder zu oft vorkommt. Gewichtet haben wir nach Alter und Sprachregion, mit Zahlen des Bundesamts für Statistik.</p>
+      <p>Danach haben wir verglichen, ob sich die acht wichtigsten Ergebnisse ändern. Die grösste Änderung gab es bei der Frage, ob Neobank-Nutzende Yuh kennen. Ungewichtet sind es 66 Prozent, gewichtet 71 Prozent. Das sind 5,2 Prozentpunkte. Alle anderen Ergebnisse änderten sich weniger. Repräsentativ wird die Umfrage dadurch nicht.</p>
+      <p class="kl-bsp">Im Bericht stehen diese Verfahren in Kapitel 2.6 und im Anhang A2. Die einzelnen Zwischenwerte zeigen wir nur hier im Handbook.</p>
+    </div>
     <h3 class="doku-h3" id="glossar">Begriffe</h3>
     <dl class="glossar"></dl>
     <p class="stand"></p>

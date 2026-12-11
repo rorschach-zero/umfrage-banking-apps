@@ -537,3 +537,5 @@ body.hk-open .step .card { opacity: 0 !important; transition: opacity 200ms ease
 .drawer details.inl{margin:6px 0 0}
 .drawer details.inl .hl-body{overflow-x:auto}
 .drawer details.inl table{font-size:13px}
+
+.verfahren{max-width:760px}.verfahren h4{font-family:var(--serif);font-size:21px;margin:30px 0 6px}.verfahren p{font-size:17px;line-height:1.55}.verfahren .br-tab{margin:10px 0 14px}.verfahren .br-tab td,.verfahren .br-tab th{padding:7px 10px;font-size:15px}
