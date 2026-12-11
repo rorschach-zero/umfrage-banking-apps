@@ -954,8 +954,8 @@
     if (P.nicht) s += `<h4>${P.zahl ? 'Was die Zahl nicht sagt' : 'Was das nicht sagt'}</h4><p>${esc(P.nicht)}</p>`;
     const kats = D.katalog.filter(k => k.story.includes(step.id));
     const orte = d.stelle.map(x => `<span class="ort">${esc(x)}</span>`).concat(kats.map(k => `<a class="ort" href="#${k.id}">${esc(k.band)}, ${esc(k.nr)}</a>`));
-    if (step.id === 's-alle') s += `<h4>Zum Nachlesen</h4><p class="orte"><a class="ort" href="#bereinigung">Von ${D.bereinigung.start} zu ${V.n.k} Antworten</a> · <a class="ort" href="#basis">Warum die Basis wechselt</a></p>`;
-    if (d.kappa) s += '<h4>Zum Nachlesen</h4><p class="orte"><a class="ort" href="#kappa">Kappa und PABAK Schritt für Schritt</a></p>';
+    if (step.id === 's-alle') s += `<h4>Zum Nachlesen</h4><details class="hl inl" data-von=".bereinigung"><summary>Von ${D.bereinigung.start} zu ${V.n.k} Antworten</summary><div class="hl-body hk"></div></details>`;
+    if (d.kappa) s += '<h4>Zum Nachlesen</h4><details class="hl inl" data-von=".kappa-lehr"><summary>Kappa und PABAK Schritt für Schritt</summary><div class="hl-body hk"></div></details>';
     if (orte.length) s += `<h4>Im Bericht</h4><p class="orte">${orte.join('<span class="sep"> · </span>')}</p>`;
     // for reviewers, collapsed: answer options, all values, special tables, one quote
     let p = '';
@@ -971,7 +971,7 @@
     if (d.tests) p += '<h5>Die drei Tests</h5><table><thead><tr><th>Test</th><th class="num">Fälle</th><th class="num">Effekt</th><th class="num">p</th><th class="num">p nach Holm</th></tr></thead><tbody>' + D.tests.map(t => `<tr><td>${esc(t.label)}</td><td class="num">${t.n.k}</td><td class="num">${esc(t.effekt_name)} ${t.effekt.d}</td><td class="num">${t.p_raw.d}</td><td class="num">${t.p_holm.d}</td></tr>`).join('') + '</tbody></table>';
     if (P.regeln && P.regeln.length) p += '<h5>Weitere Regeln für dieses Bild</h5>' + P.regeln.map(x => `<p>${esc(x)}</p>`).join('');
     if (P.zitat) p += `<h5>Im Bericht steht</h5><blockquote>${esc(P.zitat)}</blockquote>`;
-    p += '<p class="frage-meta">Alle Zahlen rechnet unser Auswertungsskript aus den bereinigten Daten. Wie wir dabei vorgehen und welche Regeln für alle Bilder gelten, steht bei den <a href="#methode">Methoden</a>.</p>';
+    p += '<p class="frage-meta">Alle Zahlen rechnet unser Auswertungsskript aus den bereinigten Daten.</p>';
     s += `<details class="pruef"><summary>Für Prüfende</summary>${p}</details>`;
     return `<div class="hk">${s}</div>`;
   }
@@ -1124,8 +1124,15 @@
     $('.glossar').innerHTML = D.glossar.map(g => `<dt>${esc(g.begriff)}</dt><dd>${esc(g.text)}${g.beispiel ? `<span class="bsp">Beispiel aus unseren Daten. ${esc(g.beispiel)}</span>` : ''}${/Kappa/.test(g.begriff) ? ' <a href="#kappa">Schritt für Schritt erklärt</a>' : ''}${/^Basis/.test(g.begriff) ? ' <a href="#basis">Warum die Basis wechselt</a>' : ''}</dd>`).join('');
     $('.faq-liste').innerHTML = D.faq.map((f, i) => `<details class="faq-item"${i === 0 ? ' open' : ''}><summary>${esc(f.frage)}</summary><div class="faq-a"><p class="faq-kurz">${esc(f.kurz)}</p>${f.antwort.length ? '<p class="faq-q">So steht es im Bericht</p>' : ''}${f.antwort.map(a => `<blockquote>${esc(a)}</blockquote>`).join('')}<p class="faq-q">Zu sehen in</p><div class="chips">${f.belege.map(id => `<a class="chip link" href="#${id}">${esc(titelOf(id))}</a>`).join('')}</div></div></details>`).join('');
     $('.quellen').innerHTML = D.quellen.map(q => `<li>${q}</li>`).join('');
-    $('.stand').textContent = `Datenstand ${D.stand}. Alle Zahlen stammen aus unserer eigenen Erhebung mit Online-Befragung, Service-Momentaufnahmen und Bewertungsanalyse. Ausgewertet haben wir sie im Bericht PA6a und im Materialband.`;
+    $('.stand').textContent = `Datenstand ${D.stand}. Alle Zahlen stammen aus unserer eigenen Erhebung mit Online-Befragung, Service-Momentaufnahmen und Bewertungsanalyse.`;
 
+    // Nachlesen direkt in der Seitenleiste statt Sprung ans Seitenende
+    document.addEventListener('toggle', e => {
+      const t = e.target;
+      if (!(t instanceof HTMLDetailsElement) || !t.classList.contains('inl') || !t.open) return;
+      const body = t.querySelector('.hl-body'), src = document.querySelector(t.dataset.von);
+      if (body && src && !body.innerHTML) body.innerHTML = src.innerHTML.replace(/ id="[^"]*"/g, '');
+    }, true);
     const drawer = $('#drawer'), scrim = $('.scrim');
     let lastFocus = null;
     const open = i => {
@@ -1182,7 +1189,7 @@
 
   function heroField() {
     const svg = $('.hero-feld'); if (!svg) return;
-    const n = num('n'), neo = num('neo'), cols = 16, pitch = 24, rows = Math.ceil(n / cols);
+    const n = num('n'), neo = num('neo'), cols = 16, pitch = 24, rows = Math.max(Math.ceil(n / cols), Math.ceil(neo / 7), Math.ceil((n - neo) / 9));
     svg.setAttribute('viewBox', `0 0 ${cols * pitch + 3 * pitch} ${rows * pitch + 10}`);
     const dots = [];
     for (let i = 0; i < n; i++) dots.push(el('circle', { r: 7.5, cx: 0, cy: 0 }, svg));

@@ -527,3 +527,13 @@ body.hk-open .step .card { opacity: 0 !important; transition: opacity 200ms ease
 .kl-tafel td, .kl-tafel th { padding: 6px 10px; }
 .kl-schritte li { margin: 6px 0; line-height: 1.5; }
 .bereinigung { max-width: 760px; } .bereinigung p, .br-bsp li { font-size: 17px; line-height: 1.55; } .br-tab td, .br-tab th { padding: 7px 10px; } .bereinigung h4 { font-family: var(--serif); font-size: 21px; margin: 26px 0 6px; } #basis { scroll-margin-top: 48px; }
+
+/* schlanke Fassung 11.12.2026 */
+.ki-hinweis{background:#f6f1f9;border-radius:16px;padding:20px 24px;margin:8px 0 28px;max-width:760px}
+.ki-hinweis p{margin:0;font-size:17px;line-height:1.5}
+.ki-hinweis .ki-marke{font-family:"Nunito",sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b4f8a;margin-bottom:6px}
+.br-tab.wo td,.br-tab.wo th{text-align:left}
+.br-tab.wo a{color:#fa5b35;font-weight:800}
+.drawer details.inl{margin:6px 0 0}
+.drawer details.inl .hl-body{overflow-x:auto}
+.drawer details.inl table{font-size:13px}
