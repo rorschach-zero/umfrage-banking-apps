@@ -926,8 +926,9 @@
   function werteTabelle(werte) {
     if (!werte.length) return '';
     const hasN = werte.some(w => w.n), hasP = werte.some(w => w.p != null && w.n >= 20);
-    return '<h5>Alle Werte</h5><table><thead><tr><th>Was</th><th class="num">Anzahl</th>' + (hasN ? '<th class="num">von</th>' : '') + (hasP ? '<th class="num">Prozent</th>' : '') + '</tr></thead><tbody>' +
-      werte.map(w => `<tr><td>${esc(w.label)}</td><td class="num">${w.d != null ? w.d : (w.k != null ? w.k : (w.p != null ? w.p + ' %' : ''))}</td>` + (hasN ? `<td class="num">${w.n || ''}</td>` : '') + (hasP ? `<td class="num">${w.p != null && w.n >= 20 ? w.p + ' %' : ''}</td>` : '') + '</tr>').join('') + '</tbody></table>';
+    const gz = v => typeof v === 'number' && v > 9999 ? v.toLocaleString('de-CH') : v;
+    return '<h5>Alle Werte</h5><table><thead><tr><th>Was</th><th class="num">' + (werte.some(w => w.d != null) ? 'Punkte' : 'Anzahl') + '</th>' + (hasN ? '<th class="num">von</th>' : '') + (hasP ? '<th class="num">Prozent</th>' : '') + '</tr></thead><tbody>' +
+      werte.map(w => `<tr><td>${esc(w.label)}</td><td class="num">${w.d != null ? w.d : (w.k != null ? gz(w.k) : (w.p != null ? w.p + ' %' : ''))}</td>` + (hasN ? `<td class="num">${w.n ? gz(w.n) : ''}</td>` : '') + (hasP ? `<td class="num">${w.p != null && w.n >= 20 ? w.p + ' %' : ''}</td>` : '') + '</tr>').join('') + '</tbody></table>';
   }
   const firstSentence = t => { const parts = String(t || '').split(/(?<![0-9])(?<=[.!?»])\s+(?=[A-ZÄÖÜ«])/); return parts.find(x => !/^(Eigene Darstellung|In Anlehnung|Quelle)/.test(x)) || parts[0]; };
   function miniBar(w) {
@@ -947,7 +948,7 @@
     let s = '';
     if (P.zahl) s += `<h4>Die Zahl</h4><p class="zahl">${esc(P.zahl)}</p>`;
     const bars = d.werte.filter(w => w.n && w.k != null);
-    if (bars.length > 1) { let lastN = null; s += '<div class="mbs">' + bars.slice(0, 8).map(w => { const head = new Set(bars.slice(0, 8).map(x => x.n)).size > 1 && w.n !== lastN ? `<p class="mb-basis">von ${w.n}</p>` : ''; lastN = w.n; return head + miniBar(w); }).join('') + '</div>'; }
+    if (bars.length > 1 && bars.length <= 8 && !d.ohne_balken) { let lastN = null; s += '<div class="mbs">' + bars.slice(0, 8).map(w => { const head = new Set(bars.slice(0, 8).map(x => x.n)).size > 1 && w.n !== lastN ? `<p class="mb-basis">${w.n > 99999 ? 'Bevölkerung von 16 bis 65 Jahren' : 'von ' + w.n}</p>` : ''; lastN = w.n; return head + miniBar(w); }).join('') + '</div>'; }
     if (d.fragen && d.fragen.length) s += '<h4>So haben wir gefragt</h4>' + d.fragen.map(f => `<p class="frage">«${esc(f.text)}»</p>`).join('');
     if (P.gezaehlt && P.gezaehlt.length) s += `<h4>${esc(P.gezaehlt_titel || 'So haben wir gezählt')}</h4>` + P.gezaehlt.map(x => `<p>${esc(x)}</p>`).join('');
     if (d.kreis) { const c = D.netz.kreise.find(k => k.id === d.kreis); s += '<h4>Woher jeder Pfeil kommt</h4><div class="belege">' + c.pfad.map((id, i) => { const nx = c.pfad[(i + 1) % c.pfad.length], e = D.netz.kanten.find(k => k.von === id && k.nach === nx); return `<div class="beleg"><svg viewBox="0 0 44 10" class="bl ${e.linie}"><path d="M2,5 h40"/></svg><div><b>${esc(lab(id))} → ${esc(lab(nx))}</b> <span class="zeichen">${esc(e.zeichen)}</span><br>${esc(e.beleg)}</div></div>`; }).join('') + '</div>'; }
@@ -959,23 +960,26 @@
     if (orte.length) s += `<h4>Im Bericht</h4><p class="orte">${orte.join('<span class="sep"> · </span>')}</p>`;
     // for reviewers, collapsed: answer options, all values, special tables, one quote
     let p = '';
-    if (d.fragen && d.fragen.length) p += '<h5>Antwortmöglichkeiten</h5>' + d.fragen.map(f => `<p class="frage-meta">«${esc(f.text)}» ${esc(antwortText(f.antworten))}${f.wer ? ' Gesehen haben die Frage ' + esc(werText(f.wer)) + '.' : ''}</p>`).join('');
-    p += werteTabelle(d.werte);
+    if (d.fragen && d.fragen.length) p += '<h5>Antwortmöglichkeiten</h5>' + d.fragen.map((f, fi) => `<p class="frage-meta">«${esc(f.text)}» ${esc(antwortText(fi > 0 && / Zeilen: /.test(f.antworten) && (d.fragen[0].antworten || '').split(' Zeilen: ')[1] === f.antworten.split(' Zeilen: ')[1] ? f.antworten.split('; Zeilen: ')[0] + '; dieselben zehn Zeilen wie oben' : f.antworten))}${f.wer ? ' Gesehen haben die Frage ' + esc(werText(f.wer)) + '.' : ''}</p>`).join('');
+    if (!d.ideen && d.werte.length > 1) p += werteTabelle(d.werte);
     if (d.ke) { const ke = D.ke.find(k => k.id === d.ke); p += '<h5>Was jede Methode beiträgt</h5><table><tbody>' + ke.methoden.map((m, i) => `<tr><td>${esc(methSatz(i, m.urteil))}</td><td>${esc((m.text || '').replace(' | ', '. '))}</td></tr>`).join('') + '</tbody></table>'; }
     if (d.tab_b) p += '<h5>Ablauf und Eindruck je Anbieter</h5><table><thead><tr><th>Anbieter</th><th>Ablauf</th><th>Eindruck</th></tr></thead><tbody>' + D.tab_b.map(r => `<tr><td>${esc(r.anbieter)}</td><td>${esc(r.ablauf)}</td><td>${esc(r.eindruck)}</td></tr>`).join('') + '</tbody></table>';
     // the full edge table stays in the catalogue (Materialband, Tabelle Kanten des Wirkungsnetzes), each loop panel shows its own edges
     if (d.swot && step.id === 'w-swot') p += '<h5>Alle Einträge der SWOT</h5><table><thead><tr><th>Eintrag</th><th>Begründung</th><th class="num">Beleg</th><th class="num">Gewicht</th></tr></thead><tbody>' + D.swot.eintraege.map(e => `<tr><td>${esc(e.name)}</td><td>${esc(e.grund)}</td><td class="num">${e.beleg}</td><td class="num">${e.gewicht}</td></tr>`).join('') + '</tbody></table>';
-    if (d.ideen) p += `<h5>Die acht Ideen und ihre Punkte</h5><p class="frage-meta">Punkte von 1 bis 5 in dieser Reihenfolge: ${D.kriterien.map(esc).join(', ')}. Dahinter der Nutzwert mit unseren Gewichten.</p><table><tbody>` + D.ideen.map(x => `<tr><td>${x.nr} ${esc(x.name)}</td><td class="num">${x.werte.join(' · ')}</td><td class="num">${deNum(nutz(D.gewichte.basis, x.nr - 1).toFixed(2))}</td></tr>`).join('') + '</tbody></table>';
+    if (d.ideen) p += `<h5>Die acht Ideen und ihre Punkte</h5><p class="frage-meta">Punkte von 1 bis 5 je Kriterium, dahinter der Nutzwert mit unseren Gewichten.</p><table><thead><tr><th>Idee</th><th class="num">${D.kriterien.map(esc).join(' · ')}</th><th class="num">Nutzwert</th></tr></thead><tbody>` + D.ideen.map(x => `<tr><td>${x.nr} ${esc(x.name)}</td><td class="num">${x.werte.join(' · ')}</td><td class="num">${deNum(nutz(D.gewichte.basis, x.nr - 1).toFixed(2))}</td></tr>`).join('') + '</tbody></table>';
     if (d.ng) p += '<h5>Alle Kennzahlen</h5><p class="frage-meta">Die beiden rechten Spalten sind gewichtet, die Region einmal aus dem Wohnkanton und einmal aus der Umfragesprache abgeleitet.</p><table><thead><tr><th>Kennzahl</th><th class="num">ungewichtet</th><th class="num">Wohnkanton</th><th class="num">Umfragesprache</th></tr></thead><tbody>' + D.nachgewichtung.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${r.roh.k} von ${r.roh.n}<br>${Math.round(100 * r.roh.k / r.roh.n)} %</td><td class="num">${deNum(r.pw.toFixed(1))} %</td><td class="num">${deNum(r.ps.toFixed(1))} %</td></tr>`).join('') + '</tbody></table>';
-    if (d.kappa) p += '<h5>Alle Merkmale</h5><table><thead><tr><th>Merkmal</th><th class="num">Bewertungen</th><th class="num">gleich entschieden</th><th class="num">Kappa</th><th class="num">PABAK</th></tr></thead><tbody>' + D.kappa.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${r.n}</td><td class="num">${r.po} %</td><td class="num">${esc(r.kappa)}</td><td class="num">${esc(r.pabak)}</td></tr>`).join('') + '</tbody></table>';
+    if (false && d.kappa) p += '<h5>Alle Merkmale</h5><table><thead><tr><th>Merkmal</th><th class="num">Bewertungen</th><th class="num">gleich entschieden</th><th class="num">Kappa</th><th class="num">PABAK</th></tr></thead><tbody>' + D.kappa.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${r.n}</td><td class="num">${r.po} %</td><td class="num">${esc(r.kappa)}</td><td class="num">${esc(r.pabak)}</td></tr>`).join('') + '</tbody></table>';
     if (d.tests) p += '<h5>Die drei Tests</h5><table><thead><tr><th>Test</th><th class="num">Fälle</th><th class="num">Effekt</th><th class="num">p</th><th class="num">p nach Holm</th></tr></thead><tbody>' + D.tests.map(t => `<tr><td>${esc(t.label)}</td><td class="num">${t.n.k}</td><td class="num">${esc(t.effekt_name)} ${t.effekt.d}</td><td class="num">${t.p_raw.d}</td><td class="num">${t.p_holm.d}</td></tr>`).join('') + '</tbody></table>';
     if (P.regeln && P.regeln.length) p += '<h5>Weitere Regeln für dieses Bild</h5>' + P.regeln.map(x => `<p>${esc(x)}</p>`).join('');
     if (P.zitat) p += `<h5>Im Bericht steht</h5><blockquote>${esc(P.zitat)}</blockquote>`;
-    p += '<p class="frage-meta">Alle Zahlen rechnet unser Auswertungsskript aus den bereinigten Daten.</p>';
-    s += `<details class="pruef"><summary>Für Prüfende</summary>${p}</details>`;
+    if (d.tab_b) p += '<p class="frage-meta">Das sind eigene Beobachtungen vom 17. bis 20. November 2026, keine gerechneten Werte.</p>';
+    else if (d.ideen) p += '<p class="frage-meta">Die Punkte haben wir selbst vergeben. Gerechnet ist nur die Summe aus Punkten mal Gewicht.</p>';
+    else if (d.werte.some(w => w.k != null) || d.kappa) p += '<p class="frage-meta">Diese Zahlen rechnet unser Auswertungsskript aus den bereinigten Daten.</p>';
+    if (p) s += `<details class="pruef"><summary>Mehr Einzelheiten</summary>${p}</details>`;
     return `<div class="hk">${s}</div>`;
   }
-  const antwortText = a => { const m = /^(geschlossen|offen)[^:]*:\s*(.*)$/.exec(a || ''); return m ? `Antworten ${m[2].replace(/ · /g, ', ')}.` : (a ? a + '.' : ''); };
+  const antwortText = a => { if (a === 'offen') return 'Offene Frage, die Antwort wird frei geschrieben.'; const m = /^(geschlossen|offen)([^:]*):\s*(.*)$/.exec(a || ''); return m ? `Antworten${/Mehrfach/.test(m[2]) ? ' (mehrere möglich)' : ''} ${m[3].replace(/ · /g, ', ')}.` : (a ? a + '.' : ''); };
+  const titelLeiste = st => st.panel && st.panel.zahl ? 'Wie wir das berechnet haben' : (st.doc && st.doc.tab_b ? 'Wie wir das beobachtet haben' : 'Woher das kommt');
   const werText = w => (w || 'alle').replace(/^alle$/, 'alle Befragten').replace(/^kennt Yuh$/, 'alle, die Yuh kennen');
   const lab = id => D.netz.knoten.find(k => k.id === id).label;
   function katalogBody(k, titelOf) {
@@ -1013,7 +1017,7 @@
     h += `<h4>Kappa</h4><p>Cohens Kappa fragt deshalb, wie viel besser wir waren als blosses Raten. Der Wert 1 heisst perfekt einig, der Wert 0 heisst nicht besser als Raten. Weil Kritik an der Wartezeit selten ist, ergäbe bei uns schon der Zufall ${pc(W.pe)} Prozent Einigkeit. Kappa ist deshalb nur ${r2(W.kappa)}.</p>`;
     h += `<h4>PABAK</h4><p>PABAK rechnet so, als kämen «ja» und «nein» gleich oft vor. Dann hängt der Wert nur noch davon ab, wie oft wir gleich entschieden haben, und seltene Themen werden nicht bestraft. Bei der Wartezeit ergeben ${W.gleich} gleiche Entscheide von ${W.n} einen PABAK von ${r2(W.pabak)}.</p>`;
     h += `<h4>Beide zusammen lesen</h4><p>Ist Kappa tief und PABAK hoch, ist das Thema selten, aber wir waren uns einig. So ist es bei der Wartezeit. Sind beide tief, waren wir uns wirklich uneinig. So ist es bei der App, mit Kappa ${r2(A.kappa)} und PABAK ${r2(A.pabak)}.</p>`;
-    h += `<h4>Was daraus folgt</h4><p>${tief.length ? `Ausser bei ${tief.join(' und ')} liegt PABAK überall über dem Richtwert von 0,6 nach Landis und Koch (1977). Die Ergebnisse zu ${tief.join(' und ')} lesen wir deshalb nur als Tendenz.` : 'PABAK liegt überall über 0,6.'} Abweichungen haben wir im Konsens entschieden.</p>`;
+    h += `<h4>Was daraus folgt</h4><p>${tief.length ? `Ausser bei ${tief.join(' und ')} liegt PABAK überall über dem Richtwert von 0,6 nach Landis und Koch (1977). Die Ergebnisse ${tief.join(' und ').replace(/^der App$/, 'zur App').replace(/^(?!zur )/, 'zu ').replace('zu zur', 'zur')} lesen wir deshalb besonders vorsichtig.` : 'PABAK liegt überall über 0,6.'} Das Codebuch sah bei tiefen Werten eine neue Codierung vor. Stattdessen haben wir die abweichenden Fälle gemeinsam besprochen und uns geeinigt.</p>`;
     // example slider, clearly not data
     h += `<div class="kl-spiel"><p class="kl-tag">Beispiel zum Ausprobieren, keine Daten. Zwei Personen sind sich bei 90 von 100 Fällen einig, beide sagen gleich oft ja.</p>
       <label>Wie oft kommt das Thema vor? <b class="kl-p">20</b> von 100 Fällen<input type="range" min="5" max="50" value="20" class="kl-range"></label>
@@ -1028,12 +1032,12 @@
         const pa = S.anteil_a.True, pb = S.anteil_b.True;
         h += `<ol class="kl-schritte">
           <li>Einig waren wir, wenn beide ja oder beide nein sagten. Das sind ${T('True', 'True')} + ${T('False', 'False')} = ${S.gleich} von ${S.n}. Also Po = ${S.gleich} ÷ ${S.n} = ${r3(S.po)}.</li>
-          <li>Person A sagt in ${r3(pa)} der Fälle ja, Person B in ${r3(pb)}.</li>
+          <li>Person A sagt in ${Math.round(pa * S.n)} von ${S.n} Fällen ja (${r3(pa)}), Person B in ${Math.round(pb * S.n)} von ${S.n} (${r3(pb)}).</li>
           <li>So oft wären wir rein zufällig gleich, wenn jede Person nur ihren Anteil ja würfelt: Pe = ${r3(pa)} × ${r3(pb)} + ${r3(1 - pa)} × ${r3(1 - pb)} = ${r3(S.pe)}.</li>
           <li>Kappa = (Po − Pe) ÷ (1 − Pe) = (${r3(S.po)} − ${r3(S.pe)}) ÷ (1 − ${r3(S.pe)}) = ${r2(S.kappa)}.</li>
           <li>PABAK = 2 × Po − 1 = 2 × ${r3(S.po)} − 1 = ${r2(S.pabak)}.</li></ol>`;
       } else {
-        const werte = Object.keys(S.anteil_a), name = { '+': 'positiv', '-': 'negativ', '0': 'neutral' };
+        const werte = Object.keys(S.anteil_a), name = { '+': 'Lob', '-': 'Kritik', '0': 'gemischt' };
         h += `<table class="kl-tafel"><thead><tr><th></th>${werte.map(v => `<th class="num">B ${esc(name[v] || v)}</th>`).join('')}</tr></thead><tbody>${werte.map(u => `<tr><td>A ${esc(name[u] || u)}</td>${werte.map(v => `<td class="num">${T(u, v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
         h += `<ol class="kl-schritte">
           <li>Einig waren wir auf der Diagonale, ${S.gleich} von ${S.n}. Also Po = ${r3(S.po)}.</li>
@@ -1043,7 +1047,7 @@
           <li>Bei drei Möglichkeiten rechnet PABAK (3 × Po − 1) ÷ 2 = (3 × ${r3(S.po)} − 1) ÷ 2 = ${r2(S.pabak)}.</li></ol>`;
       }
     });
-    h += '<h4>Alle Merkmale</h4><table><thead><tr><th>Merkmal</th><th class="num">Bewertungen</th><th class="num">gleich entschieden</th><th class="num">Kappa</th><th class="num">PABAK</th></tr></thead><tbody>' +
+    h += '<h4>Alle Themen</h4><table><thead><tr><th>Merkmal</th><th class="num">Bewertungen</th><th class="num">gleich entschieden</th><th class="num">Kappa</th><th class="num">PABAK</th></tr></thead><tbody>' +
       K.alle.map(x => `<tr><td>${esc(x.name)}</td><td class="num">${x.n}</td><td class="num">${pc(x.po)} %</td><td class="num">${r2(x.kappa)}</td><td class="num">${r2(x.pabak)}</td></tr>`).join('') + '</tbody></table></div></details>';
     $('.kappa-lehr').innerHTML = h;
     const rg = $('.kl-range'), upd = () => {
@@ -1073,7 +1077,7 @@
         lastCh = st.kapitel;
       }
       const s = h('div', 'step'); s.id = st.id; s.dataset.i = i;
-      const btn = st.doc ? `<button class="herleitung" type="button" data-step="${i}">${ICON}Wie wir das berechnet haben</button>` : '';
+      const btn = st.doc ? `<button class="herleitung" type="button" data-step="${i}">${ICON}${titelLeiste(st)}</button>` : '';
       const alt = st.alt ? `<button class="umschalten" type="button" data-step="${i}" aria-pressed="false">${esc(st.alt.knopf)}</button>` : '';
       const sl = st.viz.slider ? sliderHtml() : st.viz.knoepfe ? `<div class="kreis-knoepfe">${D.netz.kreise.map(c => `<button type="button" data-kreis="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('')}</div>` : '';
       s.innerHTML = `<div class="card"><h2>${esc(st.titel)}</h2><p>${esc(st.hinweis).replace(/\[(orange|grau):([^\]]+)\]/g, '<span class="w-$1">$2</span>')}</p>${alt}${sl}${btn}</div>`;
@@ -1114,17 +1118,17 @@
       BR.schritte.map(x => `<tr><td>${esc(x.schritt)}</td><td class="num">${x.weg}</td><td class="num">${x.bleiben}</td></tr>`).join('') + `</tbody></table>
       <h4 id="basis">Warum die Basis wechselt</h4>
       <p>Ausgewertet haben wir ${V.n.k} Antworten. ${esc(BR.text.slice(2).join(' '))}</p>
-      <ul class="br-bsp"><li>Das Telefon finden ${vv('tel_wichtig')} wichtig, die übrigen konnten es nicht sagen.</li>
+      <ul class="br-bsp"><li>Das Telefon finden ${vv('tel_wichtig')} wichtig. Drei der ${V.n.k} wählten «kann ich nicht sagen» und zählen hier nicht mit.</li>
       <li>Den Stand des Anliegens finden ${vv('stand')} wichtig.</li>
-      <li>Beide Fragen gültig beantwortet haben ${V.beides.n}, davon finden ${V.beides.k} beides wichtig.</li>
+      <li>Telefon und Selbsthilfe haben ${V.beides.n} gültig beurteilt, davon finden ${V.beides.k} beides wichtig.</li>
       <li>Die Fragen zu Telefon und Standort von Yuh werten wir für die ${V.kennt.k} Neobank-Nutzenden aus, die Yuh kennen.</li>
-      <li>Die Erfüllung vergleichen wir nur bei Personen mit Kontakt zum Kundendienst ihrer Hauptapp, das sind ${V.mit_kontakt_hauptapp.n}.</li></ul>
-      <p>${esc(BR.ohne_dauer)} Das ist unsere Gegenprobe, ob die Regel zur Dauer die Ergebnisse verschiebt.</p>`;
+      <li>Die Erfüllung vergleichen wir nur bei Personen mit Kontakt zum Kundendienst ihrer meistgenutzten App, das sind ${V.mit_kontakt_hauptapp.n}.</li></ul>
+`;
     fetch('kappa.json').then(r => r.json()).then(kappaLehre).catch(() => {});
     $('.glossar').innerHTML = D.glossar.map(g => `<dt>${esc(g.begriff)}</dt><dd>${esc(g.text)}${g.beispiel ? `<span class="bsp">Beispiel aus unseren Daten. ${esc(g.beispiel)}</span>` : ''}${/Kappa/.test(g.begriff) ? ' <a href="#kappa">Schritt für Schritt erklärt</a>' : ''}${/^Basis/.test(g.begriff) ? ' <a href="#basis">Warum die Basis wechselt</a>' : ''}</dd>`).join('');
     $('.faq-liste').innerHTML = D.faq.map((f, i) => `<details class="faq-item"${i === 0 ? ' open' : ''}><summary>${esc(f.frage)}</summary><div class="faq-a"><p class="faq-kurz">${esc(f.kurz)}</p>${f.antwort.length ? '<p class="faq-q">So steht es im Bericht</p>' : ''}${f.antwort.map(a => `<blockquote>${esc(a)}</blockquote>`).join('')}<p class="faq-q">Zu sehen in</p><div class="chips">${f.belege.map(id => `<a class="chip link" href="#${id}">${esc(titelOf(id))}</a>`).join('')}</div></div></details>`).join('');
     $('.quellen').innerHTML = D.quellen.map(q => `<li>${q}</li>`).join('');
-    $('.stand').textContent = `Datenstand ${D.stand}. Alle Zahlen stammen aus unserer eigenen Erhebung mit Online-Befragung, Service-Momentaufnahmen und Bewertungsanalyse.`;
+    $('.stand').textContent = `Stand der Daten 2. Dezember 2026, Seite erstellt am ${D.stand}. Die Zahlen stammen aus unserer eigenen Erhebung mit Online-Befragung, Service-Momentaufnahmen und Bewertungsanalyse, die Bevölkerungszahlen vom Bundesamt für Statistik.`;
 
     // Nachlesen direkt in der Seitenleiste statt Sprung ans Seitenende
     document.addEventListener('toggle', e => {
@@ -1137,7 +1141,7 @@
     let lastFocus = null;
     const open = i => {
       const st = D.steps[i];
-      $('.drawer-body').innerHTML = `<p class="hk-top">Wie wir das berechnet haben</p>${herleitung(st)}`;
+      $('.drawer-body').innerHTML = `<p class="hk-top">${titelLeiste(st)}</p>${herleitung(st)}`;
       const dw = Math.min(460, innerWidth), shift = Math.max(0, Math.min(geo.x0 - 24, geo.x1 + 24 - (innerWidth - dw)));
       document.body.classList.add('hk-open'); $('.stage-svg').style.transform = `translateX(${-shift}px)`;
       lastFocus = document.activeElement;
