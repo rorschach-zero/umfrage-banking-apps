@@ -341,7 +341,7 @@
       const ax = el('g', { class: 'axis' }, root);
       el('line', { class: 'axisline' }, ax);
       [0, 1, 2].forEach(() => { el('line', { class: 'tick' }, ax); el('text', { class: 'lbl note', 'text-anchor': 'middle' }, ax); });
-      el('line', { class: 'median' }, ax); el('text', { class: 'lbl note mlab' }, ax).textContent = 'Median';
+      el('line', { class: 'median' }, ax); el('text', { class: 'lbl note mlab' }, ax).textContent = 'mittlerer Wert';
       rows.forEach(r => {
         const g = el('g', { class: 'row', 'data-nr': r.nr }, root);
         el('line', { class: 'bar' }, g); el('circle', { class: 'w', r: 9 }, g); el('circle', { class: 'e', r: 9 }, g);
