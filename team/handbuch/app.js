@@ -535,7 +535,7 @@
   };
 
 
-  // one loop as a compact circle: its nodes evenly around, short arcs between them, a badge with + or ≠ on each arc
+  // one loop as a compact circle: its nodes evenly around, short arcs between them, a badge with + or − on each arc
   C.kreis = (vz) => {
     const { root } = chartRoot('kreis-' + vz.kreis);
     const N = D.netz, c = N.kreise.find(k => k.id === vz.kreis), pfad = c.pfad, n = pfad.length;
@@ -558,7 +558,7 @@
         const g = el('g', { class: `arc ${e.linie}`, 'data-i': i }, arcs);
         const path = el('path', { d: `M${p0[0]},${p0[1]} A${Ra},${Ra} 0 0 1 ${p1[0]},${p1[1]}`, 'marker-end': 'url(#pfeil-k)' }, g);
         const am = (a0 + a1) / 2 + (a1 < a0 ? Math.PI : 0), bx = cx + (Ra + 0) * Math.cos(am), by = cy + (Ra + 0) * Math.sin(am);
-        const bd = el('g', { class: 'badge' + (e.zeichen === '≠' ? ' gegen' : ''), transform: `translate(${bx},${by})` }, g);
+        const bd = el('g', { class: 'badge' + (e.zeichen === '−' ? ' gegen' : ''), transform: `translate(${bx},${by})` }, g);
         el('circle', { r: 17 }, bd); el('text', { 'text-anchor': 'middle', dy: '0.36em' }, bd).textContent = e.zeichen;
         const L = path.getTotalLength ? path.getTotalLength() : 200;
         if (!reduce.matches) {
@@ -612,7 +612,7 @@
         if (j) {
           const e = N.kanten.find(k => k.von === c.pfad[j - 1] && k.nach === id);
           el('path', { class: 'kcell-l ' + e.linie, d: `M14,${yy - lh + 6} V${yy - 9}` }, g);
-          const b = el('g', { class: 'kcell-b' + (e.zeichen === '≠' ? ' gegen' : ''), transform: `translate(14,${yy - 5})` }, g);
+          const b = el('g', { class: 'kcell-b' + (e.zeichen === '−' ? ' gegen' : ''), transform: `translate(14,${yy - 5})` }, g);
           el('circle', { r: 7 }, b); el('text', { 'text-anchor': 'middle', dy: '0.35em' }, b).textContent = e.zeichen;
         }
         const t = el('text', { class: 'kcell-t' + (j === c.pfad.length ? ' zurueck' : ''), x: 28, y: yy }, g);
