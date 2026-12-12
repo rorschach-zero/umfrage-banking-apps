@@ -1035,7 +1035,7 @@
           <li>Einig waren wir, wenn beide ja oder beide nein sagten. Das sind ${T('True', 'True')} + ${T('False', 'False')} = ${S.gleich} von ${S.n}. Also Po = ${S.gleich} ÷ ${S.n} = ${r3(S.po)}.</li>
           <li>Person A sagt in ${Math.round(pa * S.n)} von ${S.n} Fällen ja (${r3(pa)}), Person B in ${Math.round(pb * S.n)} von ${S.n} (${r3(pb)}).</li>
           <li>So oft wären wir rein zufällig gleich, wenn jede Person nur ihren Anteil ja würfelt: Pe = ${r3(pa)} × ${r3(pb)} + ${r3(1 - pa)} × ${r3(1 - pb)} = ${r3(S.pe)}.</li>
-          <li>Kappa = (Po − Pe) ÷ (1 − Pe) = (${r3(S.po)} − ${r3(S.pe)}) ÷ (1 − ${r3(S.pe)}) = ${r2(S.kappa)}.</li>
+          <li>Kappa = (Po − Pe) ÷ (1 − Pe) = (${r3(S.po)} − ${r3(S.pe)}) ÷ (1 − ${r3(S.pe)}) = ${r2(S.kappa)}, gerechnet mit den ungerundeten Werten.</li>
           <li>PABAK = 2 × Po − 1 = 2 × ${r3(S.po)} − 1 = ${r2(S.pabak)}.</li></ol>`;
       } else {
         const werte = Object.keys(S.anteil_a), name = { '+': 'Lob', '-': 'Kritik', '0': 'gemischt' };
@@ -1044,7 +1044,7 @@
           <li>Einig waren wir auf der Diagonale, ${S.gleich} von ${S.n}. Also Po = ${r3(S.po)}.</li>
           <li>Anteile je Person: ${werte.map(v => `${esc(name[v] || v)} A ${r3(S.anteil_a[v])}, B ${r3(S.anteil_b[v])}`).join(', ')}.</li>
           <li>Zufällig gleich wären wir mit Pe = ${werte.map(v => `${r3(S.anteil_a[v])} × ${r3(S.anteil_b[v])}`).join(' + ')} = ${r3(S.pe)}.</li>
-          <li>Kappa = (${r3(S.po)} − ${r3(S.pe)}) ÷ (1 − ${r3(S.pe)}) = ${r2(S.kappa)}.</li>
+          <li>Kappa = (${r3(S.po)} − ${r3(S.pe)}) ÷ (1 − ${r3(S.pe)}) = ${r2(S.kappa)}, gerechnet mit den ungerundeten Werten.</li>
           <li>Bei drei Möglichkeiten rechnet PABAK (3 × Po − 1) ÷ 2 = (3 × ${r3(S.po)} − 1) ÷ 2 = ${r2(S.pabak)}.</li></ol>`;
       }
     });
